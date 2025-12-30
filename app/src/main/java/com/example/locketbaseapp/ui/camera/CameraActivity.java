@@ -106,9 +106,9 @@ public class CameraActivity extends AppCompatActivity {
     private final String[] REQUIRED_PERMISSIONS = new String[]{Manifest.permission.CAMERA};
 
     // Constants
-    private final String SUPABASE_URL = getString(R.string.SUPABASE_URL);
-    private final String SUPABASE_KEY = getString(R.string.SUPABASE_KEY);
-    private final String BUCKET_NAME = getString(R.string.BUCKET_NAME);
+    private String SUPABASE_URL;
+    private String SUPABASE_KEY;
+    private String BUCKET_NAME;
 
     // Gesture
     private android.view.GestureDetector gestureDetector;
@@ -124,8 +124,14 @@ public class CameraActivity extends AppCompatActivity {
         initViews();
         setupListeners();
 
+        SUPABASE_URL = getString(R.string.SUPABASE_URL);
+        SUPABASE_KEY = getString(R.string.SUPABASE_KEY);
+        BUCKET_NAME = getString(R.string.BUCKET_NAME);
+
         cameraExecutor = Executors.newSingleThreadExecutor();
         cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA;
+
+
 
         // Kiểm tra Intent: Nếu có ảnh từ Gallery/Edit thì xử lý, ngược lại bật Camera
         if (!handlePostIntent(getIntent())) {
