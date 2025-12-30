@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:fitsSystemWindows="true">
+
+    <!-- Hologram Background -->
+    <ImageView
+        android:id="@+id/imgBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_hologram_gradient" />
+
+    <!-- Container for floating images -->
+    <FrameLayout
+        android:id="@+id/floatingContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Dynamic Scene Container: Used for "You took X lockets", "Friends were big part", etc -->
+    <LinearLayout
+        android:id="@+id/sceneContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone">
+        
+        <TextView
+            android:id="@+id/tvSceneTextPrimary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Big Text"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:id="@+id/tvSceneTextSecondary"
+             android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sub Text"
+            android:textColor="#DDDDDD"
+            android:textSize="24sp"
+            android:gravity="center"/>
+    </LinearLayout>
+
+    <!-- #1 Best Friend Spotlight (Diagonal) -->
+    <FrameLayout
+        android:id="@+id/spotlightLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+        
+        <!-- Rotated Text Container -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal|top"
+            android:layout_marginTop="150dp"
+            android:gravity="center"
+            android:rotation="-10"
+            android:orientation="vertical">
+            
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="#1 Best Friend"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:textColor="#FFD700" 
+                android:background="#99000000"
+                android:padding="8dp"/>
+             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Year 2025"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginTop="-10dp"
+                android:background="#99000000"
+                android:padding="8dp"/>
+        </LinearLayout>
+
+        <!-- Best Friend Photo & Details -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:layout_marginTop="50dp">
+            
+            <androidx.cardview.widget.CardView
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                app:cardCornerRadius="100dp"
+                app:cardElevation="10dp"
+                xmlns:app="http://schemas.android.com/apk/res-auto">
+                <ImageView
+                    android:id="@+id/imgBestFriend"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"/>
+            </androidx.cardview.widget.CardView>
+            
+            <TextView
+                android:id="@+id/tvBestFriendName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Name"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"/>
+                
+            <TextView
+                android:id="@+id/tvBestFriendStats"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="150 Lockets"
+                android:textSize="20sp"
+                android:textColor="#FFD700"/>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Podium Layout (Top 3 Friends) - Adjusted margins -->
+    <LinearLayout
+        android:id="@+id/podiumLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="50dp" 
+        android:orientation="horizontal"
+        android:gravity="bottom|center_horizontal"
+        android:visibility="gone">
+        
+        <!-- #2 -->
+        <LinearLayout
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginEnd="8dp">
+            <ImageView
+                android:id="@+id/imgFriend2"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="@drawable/avatar_circle_border"/>
+            <TextView
+                android:id="@+id/tvName2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Name"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:maxLines="1"
+                android:ellipsize="end"/>
+            <View
+                android:layout_width="60dp"
+                android:layout_height="100dp"
+                android:background="#AAFFFFFF"
+                android:layout_marginTop="4dp"/>
+             <TextView
+                android:text="#2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#000000"
+                android:layout_marginTop="-40dp"/>
+        </LinearLayout>
+
+        <!-- #1 -->
+         <LinearLayout
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="20dp">
+             <ImageView
+                 android:drawable="@drawable/ic_fire" 
+                 android:layout_width="24dp"
+                 android:layout_height="24dp"/>
+            <ImageView
+                android:id="@+id/imgFriend1"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:background="@drawable/avatar_circle_border"/>
+            <TextView
+                android:id="@+id/tvName1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bestie"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:ellipsize="end"/>
+            <View
+                android:layout_width="80dp"
+                android:layout_height="150dp"
+                android:background="#FFFFFF"
+                android:layout_marginTop="4dp"/>
+             <TextView
+                android:text="#1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="30sp"
+                android:textStyle="bold"
+                android:textColor="#000000"
+                android:layout_marginTop="-60dp"/>
+        </LinearLayout>
+
+        <!-- #3 -->
+        <LinearLayout
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginStart="8dp">
+            <ImageView
+                android:id="@+id/imgFriend3"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="@drawable/avatar_circle_border"/>
+            <TextView
+                android:id="@+id/tvName3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Name"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:maxLines="1"
+                android:ellipsize="end"/>
+            <View
+                android:layout_width="60dp"
+                android:layout_height="80dp"
+                android:background="#88FFFFFF"
+                android:layout_marginTop="4dp"/>
+             <TextView
+                android:text="#3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#000000"
+                android:layout_marginTop="-30dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Collage Layout (Final Screen) - Hidden by default -->
+    <FrameLayout
+        android:id="@+id/collageLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/imgCollage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginBottom="80dp"
+            android:padding="20dp"
+            android:scaleType="fitCenter"/>
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Lưu ảnh"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="40dp"
+            android:backgroundTint="#FF00FF"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"/>
+            
+    </FrameLayout>
+
+    <!-- Intro Text -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="REWIND\n2025"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textSize="48sp"
+        android:textStyle="bold" />
+
+    <ImageButton
+        android:id="@+id/btnClose"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="24dp"
+        android:src="@drawable/ic_close"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Close"
+        android:scaleType="centerInside"/>
+
+</FrameLayout>

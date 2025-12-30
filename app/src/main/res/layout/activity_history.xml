@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- ViewPager2 for Posts -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPagerPosts"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top Bar -->
+    <LinearLayout
+        android:id="@+id/topButtonGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingTop="80dp"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/person"
+            android:contentDescription="Settings" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btnFriends"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mọi người"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:drawableEnd="@drawable/ic_arrow_down"
+            android:drawablePadding="4dp"
+            android:gravity="center" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btnChat"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/message"
+            android:contentDescription="Chat" />
+    </LinearLayout>
+
+    <!-- Empty Status Text -->
+    <TextView
+        android:id="@+id/tvEmptyStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="No posts yet"
+        android:textColor="#FFFFFF"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Reaction Bar -->
+    <LinearLayout
+        android:id="@+id/reactionBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp"
+        android:layout_marginBottom="100dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- Quick Reply Input (Visible for Non-Owners) -->
+        <EditText
+            android:id="@+id/etQuickReply"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_quick_reply_placeholder"
+            android:hint="Send a message..."
+            android:textColorHint="#CCCCCC"
+            android:paddingHorizontal="16dp"
+            android:focusable="false"
+            android:clickable="true" />
+
+        <!-- Reaction Buttons (Visible for Non-Owners) -->
+        <LinearLayout
+            android:id="@+id/reactionButtonsLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            
+            <TextView
+                android:id="@+id/btnReaction1"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="🔥"
+                android:textSize="24sp"
+                android:gravity="center"
+                android:layout_marginStart="8dp" />
+
+            <TextView
+                android:id="@+id/btnReaction2"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="😍"
+                android:textSize="24sp"
+                android:gravity="center"
+                android:layout_marginStart="4dp" />
+
+            <TextView
+                android:id="@+id/btnReaction3"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:text="💛"
+                android:textSize="24sp"
+                android:gravity="center"
+                android:layout_marginStart="4dp" />
+
+            <ImageView
+                android:id="@+id/btnMoreReactions"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/add"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
+        <!-- Owner View: No Activity Text -->
+        <TextView
+            android:id="@+id/tvNoActivity"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_quick_reply_placeholder"
+            android:text="Chưa có hoạt động"
+            android:textColor="#CCCCCC"
+            android:gravity="center"
+            android:visibility="gone" />
+
+        <!-- Owner View: Reactions List -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvReactions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- Bottom Navigation (History, Capture, More) -->
+    <ImageButton
+        android:id="@+id/btnHistories"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:background="@android:color/transparent"
+        android:src="@drawable/history"
+        android:scaleType="centerInside"
+        android:layout_marginBottom="30dp"
+        android:layout_marginStart="40dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageButton
+        android:id="@+id/btnCapture2"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:background="@android:color/transparent"
+        android:src="@drawable/capture"
+        android:scaleType="centerInside"
+        android:layout_marginBottom="20dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Quick Reply Overlay -->
+    <FrameLayout
+        android:id="@+id/quickReplyOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:elevation="10dp">
+
+        <View
+            android:id="@+id/quickReplyDimBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#AA000000" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="horizontal"
+            android:padding="16dp"
+            android:background="#000000">
+
+            <EditText
+                android:id="@+id/etQuickReplyInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_message_input"
+                android:hint="Reply..."
+                android:textColor="#FFFFFF"
+                android:padding="12dp"
+                android:maxLines="4" />
+
+            <ImageButton
+                android:id="@+id/btnSendQuickReply"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/send"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:layout_marginStart="8dp" />
+        </LinearLayout>
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

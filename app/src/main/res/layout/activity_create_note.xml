@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- Header -->
+    <RelativeLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="50dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnClose"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_delete"
+            app:tint="#FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="Ghi chú mới"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnShare"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:padding="16dp"
+            android:text="Chia sẻ"
+            android:textColor="#2196F3"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <!-- Container Chính -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/header"
+        app:layout_constraintVertical_bias="0.3">
+
+        <!-- Bong bóng suy nghĩ (EditText) -->
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+            
+            <EditText
+                android:id="@+id/etNoteContent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_note_bubble_large"
+                android:hint="Chia sẻ suy nghĩ..."
+                android:textColorHint="#888888"
+                android:inputType="textMultiLine"
+                android:maxLength="60"
+                android:maxLines="3"
+                android:padding="16dp"
+                android:gravity="center"
+                android:textAlignment="center"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:minWidth="150dp"/>
+                
+             <!-- Tam giác nhỏ (Tail) -->
+             <View
+                 android:layout_width="16dp"
+                 android:layout_height="16dp"
+                 android:background="@drawable/bg_triangle_white"
+                 android:layout_gravity="bottom|center_horizontal"
+                 android:layout_marginBottom="-8dp"
+                 android:rotation="45"/>
+        </FrameLayout>
+
+        <!-- Avatar Container with Icons -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <!-- Avatar (Center) -->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imgMyAvatar"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_centerHorizontal="true"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_launcher_background"
+                app:shapeAppearanceOverlay="@style/CircleImage" />
+
+             <!-- Nút Settings (Bên dưới, trái Avatar) -->
+             <ImageButton
+                 android:id="@+id/btnNoteSettings"
+                 android:layout_width="32dp"
+                 android:layout_height="32dp"
+                 android:layout_toStartOf="@id/imgMyAvatar"
+                 android:layout_alignBottom="@id/imgMyAvatar"
+                 android:layout_marginEnd="16dp" 
+                 android:background="@drawable/bg_circle_gray"
+                 android:src="@drawable/ic_settings_filled"
+                 android:padding="6dp"
+                 android:scaleType="centerInside"
+                 app:tint="#FFFFFF"/>
+
+             <!-- Nút Icon (Bên dưới, phải Avatar) -->
+             <ImageButton
+                 android:id="@+id/btnInsertIcon"
+                 android:layout_width="32dp"
+                 android:layout_height="32dp"
+                 android:layout_toEndOf="@id/imgMyAvatar"
+                 android:layout_alignBottom="@id/imgMyAvatar"
+                 android:layout_marginStart="16dp"
+                 android:background="@drawable/bg_circle_gray"
+                 android:src="@drawable/ic_files"
+                 android:padding="6dp"
+                 android:scaleType="centerInside"
+                 app:tint="#FFFFFF"/>
+
+        </RelativeLayout>
+            
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Bạn bè có thể xem ghi chú của bạn trong 24 giờ."
+        android:textColor="#888888"
+        android:textSize="12sp"
+        android:gravity="center"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@+id/header"
+        app:layout_constraintVertical_bias="0.6"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

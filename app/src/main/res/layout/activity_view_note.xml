@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="#000000">
+
+    <!-- Progress Indicator -->
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_margin="8dp"
+        android:progress="100"
+        android:progressTint="#FFFFFF"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/headerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintTop_toBottomOf="@+id/progressBar">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgHeaderAvatar"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_launcher_background"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/CircleImage" />
+
+        <TextView
+            android:id="@+id/tvHeaderName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="User Name"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            app:layout_constraintStart_toEndOf="@+id/imgHeaderAvatar"
+            app:layout_constraintTop_toTopOf="@+id/imgHeaderAvatar"
+            app:layout_constraintBottom_toBottomOf="@+id/imgHeaderAvatar"/>
+
+        <TextView
+            android:id="@+id/tvHeaderTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="2 giờ"
+            android:textColor="#B0B0B0"
+            android:textSize="14sp"
+            app:layout_constraintBottom_toBottomOf="@+id/tvHeaderName"
+            app:layout_constraintStart_toEndOf="@+id/tvHeaderName"
+            app:layout_constraintTop_toTopOf="@+id/tvHeaderName" />
+
+        <ImageButton
+            android:id="@+id/btnClose"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="#FFFFFF"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- CONTENT GROUP: Packed Chain or Direct Referencing -->
+    
+    <!-- 1. Avatar (Bottom anchor) -->
+    <!-- Lùi xuống (bias thấp hơn hoặc margin top cao) -->
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/imgMainAvatar"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_launcher_background"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/headerContainer"
+        app:layout_constraintVertical_bias="0.75" 
+        app:shapeAppearanceOverlay="@style/CircleImage" />
+    
+    <!-- 3. Note Bubble (Top) -->
+    <!-- Constrain bottom to Arrow Top -->
+    <TextView
+        android:id="@+id/tvFullNote"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_note_bubble"
+        android:backgroundTint="#333333"
+        android:gravity="center"
+        android:maxWidth="280dp"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="16dp"
+        android:text="Full note content here..."
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        app:layout_constraintBottom_toTopOf="@+id/viewArrowTail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginBottom="-4dp"/>
+
+    <!-- 2. Triangle/Arrow Tail (Middle) -->
+    <!-- Constrain bottom to Avatar Top -->
+    <View 
+         android:id="@+id/viewArrowTail"
+         android:layout_width="24dp"
+         android:layout_height="24dp"
+         android:background="#333333"
+         android:rotation="45"
+         app:layout_constraintBottom_toTopOf="@+id/imgMainAvatar"
+         app:layout_constraintStart_toStartOf="@+id/imgMainAvatar"
+         app:layout_constraintEnd_toEndOf="@+id/imgMainAvatar"
+         android:layout_marginBottom="-12dp" 
+         />
+         <!-- marginBottom negative to overlap slightly and look connected -->
+
+</androidx.constraintlayout.widget.ConstraintLayout>
