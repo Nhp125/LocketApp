@@ -1,0 +1,24 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/rounded_corner_outline"
+    android:clipToOutline="true">
+    <AdapterViewFlipper
+        android:id="@+id/viewFlipper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:autoStart="true"
+        android:flipInterval="5000"
+        android:loopViews="true"
+        android:animateLayoutChanges="true"/>
+
+    <TextView
+        android:id="@+id/empty_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="No photo yet!"
+        android:textColor="@color/yellow_accent"
+        android:background="#33000000"
+        android:visibility="gone" />
+</RelativeLayout>

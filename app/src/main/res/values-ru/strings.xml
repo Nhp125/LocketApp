@@ -1,0 +1,302 @@
+﻿<resources>
+    <string name="app_name">LocketBaseApp</string>
+    <string name="permission_required">Permission Required</string>
+    <string name="permission_message">This app needs storage permission</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="post">Post</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="loading">Loading...</string>
+    <string name="api_key">AIzaSyBueyUBH8crv_wFEeiVVWvEoVl7DOMr-jQ</string>
+    <string name="nebiusai_token">v1.CmQKHHN0YXRpY2tleS1lMDB3ZTN6YmZiNXczazhmc2gSIXNlcnZpY2VhY2NvdW50LWUwMHpucnA4emM5dDZqaGs2YzIMCNyipskGENPX1MEBOgwI2qW-lAcQgIXviQNAAloDZTAw.AAAAAAAAAAFcnS3B-PamcjQsdN_x3Vl8vlZWrMLyzCk5uXdUOZPNVkRpzD-hkN0gHs-FpvYFMNtZmMPEftBsYAm4oArpqa0F</string>
+    <string name = "SUPABASE_URL">https://gqfavqyhvdbarymqulkd.supabase.co</string>
+    <string name = "SUPABASE_KEY">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxZmF2cXlodmRiYXJ5bXF1bGtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTQ5ODksImV4cCI6MjA3NzMzMDk4OX0.5aDWgzMuiiOeO1dWe_jS0ySC8FvaF9gAbbuHYOoxaa4</string>
+    <string name = "BUCKET_NAME">mobile_locket</string>
+
+    <string name="change_language">Изменить язык</string>
+    <string name="posting_offline">Сохранено! Будет опубликовано онлайн.</string>
+    <string name="error_no_image">Нет изображения для загрузки!</string>
+    <string name="upload_success">Успешно опубликовано!</string>
+    <string name="upload_failed">Ошибка загрузки</string>
+    <string name="error_camera_permission">Требуется разрешение камеры.</string>
+    <string name="flash_on">Вспышка вкл</string>
+    <string name="flash_off">Вспышка выкл</string>
+    <string name="settings_title">Настройки</string>
+    <string name="logout">Выйти</string>
+    <string name="logout_confirm_title">Выйти</string>
+    <string name="logout_confirm_message">Вы уверены, что хотите выйти?</string>
+    <string name="logout_success">Вышли</string>
+
+    <string name="no_images">Нет изображений</string>
+    <string name="brightness">Яркость</string>
+    <string name="contrast">Контраст</string>
+    <string name="filter">Фильтр</string>
+
+    <string name="invite_friends">Пригласить друзей!</string>
+    <string name="edit_photo">Редактировать</string>
+    <string name="widget_settings">Настройки виджета</string>
+    <string name="add_widget">Добавить виджет</string>
+    <string name="how_to_add_widget">Как добавить</string>
+    <string name="widget_chain">Цепочка виджетов</string>
+    <string name="general">Общее</string>
+    <string name="edit_name">Изменить имя</string>
+    <string name="change_phone">Изменить телефон</string>
+    <string name="change_email">Изменить Email</string>
+    <string name="about">О приложении</string>
+    <string name="share_locket">Поделиться</string>
+    <string name="rate_locket">Оценить</string>
+    <string name="terms_of_service">Условия</string>
+    <string name="privacy_policy">Конфиденциальность</string>
+    <string name="danger_zone">Опасная зона</string>
+    <string name="delete_account">Удалить аккаунт</string>
+    <string name="delete_account_confirm">Вы уверены? Это действие необратимо.</string>
+    <string name="social_tiktok">TikTok</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="social_twitter">Twitter</string>
+    <!-- Common Actions -->
+    <string name="send">Отправить</string>
+    <string name="report">Пожаловаться</string>
+    <string name="block">Заблокировать</string>
+    <string name="unfriend">Удалить</string>
+    <string name="agree">Принять</string>
+    <string name="decline">Отклонить</string>
+    <string name="copy_text">Копировать</string>
+    <string name="recall_message">Отменить</string>
+    <string name="view_more">Показать еще</string>
+
+    <!-- Friends / Status -->
+    <string name="friends">Друзья</string>
+    <string name="active_now">В сети</string>
+    <string name="friend_requests">Заявки</string>
+    <string name="sent_requests">Отправленные</string>
+    <string name="your_friends">Ваши друзья</string>
+    <string name="add_new_friend">Добавить друга</string>
+    <string name="find_friends_apps">Найти из других приложений</string>
+    <string name="others">Другие</string>
+    <string name="blocked">Заблокированные</string>
+    <string name="connect">Добавить</string>
+    
+    <!-- Chat / Messages -->
+    <string name="sent">Отправлено</string>
+    <string name="no_reply_yet">Нет ответа!</string>
+    <string name="ai_thinking">✨ ИИ думает</string>
+    <!-- Batch 2: Java Strings -->
+    <string name="error_missing_friend_info">Ошибка: нет данных друга</string>
+    <string name="message_copied">Скопировано</string>
+    <string name="confirm_recall">Вы хотите отменить это сообщение?</string>
+    <string name="message_revoked">Сообщение удалено</string>
+    <string name="message_recalled_success">Сообщение отменено</string>
+    <string name="confirm_unfriend">Удалить %s из друзей?</string>
+    <string name="deleted_friend">Удален %s</string>
+    <string name="report_sent">Жалоба отправлена</string>
+    <string name="block_user">Заблокировать</string>
+    <string name="block_confirm_message">Вы больше не получите сообщений от %s.</string>
+    <string name="blocked_user_success">Заблокирован %s</string>
+    <string name="error_send">Ошибка отправки</string>
+    <string name="no_friends">Нет друзей</string>
+    <string name="share_message">Добавь меня в Locket! Нажми: </string>
+    <string name="friend_accepted">Заявка принята</string>
+    <string name="friend_declined">Заявка отклонена</string>
+    <string name="request_cancelled">Заявка отменена</string>
+    <string name="remove_friend_title">Удалить друга</string>
+    <string name="blocked_users_title">Черный список</string>
+    <string name="unblock">Разблокировать</string>
+    <string name="unblock_confirm">Разблокировать %s?</string>
+    <string name="unblock_success">Разблокирован %s</string>
+    <string name="collapse">Свернуть</string>
+    <string name="friends_count_format">Друзья (%d)</string>
+    <string name="view_more_count_format">Еще (%d)</string>
+    <!-- Batch 3: More Java Strings -->
+    <string name="error_user_not_found">Пользователь не найден</string>
+    <string name="error_add_friend">Ошибка добавления</string>
+    <string name="error_accept_request">Ошибка принятия</string>
+    <string name="error_get_info">Ошибка данных</string>
+    <string name="error_decline_request">Ошибка отклонения</string>
+    <string name="error_cancel_request">Ошибка отмены</string>
+    <string name="remove_friend_success">Друг удален</string>
+    <string name="error_delete_friend">Ошибка удаления</string>
+    <string name="error_block_user">Ошибка блокировки</string>
+    <string name="error_unblock_user">Ошибка разблокировки</string>
+    <string name="error_user_blocked">Пользователь заблокирован. Разблокируйте сначала.</string>
+    <string name="date_format_short_pattern">d MMM</string>
+    <!-- Batch 4: Search & Time -->
+    <string name="enter_search_keyword">Поиск</string>
+    <string name="no_results_found">Нет результатов</string>
+    <string name="search_error">Ошибка поиска</string>
+    <string name="not_logged_in">Вы не вошли</string>
+    <string name="already_friends">Уже друзья</string>
+    <string name="request_already_sent">Заявка уже отправлена</string>
+    <string name="friend_request_sent">Заявка отправлена</string>
+    <string name="request_send_error">Ошибка отправки</string>
+    <string name="request_cancel_success">Заявка отменена</string>
+    <string name="blocked_suffix"> (Блок)</string>
+    <string name="sent_to_you">Вам отправлено</string>
+    <!-- Batch 7: Profile & Camera -->
+    <string name="account_deleted">Аккаунт удален</string>
+    <string name="relogin_required">Требуется вход</string>
+    <string name="error_delete_account">Ошибка удаления</string>
+    <string name="error_delete_firestore">Ошибка удаления данных</string>
+    <string name="avatar_change_success">Аватар изменен</string>
+    <string name="error_save_firestore">Ошибка сохранения</string>
+    <string name="error_upload">Ошибка загрузки</string>
+    <string name="email">Email</string>
+    <string name="camera_permission_required">Нужна камера</string>
+    <string name="error_process_image">Ошибка обработки</string>
+    <string name="error_save_offline">Ошибка сохранения</string>
+    <string name="error_connect_friends">Ошибка соединения</string>
+    <string name="error_capture">Ошибка съемки</string>
+    <string name="no_image_yet">Нет фото!</string>
+    <string name="screenshot_prevention_on">Защита от скриншотов вкл</string>
+    <string name="screenshot_prevention_title">Защита от скриншотов</string>
+    <string name="error_self_friend">Нельзя добавить себя</string>
+    <string name="user_not_exist">Пользователь не найден</string>
+    <string name="invitation_sent">Приглашение отправлено!</string>
+    <string name="error_location_unavailable">Нет геопозиции</string>
+    <string name="error_api">Ошибка API</string>
+    <string name="streak_congrats">Ура! %d дней стрика!</string>
+    <string name="select_audience">Выбрать</string>
+    <string name="all">Все</string>
+
+    <!-- Batch 8: Comprehensive Localization (Calendar, Chat, Friends) -->
+    <string name="calendar_month_pattern">%1$02d/%2$d</string>
+    <string name="history_title">История</string>
+    <string name="messages_title">Сообщения</string>
+    <string name="active_status_enabled">Статус активности включен</string>
+    <string name="active_status_disabled">Статус активности выключен</string>
+    <string name="self_destruct_timer_message">Самоуничтожение через %s</string>
+    <string name="self_destruct_disabled_message">Самоуничтожение отключено</string>
+    <string name="message_revoked_by_you">🔄 Вы отменили сообщение</string>
+    <string name="message_revoked_by_user">🔄 Сообщение отменено</string>
+    <string name="friend_action_info">Информация</string>
+    <string name="error_msg_id_not_found">Ошибка: ID сообщения не найден</string>
+    <string name="error_recall_failed">Не удалось отменить</string>
+    <string name="error_report_failed">Не удалось отправить жалобу</string>
+    <string name="date_format_full_pattern">d MMM, HH:mm</string>
+
+    <!-- Batch 9: Camera Layout -->
+    <string name="caption_hint">Добавить подпись</string>
+    <string name="location_loading">Поиск местоположения...</string>
+    <string name="total_posts_placeholder">0 фото</string>
+    <string name="milestone_placeholder">Поздравляем! 10 Дней!</string>
+    <string name="friends_count_placeholder">0 друзей</string>
+
+    <!-- Batch 10: User Requested Refinements -->
+    <string name="friend_count_format">%d друзей</string>
+    <string name="audience_everyone">Все</string>
+    <string name="active_ago">Был(а) %s назад</string>
+    <string name="just_now">Только что</string>
+    <string name="minutes_ago">%d мин. назад</string>
+    <string name="hours_ago">%d ч. назад</string>
+    <string name="days_ago">%d дн. назад</string>
+    <string name="sticker_hint">Выбрать стикер</string>
+    <string name="no_activity">Нет активности</string>
+    <string name="quick_reply">Быстрый ответ</string>
+    <string name="dialog_self_destruct">Исчезающее сообщение</string>
+    <string name="language_vietnamese_default">Tiếng Việt (По умолчанию)</string>
+    <string name="send_message_hint">Написать сообщение...</string>
+    <string name="reply_hint">Ответить...</string>
+    <string name="error_load_stickers">Ошибка загрузки стикеров</string>
+
+    <!-- Phase 4: User Feedback & Deep Localization -->
+    <!-- Friend Search -->
+    <string name="search_friends_title">Search Friends</string>
+    <string name="search_hint_name_email">Search by name or email</string>
+    <string name="btn_search">SEARCH</string>
+    <string name="search_results_title">Search Results</string>
+    <string name="sent_requests_title">Requests Sent</string>
+    <string name="search_bar_hint_home">Find a new friend</string>
+
+    <!-- Note Posting -->
+    <string name="new_note_title">New Note</string>
+    <string name="share_action">Share</string>
+    <string name="share_thought_hint">Share a thought...</string>
+    <string name="note_visibility_disclaimer">Friends can view your note for 24 hours.</string>
+
+    <!-- Chat List -->
+    <string name="menu_active_status">Active Status</string>
+
+    <!-- AI / Emoji -->
+    <string name="ai_analyze_face">Face Analysis</string>
+
+    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
+    <string name="error_gemini_json">Gemini JSON Error: %s</string>
+    <string name="error_gemini_api">Gemini Error: %s</string>
+    <string name="error_gemini_network">Gemini Network Error: %s</string>
+    <string name="error_parse_json">JSON Parse Error: %s</string>
+    <string name="error_silicon_api">Silicon API Error: %s</string>
+    <string name="error_network_generic">Network Error: %s</string>
+    <string name="error_download_image">Failed to download image: %s</string>
+    <string name="section_blocked">Blocked</string>
+
+    <!-- Note Settings & Toasts -->
+    <string name="toast_settings_saved">Settings saved!</string>
+    <string name="dialog_select_audience">Select Viewers</string>
+    <string name="btn_save">Save</string>
+    <string name="toast_friends_selected">Selected %d friends</string>
+    <string name="toast_enter_content">Please enter content!</string>
+    <string name="toast_note_shared">Note shared!</string>
+    <string name="error_prefix">Error: %s</string>
+    
+    <string name="settings_audience_header">Who can see this?</string>
+    <string name="option_audience_friends">My Friends</string>
+    <string name="option_audience_custom">Custom...</string>
+    <string name="option_audience_private">Only Me</string>
+    <string name="settings_duration_header">Duration</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <!-- Friend Bottom Sheet -->
+    <string name="friends_sheet_title">Friends</string>
+    <string name="search_bar_hint_sheet">Add a new friend</string>
+    <string name="find_friends_apps_title">Find friends from other apps</string>
+    <string name="app_messenger">Messenger</string>
+    <string name="app_zalo">Zalo</string>
+    <string name="app_insta">Insta</string>
+    <string name="app_others">Others</string>
+    <string name="section_requests_received">Friend requests</string>
+    <string name="section_requests_sent">Requests sent</string>
+    <string name="section_your_friends">Your friends</string>
+    <string name="btn_see_more">See more</string>
+
+    <string name="new_note_settings_title">Note Settings</string>
+    <string name="option_audience_friends_sub">Your Locket friends</string>
+    <string name="option_audience_custom_sub">Choose specific friends</string>
+    <string name="option_audience_private_sub">Only you can see this</string>
+    <string name="note_cross_post_disclaimer">Your note will also appear on Messenger (simulated).</string>
+    <!-- Batch 11: Layouts & Dialogs -->
+    <string name="auth_email_question">What is your email?</string>
+    <string name="auth_email_hint">Email address</string>
+    <string name="auth_terms">By tapping Continue, you agree to our Terms of Service and Privacy Policy</string>
+    <string name="btn_continue">Continue</string>
+    <string name="create_account_title">Choose your name and password</string>
+    <string name="hint_your_name">Your name</string>
+    <string name="hint_password">Password</string>
+    <string name="password_length_hint">Your password must be at least 8 characters</string>
+    <string name="btn_continue_arrow">Continue →</string>
+    <string name="login_title">Enter your password</string>
+    <string name="btn_forgot_password">Forgot password?</string>
+    <string name="main_slogan">Live photos from friends,\nright on your Home Screen</string>
+    <string name="btn_create_account">Create an account</string>
+    <string name="btn_login">Log In</string>
+    <string name="btn_cancel_settings">Cancel</string>
+    <string name="note_settings_audience_title">Who can see your note?</string>
+    <string name="note_settings_duration_title">Show note for</string>
+    <string name="duration_24h">24 hours</string>
+    <string name="duration_12h">12 hours</string>
+    <string name="duration_6h">6 hours</string>
+    <string name="duration_3h">3 hours</string>
+    <string name="chat_no_reply">No reply yet!</string>
+    <string name="btn_add_friend">Add Friend</string>
+    <string name="error_login_required_sticker">Please login to view stickers.</string>
+    <string name="dialog_self_destruct_title">Choose self-destruct timer</string>
+    <string name="timer_5s">5 seconds</string>
+    <string name="timer_30s">30 seconds</string>
+    <string name="timer_1m">1 minute</string>
+    <string name="timer_5m">5 minutes</string>
+    <string name="timer_30m">30 minutes</string>
+    <string name="timer_1h">1 hour</string>
+    <string name="unit_second">second</string>
+    <string name="unit_minute">minute</string>
+    <string name="unit_hour">hour</string>
+</resources>

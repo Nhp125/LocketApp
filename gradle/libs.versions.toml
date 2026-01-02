@@ -1,0 +1,62 @@
+[versions]
+# Core Build & Testing
+agp = "8.13.1"
+junit = "4.13.2"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
+
+# AndroidX Core & UI
+appcompat = "1.7.1"
+material = "1.13.0"
+activity = "1.11.0"
+constraintlayout = "2.2.1"
+recyclerview = "1.4.0"
+exifinterface = "1.3.6"
+
+# CameraX
+cameraCore = "1.5.1"
+
+# Firebase
+firebaseAuth = "24.0.1"
+
+# Image Processing & Loading
+glide = "4.16.0"
+photoview = "2.3.0"
+ucrop = "2.2.8"
+
+# ML Kit & Vision
+visionCommon = "17.3.0"
+playServicesMlkitSubjectSegmentation = "16.0.0-beta1"
+
+[libraries]
+# Testing
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+
+# AndroidX & Material
+appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
+constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+recyclerview = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerview" }
+exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version.ref = "exifinterface" }
+
+# CameraX
+camera-core = { group = "androidx.camera", name = "camera-core", version.ref = "cameraCore" }
+
+# Firebase
+firebase-auth = { group = "com.google.firebase", name = "firebase-auth", version.ref = "firebaseAuth" }
+
+# Image Libraries (Glide, PhotoView, uCrop)
+glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+compiler = { module = "com.github.bumptech.glide:compiler", version.ref = "glide" }
+photoview = { module = "com.github.chrisbanes:PhotoView", version.ref = "photoview" }
+ucrop = { module = "com.github.yalantis:ucrop", version.ref = "ucrop" }
+
+# ML Kit
+vision-common = { group = "com.google.mlkit", name = "vision-common", version.ref = "visionCommon" }
+play-services-mlkit-subject-segmentation = { group = "com.google.android.gms", name = "play-services-mlkit-subject-segmentation", version.ref = "playServicesMlkitSubjectSegmentation" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
