@@ -20,7 +20,7 @@
     <!-- Tiêu đề -->
     <TextView
         android:layout_marginTop="80dp"
-        android:text="Email của bạn là gì?"
+        android:text="@string/auth_email_question"
         android:textColor="#FFFFFF"
         android:textSize="22sp"
         android:textStyle="bold"
@@ -34,7 +34,7 @@
         android:layout_height="55dp"
         android:layout_marginTop="24dp"
         android:background="@drawable/rounded_edittext"
-        android:hint="Địa chỉ email"
+        android:hint="@string/auth_email_hint"
         android:padding="16dp"
         android:textColorHint="#AAAAAA"
         android:textColor="#FFFFFF"
@@ -43,7 +43,7 @@
     <!-- Điều khoản -->
     <TextView
         android:layout_marginTop="60dp"
-        android:text="Thông qua việc chạm vào nút Tiếp tục, bạn đồng ý với các Điều khoản dịch vụ và Chính sách quyền riêng tư của chúng tôi"
+        android:text="@string/auth_terms"
         android:textSize="14sp"
         android:textColor="#BBBBBB"
         android:gravity="center"
@@ -59,7 +59,7 @@
         android:background="@drawable/rounded_button_disabled"
         android:backgroundTint="@color/yellow_button"
         android:enabled="false"
-        android:text="Tiếp tục"
+        android:text="@string/btn_continue"
         android:textColor="#808080" />
 
 </LinearLayout>

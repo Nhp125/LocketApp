@@ -100,7 +100,7 @@ public class SearchActivity extends AppCompatActivity {
         btnSearch.setOnClickListener(v -> {
             String q = etQuery.getText().toString().trim().toLowerCase();
             if (TextUtils.isEmpty(q)) {
-                Toast.makeText(this, "Nhập từ khoá tìm kiếm", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.enter_search_keyword), Toast.LENGTH_SHORT).show();
                 return;
             }
             searchUsers(q);
@@ -192,7 +192,7 @@ public class SearchActivity extends AppCompatActivity {
                         : (u.email != null ? u.email : "Không tên");
 
                 if (isBlocked) {
-                    displayName += " (Đã chặn)";
+                    displayName += getString(R.string.blocked_suffix);
                 }
                 holder.tvName.setText(displayName);
 
@@ -209,14 +209,14 @@ public class SearchActivity extends AppCompatActivity {
                 holder.btnSecondary.setVisibility(View.GONE);
 
                 if (isBlocked) {
-                    holder.btnPrimary.setText("Gỡ chặn");
+                    holder.btnPrimary.setText(getString(R.string.unblock));
                     holder.btnPrimary.setEnabled(true);
                     holder.btnPrimary.setBackgroundTintList(
                             android.content.res.ColorStateList.valueOf(0xFFFF5252)
                     );
                     holder.btnPrimary.setOnClickListener(v -> unblockUserFromSearch(u));
                 } else if ("friend".equals(status)) {
-                    holder.btnPrimary.setText("Bạn bè");
+                    holder.btnPrimary.setText(getString(R.string.friends));
                     holder.btnPrimary.setEnabled(false);
                     holder.btnPrimary.setAlpha(0.5f);
                     holder.btnPrimary.setBackgroundTintList(
@@ -225,7 +225,7 @@ public class SearchActivity extends AppCompatActivity {
                     holder.btnPrimary.setOnClickListener(null);
                 } else if ("sent".equals(status)) {
                     // NÚT VÀNG "Hủy"
-                    holder.btnPrimary.setText("Hủy");
+                    holder.btnPrimary.setText(getString(R.string.cancel));
                     holder.btnPrimary.setEnabled(true);
                     holder.btnPrimary.setAlpha(1.0f);
                     holder.btnPrimary.setBackgroundTintList(
@@ -233,7 +233,7 @@ public class SearchActivity extends AppCompatActivity {
                     );
                     holder.btnPrimary.setOnClickListener(v -> cancelSentRequestFromSearchResults(u));
                 } else if ("incoming".equals(status)) {
-                    holder.btnPrimary.setText("Đã gửi cho bạn");
+                    holder.btnPrimary.setText(getString(R.string.sent_to_you));
                     holder.btnPrimary.setEnabled(false);
                     holder.btnPrimary.setAlpha(0.5f);
                     holder.btnPrimary.setBackgroundTintList(
@@ -241,7 +241,7 @@ public class SearchActivity extends AppCompatActivity {
                     );
                     holder.btnPrimary.setOnClickListener(null);
                 } else {
-                    holder.btnPrimary.setText("Kết bạn");
+                    holder.btnPrimary.setText(getString(R.string.connect));
                     holder.btnPrimary.setEnabled(true);
                     holder.btnPrimary.setAlpha(1.0f);
                     holder.btnPrimary.setBackgroundTintList(
@@ -308,7 +308,7 @@ public class SearchActivity extends AppCompatActivity {
                             .document(myUid)
                             .delete()
                             .addOnSuccessListener(aVoid1 -> {
-                                Toast.makeText(this, "Đã hủy yêu cầu", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(this, getString(R.string.request_cancel_success), Toast.LENGTH_SHORT).show();
 
                                 // FIX 2: Update status → null (có thể gửi lại)
                                 userStatusMap.remove(user.uid);
@@ -345,7 +345,7 @@ public class SearchActivity extends AppCompatActivity {
                             .document(myUid)
                             .delete()
                             .addOnSuccessListener(aVoid1 -> {
-                                Toast.makeText(this, "Đã hủy yêu cầu", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(this, getString(R.string.request_cancel_success), Toast.LENGTH_SHORT).show();
 
                                 // Update status → null
                                 userStatusMap.remove(user.uid);
@@ -431,7 +431,7 @@ public class SearchActivity extends AppCompatActivity {
 
             if (searchResults.isEmpty()) {
                 Log.w(TAG, "⚠️ No results found for: " + q);
-                Toast.makeText(this, "Không tìm thấy kết quả", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.no_results_found), Toast.LENGTH_SHORT).show();
                 tvSearchResultsTitle.setVisibility(View.GONE);
             } else {
                 Log.d(TAG, "✅ Found " + searchResults.size() + " results");
@@ -447,7 +447,7 @@ public class SearchActivity extends AppCompatActivity {
             Log.e(TAG, "   - Error message: " + e.getMessage());
             Log.e(TAG, "───────────────────────────────────────");
 
-            Toast.makeText(this, "Lỗi tìm kiếm: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.search_error) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -457,7 +457,7 @@ public class SearchActivity extends AppCompatActivity {
     private void sendFriendRequest(User targetUser) {
         if (currentUser == null) {
             Log.e(TAG, "❌ Current user is null!");
-            Toast.makeText(this, "Bạn chưa đăng nhập", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.not_logged_in), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -473,19 +473,19 @@ public class SearchActivity extends AppCompatActivity {
 
         if (blockedStatusMap.containsKey(targetUid) && blockedStatusMap.get(targetUid)) {
             Log.w(TAG, "⚠️ Target user is blocked");
-            Toast.makeText(this, "Bạn đã chặn người dùng này. Hãy gỡ chặn trước.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.error_user_blocked), Toast.LENGTH_SHORT).show();
             return;
         }
 
         String status = userStatusMap.get(targetUid);
         if ("friend".equals(status)) {
             Log.w(TAG, "⚠️ Already friends");
-            Toast.makeText(this, "Đã là bạn bè rồi", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.already_friends), Toast.LENGTH_SHORT).show();
             return;
         }
         if ("sent".equals(status)) {
             Log.w(TAG, "⚠️ Request already sent");
-            Toast.makeText(this, "Đã gửi yêu cầu trước đó", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.request_already_sent), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -501,7 +501,7 @@ public class SearchActivity extends AppCompatActivity {
                     if (myUser == null) {
                         Log.e(TAG, "❌ myUser is null even though doc exists!");
                         Log.e(TAG, "   Doc data: " + documentSnapshot.getData());
-                        Toast.makeText(this, "Không tìm thấy thông tin người dùng", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.error_user_not_found), Toast.LENGTH_SHORT).show();
                         return;
                     }
 
@@ -532,7 +532,7 @@ public class SearchActivity extends AppCompatActivity {
                                             Log.d(TAG, "   Path: /users/" + myUid + "/sentRequests/" + targetUid);
                                             Log.d(TAG, "═══════════════════════════════════════");
 
-                                            Toast.makeText(this, "Đã gửi yêu cầu kết bạn", Toast.LENGTH_SHORT).show();
+                                            Toast.makeText(this, getString(R.string.friend_request_sent), Toast.LENGTH_SHORT).show();
 
                                             // Send push notification to target user
                                             NotificationHelper.notifyFriendRequest(this, targetUid);
@@ -553,7 +553,7 @@ public class SearchActivity extends AppCompatActivity {
                                             Log.e(TAG, "   Path: /users/" + myUid + "/sentRequests/" + targetUid);
                                             Log.e(TAG, "───────────────────────────────────────");
 
-                                            Toast.makeText(this, "Lỗi gửi yêu cầu: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                            Toast.makeText(this, getString(R.string.request_send_error) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                                         });
                             })
                             .addOnFailureListener(e -> {
@@ -569,7 +569,7 @@ public class SearchActivity extends AppCompatActivity {
                                 }
 
                                 Log.e(TAG, "───────────────────────────────────────");
-                                Toast.makeText(this, "Lỗi gửi yêu cầu: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(this, getString(R.string.request_send_error) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                             });
                 })
                 .addOnFailureListener(e -> {
@@ -584,7 +584,7 @@ public class SearchActivity extends AppCompatActivity {
                     }
 
                     Log.e(TAG, "───────────────────────────────────────");
-                    Toast.makeText(this, "Không tìm thấy thông tin người dùng: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.error_user_not_found) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
 
@@ -593,12 +593,12 @@ public class SearchActivity extends AppCompatActivity {
      */
     private void unblockUserFromSearch(User user) {
         new android.app.AlertDialog.Builder(this)
-                .setTitle("Gỡ chặn")
-                .setMessage("Bạn có chắc chắn muốn gỡ chặn " + user.displayName + "?")
-                .setPositiveButton("Gỡ chặn", (dialog, which) -> {
+                .setTitle(getString(R.string.unblock))
+                .setMessage(getString(R.string.unblock_confirm, user.displayName))
+                .setPositiveButton(getString(R.string.unblock), (dialog, which) -> {
                     performUnblockFromSearch(user);
                 })
-                .setNegativeButton("Hủy", null)
+                .setNegativeButton(getString(R.string.cancel), null)
                 .show();
     }
 
@@ -611,12 +611,12 @@ public class SearchActivity extends AppCompatActivity {
                 .document(user.uid)
                 .delete()
                 .addOnSuccessListener(aVoid -> {
-                    Toast.makeText(this, "Đã gỡ chặn " + user.displayName, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.unblock_success, user.displayName), Toast.LENGTH_SHORT).show();
                     blockedStatusMap.put(user.uid, false);
                     updateSearchAdapter();
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Lỗi gỡ chặn: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.error_unblock_user) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
 }

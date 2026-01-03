@@ -1,6 +1,7 @@
 package com.example.locketbaseapp.ui.camera;
 
 import android.Manifest;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
@@ -69,6 +70,17 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 
+import com.example.locketbaseapp.database.AppDatabase;
+import com.example.locketbaseapp.model.PendingPost;
+import com.example.locketbaseapp.service.PostUploadWorker;
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.WorkManager;
+import androidx.work.ExistingWorkPolicy;
+import androidx.work.Constraints;
+import androidx.work.NetworkType;
+import com.google.gson.Gson;
+import com.example.locketbaseapp.utils.LocaleHelper;
+
 public class CameraActivity extends AppCompatActivity {
 
     // UI Components
@@ -116,6 +128,12 @@ public class CameraActivity extends AppCompatActivity {
     private FrameLayout fireAnimationLayout;
     private Button btnAudience;
     private List<String> selectedFriendIds = new ArrayList<>();
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase));
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -155,7 +173,7 @@ public class CameraActivity extends AppCompatActivity {
                 // Nếu người dùng vừa đồng ý -> Bật camera ngay
                 startCamera();
             } else {
-                Toast.makeText(this, "Bạn cần cấp quyền Camera để sử dụng ứng dụng.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.camera_permission_required), Toast.LENGTH_SHORT).show();
                 finish();
             }
         }
@@ -189,7 +207,7 @@ public class CameraActivity extends AppCompatActivity {
                     } catch (Exception e) {
                         e.printStackTrace();
                         runOnUiThread(() -> {
-                            Toast.makeText(this, "Lỗi xử lý ảnh: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(this, getString(R.string.error_process_image) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                             if (allPermissionsGranted()) startCamera();
                         });
                     }
@@ -255,103 +273,84 @@ public class CameraActivity extends AppCompatActivity {
 
     private void uploadPhoto(File fileToUpload) {
         if (fileToUpload == null || !fileToUpload.exists()) {
-            runOnUiThread(() -> Toast.makeText(this, "Không có ảnh để upload!", Toast.LENGTH_SHORT).show());
+            runOnUiThread(() -> Toast.makeText(this, getString(R.string.error_no_image), Toast.LENGTH_SHORT).show());
             return;
         }
         btnPost.setEnabled(false);
         String finalCaption;
 
         if (locationContainer.getVisibility() == View.VISIBLE) {
-            // User chọn LOCATION
             finalCaption = tvLocation.getText().toString().trim();
-
         } else {
-            // User chọn CAPTION
             finalCaption = etCaption.getText().toString().trim();
         }
+
         if (FirebaseAuth.getInstance().getCurrentUser() == null) return;
         String currentUserId = FirebaseAuth.getInstance().getCurrentUser().getUid();
 
-        cameraExecutor.execute(() -> {
-            try {
-                // 1. Upload ảnh lên Supabase Storage
-                OkHttpClient client = new OkHttpClient();
-                RequestBody body = RequestBody.create(fileToUpload, MediaType.parse("image/jpeg"));
-                String fileName = "post_" + System.currentTimeMillis() + ".jpg";
-                String uploadUrl = SUPABASE_URL + "/storage/v1/object/" + BUCKET_NAME + "/" + fileName;
+        // 1. Resolve Visible List (Async)
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        db.collection("users").document(currentUserId).collection("friends")
+                .get()
+                .addOnSuccessListener(friendsSnapshot -> {
+                    List<String> visibleTo = new ArrayList<>();
+                    if (selectedFriendIds.isEmpty()) {
+                        for (DocumentSnapshot friendDoc : friendsSnapshot.getDocuments()) {
+                            visibleTo.add(friendDoc.getId());
+                        }
+                    } else {
+                        visibleTo.addAll(selectedFriendIds);
+                    }
+                    visibleTo.add(currentUserId);
 
-                Request request = new Request.Builder()
-                        .url(uploadUrl)
-                        .addHeader("Authorization", "Bearer " + SUPABASE_KEY)
-                        .addHeader("apikey", SUPABASE_KEY)
-                        .addHeader("x-upsert", "true")
-                        .put(body)
-                        .build();
+                    // 2. Save to Local DB (Queue)
+                    cameraExecutor.execute(() -> {
+                        try {
+                            String visibleToJson = new Gson().toJson(visibleTo);
+                            PendingPost post = new PendingPost(
+                                    fileToUpload.getAbsolutePath(),
+                                    finalCaption,
+                                    visibleToJson,
+                                    isSecureMode,
+                                    System.currentTimeMillis()
+                            );
+                            
+                            AppDatabase.getDatabase(this).pendingPostDao().insert(post);
 
-                Response response = client.newCall(request).execute();
+                            // 3. Trigger Worker
+                            OneTimeWorkRequest uploadWork = new OneTimeWorkRequest.Builder(PostUploadWorker.class)
+                                    .setConstraints(new Constraints.Builder()
+                                            .setRequiredNetworkType(NetworkType.CONNECTED)
+                                            .build())
+                                    .build();
 
-                if (response.isSuccessful()) {
-                    String publicUrl = SUPABASE_URL + "/storage/v1/object/public/" + BUCKET_NAME + "/" + fileName;
+                            WorkManager.getInstance(this).enqueueUniqueWork(
+                                    "PostUpload",
+                                    ExistingWorkPolicy.APPEND, // Append to keep order
+                                    uploadWork
+                            );
 
-                    // 2. Lưu thông tin bài viết vào Firestore
-                    FirebaseFirestore db = FirebaseFirestore.getInstance();
-                    db.collection("users").document(currentUserId).collection("friends")
-                            .get()
-                            .addOnSuccessListener(friendsSnapshot -> {
-                                List<String> visibleTo = new ArrayList<>();
-                                if (selectedFriendIds.isEmpty()) {
-                                    // Nếu không chọn ai -> Thêm tất cả bạn bè (Logic cũ)
-                                    for (DocumentSnapshot friendDoc : friendsSnapshot.getDocuments()) {
-                                        visibleTo.add(friendDoc.getId());
-                                    }
-                                } else {
-                                    // Chỉ thêm những người đã chọn
-                                    visibleTo.addAll(selectedFriendIds);
-                                }
-                                visibleTo.add(currentUserId);
-
-                                Map<String, Object> postData = new HashMap<>();
-                                postData.put("userId", currentUserId);
-                                postData.put("imageUrl", publicUrl);
-                                postData.put("caption", finalCaption);
-                                postData.put("timestamp", FieldValue.serverTimestamp());
-                                postData.put("visibleTo", visibleTo);
-                                postData.put("isSecure", isSecureMode);
-
-                                db.collection("posts").add(postData)
-                                        .addOnSuccessListener(docRef -> {
-                                            runOnUiThread(() -> {
-                                                Toast.makeText(this, "Đăng ảnh thành công!", Toast.LENGTH_SHORT).show();
-                                                resetUI();
-                                                updateStreak(currentUserId);
-                                                
-                                                // Trigger push notification to friends
-                                                NotificationHelper.notifyNewPost(
-                                                        CameraActivity.this,
-                                                        docRef.getId(),
-                                                        publicUrl,
-                                                        finalCaption
-                                                );
-                                            });
-                                        })
-                                        .addOnFailureListener(e -> {
-                                            runOnUiThread(() -> Toast.makeText(this, "Lỗi lưu bài viết: " + e.getMessage(), Toast.LENGTH_LONG).show());
-                                        });
-                            })
-                            .addOnFailureListener(e -> {
-                                runOnUiThread(() -> Toast.makeText(this, "Lỗi lấy danh sách bạn bè", Toast.LENGTH_LONG).show());
+                            runOnUiThread(() -> {
+                                Toast.makeText(this, getString(R.string.posting_offline), Toast.LENGTH_SHORT).show();
+                                resetUI();
+                                // Optimistically update Streak? Maybe later.
                             });
 
-                } else {
-                    String errorBody = response.body() != null ? response.body().string() : "unknown";
-                    runOnUiThread(() -> Toast.makeText(this, "Upload thất bại (" + response.code() + ")", Toast.LENGTH_LONG).show());
-                }
-                response.close();
-            } catch (Exception e) {
-                runOnUiThread(() -> Toast.makeText(this, "Lỗi upload: " + e.getMessage(), Toast.LENGTH_LONG).show());
-                e.printStackTrace();
-            }
-        });
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            runOnUiThread(() -> {
+                                Toast.makeText(this, getString(R.string.error_save_offline) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                btnPost.setEnabled(true);
+                            });
+                        }
+                    });
+                })
+                .addOnFailureListener(e -> {
+                    runOnUiThread(() -> {
+                        Toast.makeText(this, getString(R.string.error_connect_friends) + ": " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        btnPost.setEnabled(true);
+                    });
+                });
     }
 
     // --- CAMERA CONTROL ---
@@ -378,7 +377,7 @@ public class CameraActivity extends AppCompatActivity {
             @Override
             public void onError(@NonNull ImageCaptureException exception) {
                 runOnUiThread(() -> {
-                    Toast.makeText(CameraActivity.this, "Lỗi chụp: " + exception.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(CameraActivity.this, getString(R.string.error_capture) + ": " + exception.getMessage(), Toast.LENGTH_SHORT).show();
                     if (camera != null) camera.getCameraControl().enableTorch(false);
                 });
             }
@@ -442,7 +441,7 @@ public class CameraActivity extends AppCompatActivity {
     private void toggleFlash() {
         flashEnabled = !flashEnabled;
         btnFlash.setActivated(flashEnabled);
-        Toast.makeText(this, flashEnabled ? "Flash bật" : "Flash tắt", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(flashEnabled ? R.string.flash_on : R.string.flash_off), Toast.LENGTH_SHORT).show();
     }
 
     // --- SETUP VIEW & LISTENERS ---
@@ -503,7 +502,7 @@ public class CameraActivity extends AppCompatActivity {
         btnAudience.setOnClickListener(v -> showAudienceDialog());
         btnMagic.setOnClickListener(v -> {
             if (photoFile == null || !photoFile.exists()) {
-                Toast.makeText(this, "Chưa có ảnh!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.no_image_yet), Toast.LENGTH_SHORT).show();
                 return;
             }
             Bitmap bitmapForAI = ImageUtil.getResizedBitmapFromFile(photoFile);
@@ -539,7 +538,7 @@ public class CameraActivity extends AppCompatActivity {
                 ivSecurityIcon.setImageResource(R.drawable.ic_shield_on);
                 ivSecurityIcon.setColorFilter(android.graphics.Color.parseColor("#FFD700"));
                 tvSecurityLabel.setTextColor(android.graphics.Color.parseColor("#FFD700"));
-                tvSecurityLabel.setText("Đã bật chống chụp ảnh");
+                tvSecurityLabel.setText(getString(R.string.screenshot_prevention_on));
 
                 v.performHapticFeedback(android.view.HapticFeedbackConstants.CONTEXT_CLICK);
             } else {
@@ -547,7 +546,7 @@ public class CameraActivity extends AppCompatActivity {
                 ivSecurityIcon.setImageResource(R.drawable.ic_shield_off);
                 ivSecurityIcon.setColorFilter(android.graphics.Color.parseColor("#80FFFFFF"));
                 tvSecurityLabel.setTextColor(android.graphics.Color.parseColor("#80FFFFFF"));
-                tvSecurityLabel.setText("Chặn chụp màn hình");
+                tvSecurityLabel.setText(getString(R.string.screenshot_prevention_title));
             }
         });
     }
@@ -567,7 +566,7 @@ public class CameraActivity extends AppCompatActivity {
         if (FirebaseAuth.getInstance().getCurrentUser() == null) return;
 
         if (friendUid.equals(FirebaseAuth.getInstance().getCurrentUser().getUid())) {
-            Toast.makeText(this, "Bạn không thể kết bạn với chính mình", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.error_self_friend), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -578,13 +577,13 @@ public class CameraActivity extends AppCompatActivity {
                         String name = user != null && user.displayName != null ? user.displayName : "Người dùng";
 
                         new androidx.appcompat.app.AlertDialog.Builder(this)
-                                .setTitle("Kết bạn")
-                                .setMessage("Gửi lời mời kết bạn tới " + name + "?")
-                                .setPositiveButton("Gửi", (dialog, which) -> sendFriendRequest(friendUid))
-                                .setNegativeButton("Hủy", null)
+                                .setTitle(getString(R.string.connect))
+                                .setMessage(getString(R.string.share_message) + " " + name + "?")
+                                .setPositiveButton(getString(R.string.send), (dialog, which) -> sendFriendRequest(friendUid))
+                                .setNegativeButton(getString(R.string.cancel), null)
                                 .show();
                     } else {
-                        Toast.makeText(this, "Người dùng không tồn tại", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.user_not_exist), Toast.LENGTH_SHORT).show();
                     }
                 });
     }
@@ -600,7 +599,7 @@ public class CameraActivity extends AppCompatActivity {
                 me.uid = currentUserId;
                 db.collection("users").document(targetUid).collection("friendRequests").document(currentUserId).set(me)
                         .addOnSuccessListener(aVoid -> {
-                            Toast.makeText(this, "Đã gửi lời mời!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(this, getString(R.string.invitation_sent), Toast.LENGTH_SHORT).show();
                         });
             }
         });
@@ -615,7 +614,7 @@ public class CameraActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     int count = queryDocumentSnapshots.size();
-                    tvFriendCount.setText(count + " người bạn");
+                    tvFriendCount.setText(getString(R.string.friend_count_format, count));
                 });
     }
 
@@ -734,7 +733,7 @@ public class CameraActivity extends AppCompatActivity {
         Location location = locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER);
 
         if (location == null) {
-            tvLocation.setText("Không lấy được vị trí");
+            tvLocation.setText(getString(R.string.error_location_unavailable));
             return;
         }
 
@@ -768,7 +767,7 @@ public class CameraActivity extends AppCompatActivity {
 
             } catch (Exception e) {
                 runOnUiThread(() ->
-                        tvLocation.setText("Lỗi API: " + e.getMessage()));
+                        tvLocation.setText(getString(R.string.error_api) + ": " + e.getMessage()));
             }
         }).start();
     }
@@ -863,7 +862,7 @@ public class CameraActivity extends AppCompatActivity {
     // Các mốc: 10, 100, 200...
     if (streak == 10 || streak == 100 || streak == 200 || streak == 500) {
         runOnUiThread(() -> {
-            tvMilestone.setText("Chúc mừng! " + streak + " ngày chuỗi lửa!");
+            tvMilestone.setText(getString(R.string.streak_congrats, streak));
             fireAnimationLayout.setVisibility(View.VISIBLE);
             
             // Tự động ẩn sau 3 giây
@@ -892,7 +891,7 @@ public class CameraActivity extends AppCompatActivity {
                 i++;
             }
             new androidx.appcompat.app.AlertDialog.Builder(this)
-                .setTitle("Chọn người xem")
+                .setTitle(getString(R.string.select_audience))
                 .setMultiChoiceItems(names.toArray(new String[0]), checkedItems, (dialog, which, isChecked) -> {
                     String id = ids.get(which);
                     if (isChecked) {
@@ -902,7 +901,7 @@ public class CameraActivity extends AppCompatActivity {
                     }
                 })
                 .setPositiveButton("Xong", (dialog, which) -> {
-                    if (selectedFriendIds.isEmpty()) btnAudience.setText("Tất cả");
+                    if (selectedFriendIds.isEmpty()) btnAudience.setText(getString(R.string.all));
                     else btnAudience.setText(selectedFriendIds.size() + " bạn bè");
                 })
                 .show();

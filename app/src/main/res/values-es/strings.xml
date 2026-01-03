@@ -1,0 +1,292 @@
+﻿<resources>
+    <string name="app_name">LocketBaseApp</string>
+    <string name="permission_required">Permission Required</string>
+    <string name="permission_message">This app needs storage permission</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="post">Post</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="loading">Loading...</string>
+    <string name="api_key">AIzaSyBueyUBH8crv_wFEeiVVWvEoVl7DOMr-jQ</string>
+    <string name="nebiusai_token">v1.CmQKHHN0YXRpY2tleS1lMDB3ZTN6YmZiNXczazhmc2gSIXNlcnZpY2VhY2NvdW50LWUwMHpucnA4emM5dDZqaGs2YzIMCNyipskGENPX1MEBOgwI2qW-lAcQgIXviQNAAloDZTAw.AAAAAAAAAAFcnS3B-PamcjQsdN_x3Vl8vlZWrMLyzCk5uXdUOZPNVkRpzD-hkN0gHs-FpvYFMNtZmMPEftBsYAm4oArpqa0F</string>
+    <string name = "SUPABASE_URL">https://gqfavqyhvdbarymqulkd.supabase.co</string>
+    <string name = "SUPABASE_KEY">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxZmF2cXlodmRiYXJ5bXF1bGtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTQ5ODksImV4cCI6MjA3NzMzMDk4OX0.5aDWgzMuiiOeO1dWe_jS0ySC8FvaF9gAbbuHYOoxaa4</string>
+    <string name = "BUCKET_NAME">mobile_locket</string>
+
+    <string name="change_language">Cambiar idioma</string>
+    <string name="posting_offline">Guardado! Se publicará cuando esté en línea.</string>
+    <string name="error_no_image">No hay imagen para subir!</string>
+    <string name="upload_success">Publicado con éxito!</string>
+    <string name="upload_failed">Fallo en la carga</string>
+    <string name="error_camera_permission">Se necesita permiso de cámara.</string>
+    <string name="flash_on">Flash Encendido</string>
+    <string name="flash_off">Flash Apagado</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="logout_confirm_title">Cerrar sesión</string>
+    <string name="logout_confirm_message">Estás seguro de que quieres cerrar sesión?</string>
+    <string name="logout_success">Sesión cerrada</string>
+
+    <string name="no_images">Sin imágenes</string>
+    <string name="brightness">Brillo</string>
+    <string name="contrast">Contraste</string>
+    <string name="filter">Filtro</string>
+
+    <string name="invite_friends">Invita amigos a Locket!</string>
+    <string name="edit_photo">Editar foto</string>
+    <string name="widget_settings">Configuración de Widget</string>
+    <string name="add_widget">Añadir Widget</string>
+    <string name="how_to_add_widget">Cómo añadir Widget</string>
+    <string name="widget_chain">Cadena de Widget</string>
+    <string name="general">General</string>
+    <string name="edit_name">Editar nombre</string>
+    <string name="change_phone">Cambiar teléfono</string>
+    <string name="change_email">Cambiar Email</string>
+    <string name="about">Acerca de</string>
+    <string name="share_locket">Compartir Locket</string>
+    <string name="rate_locket">Calificar Locket</string>
+    <string name="terms_of_service">Términos de servicio</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="danger_zone">Zona de peligro</string>
+    <string name="delete_account">Eliminar cuenta</string>
+    <string name="delete_account_confirm">Seguro que quieres eliminar tu cuenta? Esta acción no se puede deshacer.</string>
+    <string name="social_tiktok">TikTok</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="social_twitter">Twitter</string>
+    <!-- Common Actions -->
+    <string name="send">Enviar</string>
+    <string name="report">Reportar</string>
+    <string name="block">Bloquear</string>
+    <string name="unfriend">Eliminar amigo</string>
+    <string name="agree">Aceptar</string>
+    <string name="decline">Rechazar</string>
+    <string name="copy_text">Copiar</string>
+    <string name="recall_message">Anular</string>
+    <string name="view_more">Ver más</string>
+
+    <!-- Friends / Status -->
+    <string name="friends">Amigos</string>
+    <string name="active_now">Activo ahora</string>
+    <string name="friend_requests">Solicitudes</string>
+    <string name="sent_requests">Enviadas</string>
+    <string name="your_friends">Tus amigos</string>
+    <string name="add_new_friend">Añadir amigo</string>
+    <string name="find_friends_apps">Buscar amigos</string>
+    <string name="others">Otros</string>
+    <string name="blocked">Bloqueados</string>
+    <string name="connect">Conectar</string>
+    
+    <!-- Chat / Messages -->
+    <string name="sent">Enviado</string>
+    <string name="no_reply_yet">¡Sin respuesta aún!</string>
+    <string name="ai_thinking">✨ IA pensando</string>
+    <!-- Batch 2: Java Strings -->
+    <string name="error_missing_friend_info">Error: falta información</string>
+    <string name="message_copied">Mensaje copiado</string>
+    <string name="confirm_recall">¿Anular este mensaje?</string>
+    <string name="message_revoked">Mensaje anulado</string>
+    <string name="message_recalled_success">Mensaje anulado con éxito</string>
+    <string name="confirm_unfriend">¿Eliminar a %s?</string>
+    <string name="deleted_friend">%s eliminado</string>
+    <string name="report_sent">Reporte enviado</string>
+    <string name="block_user">Bloquear usuario</string>
+    <string name="block_confirm_message">No recibirás mensajes de %s.</string>
+    <string name="blocked_user_success">%s bloqueado</string>
+    <string name="error_send">Error al enviar</string>
+    <string name="no_friends">Sin amigos</string>
+    <string name="share_message">Añádeme en Locket: </string>
+    <string name="friend_accepted">Solicitud aceptada</string>
+    <string name="friend_declined">Solicitud rechazada</string>
+    <string name="request_cancelled">Solicitud cancelada</string>
+    <string name="remove_friend_title">Eliminar amigo</string>
+    <string name="blocked_users_title">Usuarios bloqueados</string>
+    <string name="unblock">Desbloquear</string>
+    <string name="unblock_confirm">¿Desbloquear a %s?</string>
+    <string name="unblock_success">%s desbloqueado</string>
+    <string name="collapse">Colapsar</string>
+    <string name="friends_count_format">Amigos (%d)</string>
+    <string name="view_more_count_format">Ver más (%d)</string>
+    <!-- Batch 3: More Java Strings -->
+    <string name="error_user_not_found">Usuario no encontrado</string>
+    <string name="error_add_friend">Error al añadir</string>
+    <string name="error_accept_request">Error al aceptar</string>
+    <string name="error_get_info">Error de información</string>
+    <string name="error_decline_request">Error al rechazar</string>
+    <string name="error_cancel_request">Error al cancelar</string>
+    <string name="remove_friend_success">Amigo eliminado</string>
+    <string name="error_delete_friend">Error al eliminar</string>
+    <string name="error_block_user">Error al bloquear</string>
+    <string name="error_unblock_user">Error al desbloquear</string>
+    <string name="error_user_blocked">Usuario bloqueado. Desbloquéalo primero.</string>
+    <string name="active_ago">Activo hace %s</string>
+    <string name="date_format_short_pattern">d MMM</string>
+    <!-- Batch 4: Search & Time -->
+    <string name="enter_search_keyword">Buscar</string>
+    <string name="no_results_found">Sin resultados</string>
+    <string name="search_error">Error de búsqueda</string>
+    <string name="not_logged_in">No has iniciado sesión</string>
+    <string name="already_friends">Ya son amigos</string>
+    <string name="request_already_sent">Solicitud ya enviada</string>
+    <string name="friend_request_sent">Solicitud enviada</string>
+    <string name="request_send_error">Error de envío</string>
+    <string name="request_cancel_success">Solicitud cancelada</string>
+    <string name="blocked_suffix"> (Bloq)</string>
+    <string name="sent_to_you">Enviado a ti</string>
+    <string name="just_now">Ahora</string>
+    <string name="minutes_ago">Hace %d min</string>
+    <string name="hours_ago">Hace %d h</string>
+    <string name="days_ago">Hace %d d</string>
+    <string name="weeks_ago">Hace %d sem</string>
+    <!-- Batch 7: Profile & Camera -->
+    <string name="account_deleted">Cuenta eliminada</string>
+    <string name="relogin_required">Reiniciar sesión</string>
+    <string name="error_delete_account">Error al eliminar</string>
+    <string name="error_delete_firestore">Error de datos</string>
+    <string name="avatar_change_success">Avatar cambiado</string>
+    <string name="error_save_firestore">Error al guardar</string>
+    <string name="error_upload">Error de subida</string>
+    <string name="email">Email</string>
+    <string name="camera_permission_required">Permiso de cámara requerido</string>
+    <string name="error_process_image">Error de imagen</string>
+    <string name="error_save_offline">Error offline</string>
+    <string name="error_connect_friends">Error de conexión</string>
+    <string name="error_capture">Error de captura</string>
+    <string name="no_image_yet">¡Sin imagen!</string>
+    <string name="screenshot_prevention_on">Prev. captura activada</string>
+    <string name="screenshot_prevention_title">Prev. captura</string>
+    <string name="error_self_friend">No puedes añadirte a ti mismo</string>
+    <string name="user_not_exist">Usuario inexistente</string>
+    <string name="invitation_sent">¡Invitación enviada!</string>
+    <string name="error_location_unavailable">Ubicación no disponible</string>
+    <string name="error_api">Error de API</string>
+    <string name="streak_congrats">¡Felicidades! ¡%d días!</string>
+    <string name="select_audience">Seleccionar audiencia</string>
+    <string name="all">Todos</string>
+
+    <!-- Batch 8: Comprehensive Localization (Calendar, Chat, Friends) -->
+    <string name="calendar_month_pattern">%1$02d/%2$d</string>
+    <string name="history_title">Historial</string>
+    <string name="messages_title">Mensajes</string>
+    <string name="active_status_enabled">Estado activo activado</string>
+    <string name="active_status_disabled">Estado activo desactivado</string>
+    <string name="self_destruct_timer_message">Autodestrucción en %s</string>
+    <string name="self_destruct_disabled_message">Autodestrucción desactivada</string>
+    <string name="message_revoked_by_you">🔄 Anulaste un mensaje</string>
+    <string name="message_revoked_by_user">🔄 Mensaje anulado</string>
+    <string name="friend_action_info">Info</string>
+    <string name="error_msg_id_not_found">Error: ID no encontrado</string>
+    <string name="error_recall_failed">Fallo al anular</string>
+    <string name="error_report_failed">Fallo al reportar</string>
+    <string name="date_format_full_pattern">d MMM HH:mm</string>
+
+    <!-- Batch 9: Camera Layout -->
+    <string name="caption_hint">Añade un mensaje</string>
+    <string name="location_loading">Obteniendo ubicación...</string>
+    <string name="total_posts_placeholder">0 lockets</string>
+    <string name="milestone_placeholder">¡Felicidades! ¡10 Días!</string>
+    <string name="friends_count_placeholder">0 amigos</string>
+    <string name="error_load_stickers">Failed to load stickers</string>
+
+    <!-- Phase 4: User Feedback & Deep Localization -->
+    <!-- Friend Search -->
+    <string name="search_friends_title">Search Friends</string>
+    <string name="search_hint_name_email">Search by name or email</string>
+    <string name="btn_search">SEARCH</string>
+    <string name="search_results_title">Search Results</string>
+    <string name="sent_requests_title">Requests Sent</string>
+    <string name="search_bar_hint_home">Find a new friend</string>
+
+    <!-- Note Posting -->
+    <string name="new_note_title">New Note</string>
+    <string name="share_action">Share</string>
+    <string name="share_thought_hint">Share a thought...</string>
+    <string name="note_visibility_disclaimer">Friends can view your note for 24 hours.</string>
+
+    <!-- Chat List -->
+    <string name="menu_active_status">Active Status</string>
+
+    <!-- AI / Emoji -->
+    <string name="ai_analyze_face">Face Analysis</string>
+
+    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
+    <string name="error_gemini_json">Gemini JSON Error: %s</string>
+    <string name="error_gemini_api">Gemini Error: %s</string>
+    <string name="error_gemini_network">Gemini Network Error: %s</string>
+    <string name="error_parse_json">JSON Parse Error: %s</string>
+    <string name="error_silicon_api">Silicon API Error: %s</string>
+    <string name="error_network_generic">Network Error: %s</string>
+    <string name="error_download_image">Failed to download image: %s</string>
+    <string name="section_blocked">Blocked</string>
+
+    <!-- Note Settings & Toasts -->
+    <string name="toast_settings_saved">Settings saved!</string>
+    <string name="dialog_select_audience">Select Viewers</string>
+    <string name="btn_save">Save</string>
+    <string name="toast_friends_selected">Selected %d friends</string>
+    <string name="toast_enter_content">Please enter content!</string>
+    <string name="toast_note_shared">Note shared!</string>
+    <string name="error_prefix">Error: %s</string>
+    
+    <string name="settings_audience_header">Who can see this?</string>
+    <string name="option_audience_friends">My Friends</string>
+    <string name="option_audience_custom">Custom...</string>
+    <string name="option_audience_private">Only Me</string>
+    <string name="settings_duration_header">Duration</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <!-- Friend Bottom Sheet -->
+    <string name="friends_sheet_title">Friends</string>
+    <string name="search_bar_hint_sheet">Add a new friend</string>
+    <string name="find_friends_apps_title">Find friends from other apps</string>
+    <string name="app_messenger">Messenger</string>
+    <string name="app_zalo">Zalo</string>
+    <string name="app_insta">Insta</string>
+    <string name="app_others">Others</string>
+    <string name="section_requests_received">Friend requests</string>
+    <string name="section_requests_sent">Requests sent</string>
+    <string name="section_your_friends">Your friends</string>
+    <string name="btn_see_more">See more</string>
+
+    <string name="new_note_settings_title">Note Settings</string>
+    <string name="option_audience_friends_sub">Your Locket friends</string>
+    <string name="option_audience_custom_sub">Choose specific friends</string>
+    <string name="option_audience_private_sub">Only you can see this</string>
+    <string name="note_cross_post_disclaimer">Your note will also appear on Messenger (simulated).</string>
+    <!-- Batch 11: Layouts & Dialogs -->
+    <string name="auth_email_question">What is your email?</string>
+    <string name="auth_email_hint">Email address</string>
+    <string name="auth_terms">By tapping Continue, you agree to our Terms of Service and Privacy Policy</string>
+    <string name="btn_continue">Continue</string>
+    <string name="create_account_title">Choose your name and password</string>
+    <string name="hint_your_name">Your name</string>
+    <string name="hint_password">Password</string>
+    <string name="password_length_hint">Your password must be at least 8 characters</string>
+    <string name="btn_continue_arrow">Continue →</string>
+    <string name="login_title">Enter your password</string>
+    <string name="btn_forgot_password">Forgot password?</string>
+    <string name="main_slogan">Live photos from friends,\nright on your Home Screen</string>
+    <string name="btn_create_account">Create an account</string>
+    <string name="btn_login">Log In</string>
+    <string name="btn_cancel_settings">Cancel</string>
+    <string name="note_settings_audience_title">Who can see your note?</string>
+    <string name="note_settings_duration_title">Show note for</string>
+    <string name="duration_24h">24 hours</string>
+    <string name="duration_12h">12 hours</string>
+    <string name="duration_6h">6 hours</string>
+    <string name="duration_3h">3 hours</string>
+    <string name="chat_no_reply">No reply yet!</string>
+    <string name="btn_add_friend">Add Friend</string>
+    <string name="error_login_required_sticker">Please login to view stickers.</string>
+    <string name="dialog_self_destruct_title">Choose self-destruct timer</string>
+    <string name="timer_5s">5 seconds</string>
+    <string name="timer_30s">30 seconds</string>
+    <string name="timer_1m">1 minute</string>
+    <string name="timer_5m">5 minutes</string>
+    <string name="timer_30m">30 minutes</string>
+    <string name="timer_1h">1 hour</string>
+    <string name="unit_second">second</string>
+    <string name="unit_minute">minute</string>
+    <string name="unit_hour">hour</string>
+</resources>

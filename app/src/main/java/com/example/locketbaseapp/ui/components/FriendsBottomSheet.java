@@ -235,16 +235,16 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                     Log.d("HomeActivity", "Friends count: " + count);
                     if (tvFriendsCount != null) {
                         if (count == 0) {
-                            tvFriendsCount.setText("Chưa có bạn bè");
+                            tvFriendsCount.setText(getString(R.string.no_friends));
                         } else {
-                            tvFriendsCount.setText("Bạn bè của bạn ("+ count + ")");
+                            tvFriendsCount.setText(getString(R.string.friends_count_format, count));
                         }
                     }
                 })
                 .addOnFailureListener(e -> {
                     Log.e("HomeActivity", "Error loading friends count", e);
                     if (tvFriendsCount != null) {
-                        tvFriendsCount.setText("... bạn bè");
+                        tvFriendsCount.setText("... " + getString(R.string.friends));
                     }
                 });
     }
@@ -252,7 +252,7 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
     private void shareLink(String packageName) {
         String currentUserId = FirebaseAuth.getInstance().getCurrentUser().getUid();
         String link = "locketbase://add_friend?uid=" + currentUserId;
-        String message = "Tôi muốn thêm bạn vào màn hình chính của tôi qua Locket. Chạm vào liên kết để chấp nhận \uD83D\uDC9B " + link;
+        String message = getString(R.string.share_message) + link;
 
         Intent shareIntent = new Intent(Intent.ACTION_SEND);
         shareIntent.setType("text/plain");
@@ -371,7 +371,7 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
             // Add "Everyone" option
             User all = new User();
             all.uid = "ALL";
-            all.displayName = "Mọi người";
+            all.displayName = getString(R.string.audience_everyone);
             allFriends.add(all);
 
             // Add "Me" option
@@ -405,9 +405,9 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                  count = Math.max(0, count - 2);
             }
             if (count == 0) {
-                tvFriendsCount.setText("Chưa có bạn bè");
+                tvFriendsCount.setText(getString(R.string.no_friends));
             } else {
-                tvFriendsCount.setText("Bạn bè của bạn ("+ count + ")");
+                tvFriendsCount.setText(getString(R.string.friends_count_format, count));
             }
         }
     }
@@ -557,7 +557,7 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                             }
 
                             if (tvBlockedCount != null) {
-                                tvBlockedCount.setText("Người dùng bị chặn (" + blockedUsers.size() + ")");
+                                tvBlockedCount.setText(getString(R.string.blocked_users_title) + " (" + blockedUsers.size() + ")");
                             }
                         }
                     }
@@ -601,10 +601,10 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
         if (tvSeeMore == null) return;
         
         if (isExpanded) {
-            tvSeeMore.setText("Thu gọn");
+            tvSeeMore.setText(getString(R.string.collapse));
         } else {
             int remainingCount = allFriends.size() - MAX_INITIAL_FRIENDS;
-            tvSeeMore.setText("Xem thêm (" + remainingCount + ")");
+            tvSeeMore.setText(getString(R.string.view_more_count_format, remainingCount));
         }
     }
 
@@ -618,9 +618,9 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
         }
         
         if (count == 0) {
-            tvTitle.setText("Bạn bè");
+            tvTitle.setText(getString(R.string.friends));
         } else {
-            tvTitle.setText(count + " bạn bè");
+            tvTitle.setText(getString(R.string.friends_count_format, count));
         }
     }
 
@@ -636,7 +636,7 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                 .addOnSuccessListener(documentSnapshot -> {
                     User myUser = documentSnapshot.toObject(User.class);
                     if (myUser == null) {
-                        Toast.makeText(getContext(), "Không tìm thấy thông tin người dùng", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), getString(R.string.error_user_not_found), Toast.LENGTH_SHORT).show();
                         return;
                     }
 
@@ -672,7 +672,7 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                                                                 .addOnSuccessListener(aVoid3 -> {
                                                                     Log.d("FriendsBottomSheet", "Deleted from friend's sentRequests");
 
-                                                                    Toast.makeText(getContext(), "Đã chấp nhận lời mời kết bạn", Toast.LENGTH_SHORT).show();
+                                                                    Toast.makeText(getContext(), getString(R.string.friend_accepted), Toast.LENGTH_SHORT).show();
                                                                     
                                                                     // Send push notification to the user who sent the request
                                                                     NotificationHelper.notifyFriendAccepted(getContext(), user.uid);
@@ -688,17 +688,17 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                                         })
                                         .addOnFailureListener(e -> {
                                             Log.e("FriendsBottomSheet", "Error adding to friend's list", e);
-                                            Toast.makeText(getContext(), "Lỗi thêm bạn bè: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                            Toast.makeText(getContext(), getString(R.string.error_add_friend) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                                         });
                             })
                             .addOnFailureListener(e -> {
                                 Log.e("FriendsBottomSheet", "Error adding friend", e);
-                                Toast.makeText(getContext(), "Lỗi chấp nhận yêu cầu: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getContext(), getString(R.string.error_accept_request) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                             });
                 })
                 .addOnFailureListener(e -> {
                     Log.e("FriendsBottomSheet", "Error getting user info", e);
-                    Toast.makeText(getContext(), "Lỗi lấy thông tin: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), getString(R.string.error_get_info) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
 
@@ -723,17 +723,17 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                             .delete()
                             .addOnSuccessListener(aVoid1 -> {
                                 Log.d("FriendsBottomSheet", "Deleted from their sentRequests");
-                                Toast.makeText(getContext(), "Đã từ chối lời mời kết bạn", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getContext(), getString(R.string.friend_declined), Toast.LENGTH_SHORT).show();
                                 // loadFriendRequests(); removed
                             })
                             .addOnFailureListener(e -> {
                                 Log.e("FriendsBottomSheet", "Error deleting sentRequests", e);
-                                Toast.makeText(getContext(), "Lỗi từ chối yêu cầu: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getContext(), getString(R.string.error_decline_request) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                             });
                 })
                 .addOnFailureListener(e -> {
                     Log.e("FriendsBottomSheet", "Error declining request", e);
-                    Toast.makeText(getContext(), "Lỗi từ chối yêu cầu: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), getString(R.string.error_decline_request) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
 
@@ -759,17 +759,17 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                             .delete()
                             .addOnSuccessListener(aVoid1 -> {
                                 Log.d("FriendsBottomSheet", "Deleted from their friendRequests");
-                                Toast.makeText(getContext(), "Đã hủy yêu cầu kết bạn", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getContext(), getString(R.string.request_cancelled), Toast.LENGTH_SHORT).show();
                                 // loadSentRequests(); removed
                             })
                             .addOnFailureListener(e -> {
                                 Log.e("FriendsBottomSheet", "Error deleting their friendRequests", e);
-                                Toast.makeText(getContext(), "Lỗi hủy yêu cầu: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getContext(), getString(R.string.error_cancel_request) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                             });
                 })
                 .addOnFailureListener(e -> {
                     Log.e("FriendsBottomSheet", "Error cancelling sent request", e);
-                    Toast.makeText(getContext(), "Lỗi hủy yêu cầu: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), getString(R.string.error_cancel_request) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
 
@@ -777,12 +777,12 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
 
     private void removeFriend(User user) {
         new android.app.AlertDialog.Builder(getContext())
-                .setTitle("Xóa bạn bè")
-                .setMessage("Bạn có chắc chắn muốn xóa " + user.displayName + " khỏi danh sách bạn bè?")
-                .setPositiveButton("Xóa", (dialog, which) -> {
+                .setTitle(getString(R.string.remove_friend_title))
+                .setMessage(getString(R.string.confirm_unfriend, user.displayName))
+                .setPositiveButton(getString(R.string.delete), (dialog, which) -> {
                     performRemoveFriend(user);
                 })
-                .setNegativeButton("Hủy", null)
+                .setNegativeButton(getString(R.string.cancel), null)
                 .show();
     }
 
@@ -805,28 +805,28 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                             .delete()
                             .addOnSuccessListener(aVoid1 -> {
                                 Log.d("FriendsBottomSheet", "Removed me from friend's list");
-                                Toast.makeText(getContext(), "Đã xóa bạn bè", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getContext(), getString(R.string.remove_friend_success), Toast.LENGTH_SHORT).show();
                                 // loadFriends(); removed
                             })
                             .addOnFailureListener(e -> {
                                 Log.e("FriendsBottomSheet", "Error removing from friend's list", e);
-                                Toast.makeText(getContext(), "Lỗi xóa bạn bè: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getContext(), getString(R.string.error_delete_friend) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                             });
                 })
                 .addOnFailureListener(e -> {
                     Log.e("FriendsBottomSheet", "Error removing friend", e);
-                    Toast.makeText(getContext(), "Lỗi xóa bạn bè: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), getString(R.string.error_delete_friend) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
 
     private void blockUser(User user) {
         new android.app.AlertDialog.Builder(getContext())
-                .setTitle("Chặn người dùng")
-                .setMessage("Bạn có chắc chắn muốn chặn " + user.displayName + "?\n\nNgười này sẽ không thể gửi lời mời kết bạn cho bạn nữa.")
-                .setPositiveButton("Chặn", (dialog, which) -> {
+                .setTitle(getString(R.string.block_user))
+                .setMessage(getString(R.string.block_confirm_message, user.displayName))
+                .setPositiveButton(getString(R.string.block), (dialog, which) -> {
                     performBlockUser(user);
                 })
-                .setNegativeButton("Hủy", null)
+                .setNegativeButton(getString(R.string.cancel), null)
                 .show();
     }
 
@@ -885,7 +885,7 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                 .set(user)
                 .addOnSuccessListener(aVoid -> {
                     Log.d("FriendsBottomSheet", "Added to blockedUsers");
-                    Toast.makeText(getContext(), "Đã chặn " + user.displayName, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), getString(R.string.blocked_user_success, user.displayName), Toast.LENGTH_SHORT).show();
                     // loadFriends(); removed
                     // loadFriendRequests(); removed
                     // loadSentRequests(); removed
@@ -893,18 +893,18 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                 })
                 .addOnFailureListener(e -> {
                     Log.e("FriendsBottomSheet", "Error blocking user", e);
-                    Toast.makeText(getContext(), "Lỗi chặn người dùng: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), getString(R.string.error_block_user) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
 
     private void unblockUser(User user) {
         new android.app.AlertDialog.Builder(getContext())
-                .setTitle("Gỡ chặn")
-                .setMessage("Bạn có chắc chắn muốn gỡ chặn " + user.displayName + "?")
-                .setPositiveButton("Gỡ chặn", (dialog, which) -> {
+                .setTitle(getString(R.string.unblock))
+                .setMessage(getString(R.string.unblock_confirm, user.displayName))
+                .setPositiveButton(getString(R.string.unblock), (dialog, which) -> {
                     performUnblockUser(user);
                 })
-                .setNegativeButton("Hủy", null)
+                .setNegativeButton(getString(R.string.cancel), null)
                 .show();
     }
 
@@ -918,11 +918,11 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                 .document(user.uid)
                 .delete()
                 .addOnSuccessListener(aVoid -> {
-                    Toast.makeText(getContext(), "Đã gỡ chặn " + user.displayName, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), getString(R.string.unblock_success, user.displayName), Toast.LENGTH_SHORT).show();
                     // loadBlockedUsers(); removed
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(getContext(), "Lỗi gỡ chặn: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), getString(R.string.error_unblock_user) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
 

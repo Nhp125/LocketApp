@@ -65,7 +65,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:text="Xóa bạn"
+            android:text="@string/unfriend"
             android:textSize="16sp"
             android:textColor="#FFFFFF" />
     </LinearLayout>
@@ -93,7 +93,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:text="Báo cáo"
+            android:text="@string/report"
             android:textSize="16sp"
             android:textColor="#FFFFFF" />
     </LinearLayout>
@@ -121,7 +121,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:text="Chặn"
+            android:text="@string/block"
             android:textSize="16sp"
             android:textColor="#FF4444" />
     </LinearLayout>

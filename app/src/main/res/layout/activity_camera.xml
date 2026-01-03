@@ -63,7 +63,7 @@
                 android:id="@+id/tvFriendCount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="0 người bạn"
+                android:text="@string/friends_count_placeholder"
                 android:textColor="@color/white"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -171,7 +171,7 @@
                     android:id="@+id/tvSecurityLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Chặn chụp màn hình"
+                    android:text="@string/screenshot_prevention_title"
                     android:textColor="#80FFFFFF"
                     android:textSize="13sp"
                     android:textStyle="bold"
@@ -201,7 +201,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:background="@drawable/camera_preview_bg_rounded"
-                        android:hint="Thêm một tin nhắn"
+                        android:hint="@string/caption_hint"
                         android:textColorHint="#80FFFFFF"
                         android:padding="12dp"
                         android:textColor="#FFFFFF"
@@ -256,7 +256,7 @@
                     android:maxLines="6"
                     android:scrollbars="vertical"
                     android:overScrollMode="ifContentScrolls"
-                    android:text="Đang lấy vị trí..." />
+                    android:text="@string/location_loading" />
             </LinearLayout>
 
         </FrameLayout>
@@ -368,7 +368,7 @@
         android:id="@+id/tvTotalPosts"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="0 locket"
+        android:text="@string/total_posts_placeholder"
         android:textColor="#FFFFFF"
         android:textStyle="bold"
         android:layout_marginEnd="16dp"/>
@@ -407,7 +407,7 @@
             android:id="@+id/tvMilestone"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Chúc mừng! 10 Ngày!"
+            android:text="@string/milestone_placeholder"
             android:textColor="#FFFFFF"
             android:textSize="24sp"
             android:textStyle="bold"
@@ -420,7 +420,7 @@
         android:layout_height="60dp"
         android:layout_marginBottom="72dp"
         android:background="@drawable/btn_square_bg"
-        android:text="Lịch sử"
+        android:text="@string/history_title"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
@@ -433,7 +433,7 @@
         android:layout_height="60dp"
         android:layout_marginBottom="72dp"
         android:background="@drawable/btn_square_bg"
-        android:text="Tất cả"
+        android:text="@string/all"
         android:textColor="@color/white"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"

@@ -1,0 +1,318 @@
+﻿<resources>
+    <string name="app_name">LocketBaseApp</string>
+    <string name="permission_required">Permission Required</string>
+    <string name="permission_message">This app needs storage permission</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="post">Post</string>
+    <string name="save">Save</string>
+    <string name="cancel">Hủy</string>
+    <string name="loading">Loading...</string>
+    <string name="api_key">AIzaSyBueyUBH8crv_wFEeiVVWvEoVl7DOMr-jQ</string>
+    <string name="nebiusai_token">v1.CmQKHHN0YXRpY2tleS1lMDB3ZTN6YmZiNXczazhmc2gSIXNlcnZpY2VhY2NvdW50LWUwMHpucnA4emM5dDZqaGs2YzIMCNyipskGENPX1MEBOgwI2qW-lAcQgIXviQNAAloDZTAw.AAAAAAAAAAFcnS3B-PamcjQsdN_x3Vl8vlZWrMLyzCk5uXdUOZPNVkRpzD-hkN0gHs-FpvYFMNtZmMPEftBsYAm4oArpqa0F</string>
+    <string name = "SUPABASE_URL">https://gqfavqyhvdbarymqulkd.supabase.co</string>
+    <string name = "SUPABASE_KEY">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxZmF2cXlodmRiYXJ5bXF1bGtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTQ5ODksImV4cCI6MjA3NzMzMDk4OX0.5aDWgzMuiiOeO1dWe_jS0ySC8FvaF9gAbbuHYOoxaa4</string>
+    <string name = "BUCKET_NAME">mobile_locket</string>
+
+    <string name="change_language">Đổi ngôn ngữ</string>
+    <string name="posting_offline">Đã lưu! Ảnh sẽ được gửi khi có mạng.</string>
+    <string name="error_no_image">Không có ảnh để upload!</string>
+    <string name="upload_success">Đăng ảnh thành công!</string>
+    <string name="upload_failed">Upload thất bại</string>
+    <string name="error_camera_permission">Bạn cần cấp quyền Camera.</string>
+    <string name="flash_on">Flash bật</string>
+    <string name="flash_off">Flash tắt</string>
+    <string name="settings_title">Cài đặt</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="logout_confirm_title">Đăng xuất</string>
+    <string name="logout_confirm_message">Bạn có chắc muốn đăng xuất?</string>
+    <string name="logout_success">Đã đăng xuất</string>
+
+    <string name="no_images">Không có ảnh</string>
+    <string name="brightness">Độ sáng</string>
+    <string name="contrast">Độ tương phản</string>
+    <string name="filter">Bộ lọc</string>
+
+    <string name="invite_friends">Mời bạn bè tham gia Locket!</string>
+    <string name="edit_photo">Chỉnh ảnh</string>
+    <string name="widget_settings">Thiết lập Tiện ích</string>
+    <string name="add_widget">Thêm Tiện ích</string>
+    <string name="how_to_add_widget">Cách thêm Tiện ích</string>
+    <string name="widget_chain">Chuỗi trên tiện ích</string>
+    <string name="general">Tổng quát</string>
+    <string name="edit_name">Sửa tên</string>
+    <string name="change_phone">Thay đổi số điện thoại</string>
+    <string name="change_email">Thay đổi địa chỉ email</string>
+    <string name="about">Giới thiệu</string>
+    <string name="share_locket">Chia sẻ Locket</string>
+    <string name="rate_locket">Đánh giá Locket</string>
+    <string name="terms_of_service">Điều khoản dịch vụ</string>
+    <string name="privacy_policy">Chính sách quyền riêng tư</string>
+    <string name="danger_zone">Vùng nguy hiểm</string>
+    <string name="delete_account">Xóa tài khoản</string>
+    <string name="delete_account_confirm">Bạn có chắc muốn xóa tài khoản? Hành động này không thể hoàn tác.</string>
+    <string name="social_tiktok">TikTok</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="social_twitter">Twitter</string>
+    <!-- Common Actions -->
+    <string name="send">Gửi</string>
+    <string name="report">Báo cáo</string>
+    <string name="block">Chặn</string>
+    <string name="unfriend">Xóa bạn</string>
+    <string name="agree">Đồng ý</string>
+    <string name="decline">Từ chối</string>
+    <string name="copy_text">Sao chép</string>
+    <string name="recall_message">Thu hồi</string>
+    <string name="view_more">Xem thêm</string>
+
+    <!-- Friends / Status -->
+    <string name="friends">Bạn bè</string>
+    <string name="active_now">Đang hoạt động</string>
+    <string name="friend_requests">Yêu cầu kết bạn</string>
+    <string name="sent_requests">Bạn đã gửi</string>
+    <string name="your_friends">Bạn bè của bạn</string>
+    <string name="add_new_friend">Thêm một người bạn mới</string>
+    <string name="find_friends_apps">Tìm bạn từ ứng dụng khác</string>
+    <string name="others">Khác</string>
+    <string name="blocked">Đã chặn</string>
+    <string name="connect">Kết bạn</string>
+
+    <!-- Chat / Messages -->
+    <string name="sent">Đã gửi</string>
+    <string name="no_reply_yet">Chưa có câu trả lời nào!</string>
+    <string name="ai_thinking">✨ AI đang suy nghĩ</string>
+    <!-- Batch 2: Java Strings -->
+    <string name="error_missing_friend_info">Lỗi: Thiếu thông tin bạn bè</string>
+    <string name="message_copied">Đã sao chép tin nhắn</string>
+    <string name="confirm_recall">Bạn có chắc muốn thu hồi tin nhắn này?</string>
+    <string name="message_revoked">Tin nhắn đã thu hồi</string>
+    <string name="message_recalled_success">Đã thu hồi tin nhắn</string>
+    <string name="confirm_unfriend">Bạn có chắc muốn xóa %s khỏi danh sách bạn bè?</string>
+    <string name="deleted_friend">Đã xóa %s</string>
+    <string name="report_sent">Báo cáo đã gửi</string>
+    <string name="block_user">Chặn người dùng</string>
+    <string name="block_confirm_message">Bạn sẽ không nhận được tin nhắn từ %s nữa.</string>
+    <string name="blocked_user_success">Đã chặn %s</string>
+    <string name="error_send">Lỗi gửi tin nhắn</string>
+    <string name="no_friends">Chưa có bạn bè</string>
+    <string name="share_message">Tôi muốn thêm bạn vào màn hình chính của tôi qua Locket. Chạm vào liên kết để chấp nhận 💛 </string>
+    <string name="friend_accepted">Đã chấp nhận lời mời kết bạn</string>
+    <string name="friend_declined">Đã từ chối lời mời kết bạn</string>
+    <string name="request_cancelled">Đã hủy yêu cầu kết bạn</string>
+    <string name="remove_friend_title">Xóa bạn bè</string>
+    <string name="blocked_users_title">Người dùng bị chặn</string>
+    <string name="unblock">Gỡ chặn</string>
+    <string name="unblock_confirm">Bạn có chắc chắn muốn gỡ chặn %s?</string>
+    <string name="unblock_success">Đã gỡ chặn %s</string>
+    <string name="collapse">Thu gọn</string>
+    <string name="friends_count_format">Bạn bè của bạn (%d)</string>
+    <string name="view_more_count_format">Xem thêm (%d)</string>
+    <!-- Batch 3: More Java Strings -->
+    <string name="error_user_not_found">Không tìm thấy thông tin người dùng</string>
+    <string name="error_add_friend">Lỗi thêm bạn bè</string>
+    <string name="error_accept_request">Lỗi chấp nhận yêu cầu</string>
+    <string name="error_get_info">Lỗi lấy thông tin</string>
+    <string name="error_decline_request">Lỗi từ chối yêu cầu</string>
+    <string name="error_cancel_request">Lỗi hủy yêu cầu</string>
+    <string name="remove_friend_success">Đã xóa bạn bè</string>
+    <string name="error_delete_friend">Lỗi xóa bạn bè</string>
+    <string name="error_block_user">Lỗi chặn người dùng</string>
+    <string name="error_unblock_user">Lỗi gỡ chặn</string>
+    <string name="error_user_blocked">Bạn đã chặn người dùng này. Hãy gỡ chặn trước.</string>
+    <string name="date_format_short_pattern">d \'tháng\' M</string>
+    <!-- Batch 4: Search & Time -->
+    <string name="enter_search_keyword">Nhập từ khoá tìm kiếm</string>
+    <string name="no_results_found">Không tìm thấy kết quả</string>
+    <string name="search_error">Lỗi tìm kiếm</string>
+    <string name="not_logged_in">Bạn chưa đăng nhập</string>
+    <string name="already_friends">Đã là bạn bè rồi</string>
+    <string name="request_already_sent">Đã gửi yêu cầu trước đó</string>
+    <string name="friend_request_sent">Đã gửi yêu cầu kết bạn</string>
+    <string name="request_send_error">Lỗi gửi yêu cầu</string>
+    <string name="request_cancel_success">Đã hủy yêu cầu</string>
+    <string name="blocked_suffix"> (Đã chặn)</string>
+    <string name="sent_to_you">Đã gửi cho bạn</string>
+    <!-- Batch 7: Profile & Camera -->
+    <string name="account_deleted">Tài khoản đã bị xóa</string>
+    <string name="relogin_required">Yêu cầu đăng nhập lại</string>
+    <string name="error_delete_account">Xóa tài khoản thất bại</string>
+    <string name="error_delete_firestore">Xóa dữ liệu Firestore thất bại</string>
+    <string name="avatar_change_success">Đổi avatar thành công</string>
+    <string name="error_save_firestore">Lưu Firestore thất bại</string>
+    <string name="error_upload">Upload thất bại</string>
+    <string name="email">Email</string>
+    <string name="camera_permission_required">Bạn cần cấp quyền Camera để sử dụng ứng dụng.</string>
+    <string name="error_process_image">Lỗi xử lý ảnh</string>
+    <string name="error_save_offline">Lỗi lưu ảnh offline</string>
+    <string name="error_connect_friends">Lỗi kết nối bạn bè (Cần mạng lần đầu)</string>
+    <string name="error_capture">Lỗi chụp</string>
+    <string name="no_image_yet">Chưa có ảnh!</string>
+    <string name="screenshot_prevention_on">Đã bật chống chụp ảnh</string>
+    <string name="screenshot_prevention_title">Chặn chụp màn hình</string>
+    <string name="error_self_friend">Bạn không thể kết bạn với chính mình</string>
+    <string name="user_not_exist">Người dùng không tồn tại</string>
+    <string name="invitation_sent">Đã gửi lời mời!</string>
+    <string name="error_location_unavailable">Không lấy được vị trí</string>
+    <string name="error_api">Lỗi API</string>
+    <string name="streak_congrats">Chúc mừng! %d ngày chuỗi lửa!</string>
+    <string name="select_audience">Chọn người xem</string>
+    <string name="all">Tất cả</string>
+    
+    <string name="calendar_month_pattern">%1$02d/%2$d</string>
+    <string name="history_title">Lịch sử</string>
+    <string name="messages_title">Tin nhắn</string>
+    <string name="active_status_enabled">Đã bật trạng thái hoạt động</string>
+    <string name="active_status_disabled">Đã tắt trạng thái hoạt động</string>
+    <string name="self_destruct_timer_message">Tin nhắn tự hủy sau %s</string>
+    <string name="self_destruct_disabled_message">Đã tắt tin nhắn tự hủy</string>
+    <string name="message_revoked_by_you">🔄 Bạn đã thu hồi tin nhắn</string>
+    <string name="message_revoked_by_user">🔄 Người dùng đã thu hồi tin nhắn</string>
+    <string name="friend_action_info">Thông tin</string>
+    <string name="error_msg_id_not_found">Lỗi: Không tìm thấy ID tin nhắn</string>
+    <string name="error_recall_failed">Lỗi thu hồi tin nhắn</string>
+    <string name="error_report_failed">Lỗi gửi báo cáo</string>
+    <string name="date_format_full_pattern">dd \'tháng\' M HH:mm</string>
+    
+    <!-- Batch 9: Camera Layout -->
+    <string name="caption_hint">Thêm một tin nhắn</string>
+    <string name="location_loading">Đang lấy vị trí...</string>
+    <string name="total_posts_placeholder">0 locket</string>
+    <string name="milestone_placeholder">Chúc mừng! 10 Ngày!</string>
+    <string name="friends_count_placeholder">0 người bạn</string>
+
+    <!-- Batch 10: User Requested Refinements -->
+    <string name="friend_count_format">%d người bạn</string>
+    <string name="audience_everyone">Mọi người</string>
+    <string name="active_ago">Hoạt động %s trước</string>
+    <string name="just_now">Vừa xong</string>
+    <string name="minutes_ago">%d phút trước</string>
+    <string name="hours_ago">%d giờ trước</string>
+    <string name="days_ago">%d ngày trước</string>
+    <string name="sticker_hint">Chọn sticker</string>
+    <string name="no_activity">Chưa có hoạt động</string>
+    <string name="quick_reply">Gửi tin nhắn nhanh</string>
+    <string name="dialog_self_destruct">Tin nhắn tự hủy</string>
+    <string name="language_vietnamese_default">Tiếng Việt (mặc định)</string>
+    <string name="send_message_hint">Gửi tin nhắn...</string>
+    <string name="reply_hint">Trả lời...</string>
+    <string name="error_load_stickers">Không thể tải stickers</string>
+
+    <!-- Phase 4: User Feedback & Deep Localization -->
+    <!-- Friend Search -->
+    <string name="search_friends_title">Tìm kiếm bạn bè</string>
+    <string name="search_hint_name_email">Tìm theo tên hoặc email</string>
+    <string name="btn_search">TÌM</string>
+    <string name="search_results_title">Kết quả tìm kiếm</string>
+    <string name="sent_requests_title">Đã gửi yêu cầu</string>
+    <string name="search_bar_hint_home">Tìm một người bạn mới</string>
+
+    <!-- Note Posting -->
+    <string name="new_note_title">Ghi chú mới</string>
+    <string name="share_action">Chia sẻ</string>
+    <string name="share_thought_hint">Chia sẻ suy nghĩ...</string>
+    <string name="note_visibility_disclaimer">Bạn bè có thể xem ghi chú của bạn trong 24 giờ.</string>
+
+    <!-- Chat List -->
+    <string name="menu_active_status">Trạng thái hoạt động</string>
+
+    <!-- AI / Emoji -->
+    <string name="ai_analyze_face">Phân tích khuôn mặt</string>
+    <string name="ai_press_analyze_hint">Bấm \'Phân tích\' để bắt đầu...</string>
+    <string name="error_face_not_analyzed">Chưa phân tích khuôn mặt!</string>
+    <string name="error_gemini_json">Lỗi JSON Gemini: %s</string>
+    <string name="error_gemini_api">Lỗi Gemini: %s</string>
+    <string name="error_gemini_network">Lỗi mạng Gemini: %s</string>
+    <string name="error_parse_json">Lỗi parse JSON: %s</string>
+    <string name="error_silicon_api">Lỗi API Silicon: %s</string>
+    <string name="error_network_generic">Lỗi mạng: %s</string>
+    <string name="error_download_image">Không tải được ảnh: %s</string>
+    <string name="error_bg_removal">Lỗi tách nền: %s</string>
+
+    <!-- Friend Bottom Sheet -->
+    <string name="friends_sheet_title">Bạn bè</string>
+    <string name="search_bar_hint_sheet">Thêm một người bạn mới</string>
+    <string name="find_friends_apps_title">Tìm bạn bè từ ứng dụng khác</string>
+    <string name="app_messenger">Messenger</string>
+    <string name="app_zalo">Zalo</string>
+    <string name="app_insta">Insta</string>
+    <string name="app_others">Khác</string>
+    <string name="section_requests_received">Yêu cầu kết bạn</string>
+    <string name="section_requests_sent">Bạn đã gửi</string>
+    <string name="section_your_friends">Bạn bè của bạn</string>
+    <string name="btn_see_more">Xem thêm</string>
+    <string name="section_blocked">Đã chặn</string>
+
+    <!-- Note Settings & Toasts -->
+    <string name="toast_settings_saved">Đã lưu cài đặt!</string>
+    <string name="dialog_select_audience">Chọn người xem</string>
+    <string name="btn_save">Lưu</string>
+    <string name="toast_friends_selected">Đã chọn %d bạn bè</string>
+    <string name="toast_enter_content">Hãy nhập nội dung!</string>
+    <string name="toast_note_shared">Đã chia sẻ ghi chú!</string>
+    <string name="error_prefix">Lỗi: %s</string>
+
+    <string name="settings_audience_header">Ai có thể thấy?</string>
+    <string name="option_audience_friends">Bạn bè</string>
+    <string name="option_audience_custom">Tuỳ chỉnh...</string>
+    <string name="option_audience_private">Chỉ mình tôi</string>
+    <string name="settings_duration_header">Thời gian</string>
+    <string name="btn_cancel">Hủy</string>
+
+    <string name="new_note_settings_title">Cài đặt ghi chú</string>
+    <string name="option_audience_friends_sub">Bạn bè trên Locket</string>
+    <string name="option_audience_custom_sub">Chọn người có thể xem ghi chú của bạn</string>
+    <string name="option_audience_private_sub">Chỉ mình tôi</string>
+    <string name="note_cross_post_disclaimer">Ghi chú của bạn sẽ hiển thị trên Messenger và Facebook (giả lập).</string>
+
+    <!-- Batch 11: Layouts & Dialogs -->
+    <!-- Auth & Login -->
+    <string name="auth_email_question">Email của bạn là gì?</string>
+    <string name="auth_email_hint">Địa chỉ email</string>
+    <string name="auth_terms">Thông qua việc chạm vào nút Tiếp tục, bạn đồng ý với các Điều khoản dịch vụ và Chính sách quyền riêng tư của chúng tôi</string>
+    <string name="btn_continue">Tiếp tục</string>
+    <string name="create_account_title">Chọn tên và mật khẩu của bạn</string>
+    <string name="hint_your_name">Tên của bạn</string>
+    <string name="hint_password">Mật khẩu</string>
+    <string name="password_length_hint">Mật khẩu của bạn phải dài tối thiểu 8 ký tự</string>
+    <string name="btn_continue_arrow">Tiếp tục →</string>
+    <string name="login_title">Điền mật khẩu của bạn</string>
+    <string name="btn_forgot_password">Bạn đã quên mật khẩu?</string>
+    <string name="main_slogan">Ảnh trực tiếp từ bạn bè,\nngay trên màn hình chính</string>
+    <string name="btn_create_account">Tạo một tài khoản</string>
+    <string name="btn_login">Đăng nhập</string>
+    
+    <!-- Note Settings -->
+    <string name="btn_cancel_settings">Hủy</string>
+    <string name="note_settings_audience_title">Ai có thể xem ghi chú của bạn?</string>
+    <string name="note_settings_duration_title">Hiển thị ghi chú trong</string>
+    <string name="duration_24h">24 giờ</string>
+    <string name="duration_12h">12 giờ</string>
+    <string name="duration_6h">6 giờ</string>
+    <string name="duration_3h">3 giờ</string>
+    
+    <!-- Chat Items -->
+    <string name="chat_no_reply">Chưa có câu trả lời nào!</string>
+    <string name="btn_add_friend">Kết bạn</string>
+    <string name="error_login_required_sticker">Vui lòng đăng nhập để xem sticker.</string>
+    
+    <!-- Self Destruct Dialog -->
+    <string name="dialog_self_destruct_title">Chọn thời gian tự hủy</string>
+    <string name="timer_5s">5 giây</string>
+    <string name="timer_30s">30 giây</string>
+    <string name="timer_1m">1 phút</string>
+    <string name="timer_5m">5 phút</string>
+    <string name="timer_30m">30 phút</string>
+    <string name="timer_1h">1 giờ</string>
+    
+    <!-- Time Units -->
+    <string name="unit_second">giây</string>
+    <string name="unit_minute">phút</string>
+    <string name="unit_hour">giờ</string>
+
+    <string name="action_crop">Cắt</string>
+    <string name="action_adjust">Chỉnh</string>
+    <string name="action_filter">Bộ lọc</string>
+    <string name="action_doodle">Vẽ</string>
+    <string name="action_sticker">Sticker</string>
+</resources>

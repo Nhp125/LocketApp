@@ -96,7 +96,7 @@ public class ChatListAdapter extends RecyclerView.Adapter<ChatListAdapter.ViewHo
                         if (holder.vActiveIndicator != null) {
                             holder.vActiveIndicator.setVisibility(View.VISIBLE);
                         }
-                        holder.tvLastMessage.setText("Đang hoạt động");
+                        holder.tvLastMessage.setText(context.getString(R.string.active_now));
                         holder.tvLastMessage.setTextColor(0xFF4CAF50); // Green
                         holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.BOLD);
                     } else {
@@ -105,7 +105,7 @@ public class ChatListAdapter extends RecyclerView.Adapter<ChatListAdapter.ViewHo
                             holder.vActiveIndicator.setVisibility(View.GONE);
                         }
                         String timeAgo = formatTimeAgo(diff);
-                        holder.tvLastMessage.setText("Hoạt động " + timeAgo);
+                        holder.tvLastMessage.setText(context.getString(R.string.active_ago, timeAgo));
                         holder.tvLastMessage.setTextColor(0xFF888888); // Gray
                         holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.NORMAL);
                     }
@@ -119,7 +119,7 @@ public class ChatListAdapter extends RecyclerView.Adapter<ChatListAdapter.ViewHo
                         holder.tvLastMessage.setTextColor(0xFFAAAAAA);
                         holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.NORMAL);
                     } else {
-                        holder.tvLastMessage.setText("Chưa có câu trả lời nào!");
+                        holder.tvLastMessage.setText(context.getString(R.string.no_reply_yet));
                         holder.tvLastMessage.setTextColor(0xFF888888);
                         holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.NORMAL);
                     }
@@ -141,13 +141,13 @@ public class ChatListAdapter extends RecyclerView.Adapter<ChatListAdapter.ViewHo
         long days = hours / 24;
 
         if (minutes < 1) {
-            return "vừa xong";
+            return context.getString(R.string.just_now);
         } else if (minutes < 60) {
-            return minutes + " phút trước";
+            return context.getString(R.string.minutes_ago, minutes);
         } else if (hours < 24) {
-            return hours + " giờ trước";
+            return context.getString(R.string.hours_ago, hours);
         } else {
-            return days + " ngày trước";
+            return context.getString(R.string.days_ago, days);
         }
     }
     
@@ -159,12 +159,12 @@ public class ChatListAdapter extends RecyclerView.Adapter<ChatListAdapter.ViewHo
             SimpleDateFormat sdf = new SimpleDateFormat("HH:mm", Locale.getDefault());
             return sdf.format(date);
         } else if (days < 7) {
-            return days + " ngày trước";
+            return context.getString(R.string.days_ago, days);
         } else if (days < 30) {
             long weeks = days / 7;
-            return weeks + " tuần trước";
+            return context.getString(R.string.weeks_ago, weeks);
         } else if (days < 365) {
-            SimpleDateFormat sdf = new SimpleDateFormat("d 'tháng' M", new Locale("vi", "VN"));
+            SimpleDateFormat sdf = new SimpleDateFormat(context.getString(R.string.date_format_short_pattern), Locale.getDefault());
             return sdf.format(date);
         } else {
             SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());

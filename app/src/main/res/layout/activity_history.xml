@@ -38,7 +38,7 @@
             android:id="@+id/btnFriends"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Mọi người"
+            android:text="@string/audience_everyone"
             android:textColor="#FFFFFF"
             android:textSize="16sp"
             android:textStyle="bold"

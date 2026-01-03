@@ -125,7 +125,7 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
                 if (message.timestamp != null) {
                     tvHeaderTimestamp.setText(formatTimestamp(message.timestamp.toDate()));
                 } else {
-                    tvHeaderTimestamp.setText("Vừa xong");
+                    tvHeaderTimestamp.setText(itemView.getContext().getString(R.string.just_now));
                 }
             } else {
                 tvHeaderTimestamp.setVisibility(View.GONE);
@@ -138,8 +138,8 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
             // RECALLED MESSAGE UI
             if (message.isRecalled()) {
                 String recalledText = isSentByMe 
-                    ? "🔄 Bạn đã thu hồi tin nhắn"
-                    : "🔄 Người dùng đã thu hồi tin nhắn";
+                    ? itemView.getContext().getString(R.string.message_revoked_by_you)
+                    : itemView.getContext().getString(R.string.message_revoked_by_user);
                 
                 tvMessage.setText(recalledText);
                 tvMessage.setTypeface(null, Typeface.ITALIC);
@@ -312,7 +312,8 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
         }
 
         private String formatTimestamp(Date date) {
-            SimpleDateFormat sdf = new SimpleDateFormat("dd 'tháng' M HH:mm", new Locale("vi", "VN"));
+            String pattern = itemView.getContext().getString(R.string.date_format_full_pattern);
+            SimpleDateFormat sdf = new SimpleDateFormat(pattern, Locale.getDefault());
             return sdf.format(date);
         }
     }

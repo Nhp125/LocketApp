@@ -38,7 +38,7 @@
                 android:id="@+id/btnChangeAvatar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Chỉnh ảnh"
+                android:text="@string/edit_photo"
                 android:textColor="#FFD23F"
                 android:textSize="14sp"
                 android:layout_marginTop="4dp" />
@@ -79,7 +79,7 @@
                     android:id="@+id/tvInvite"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Mời bạn bè tham gia Locket!"
+                    android:text="@string/invite_friends"
                     android:textColor="#FFFFFF"
                     android:textSize="16sp" />
 
@@ -102,19 +102,18 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Thiết lập Tiện ích"
+            android:text="@string/widget_settings"
             android:textColor="#FFFFFF"
             android:textSize="17sp"
             android:layout_marginTop="30dp" />
 
-        <!-- Item -->
+        <!-- Item: Thêm Tiện ích -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -122,25 +121,22 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Text bên phải -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Thêm Tiện ích"
+                android:text="@string/add_widget"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:layout_gravity="center_vertical" />
         </LinearLayout>
 
-
-
+        <!-- Item: Cách thêm Tiện ích -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -148,38 +144,36 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Text bên phải -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Cách thêm Tiện ích"
+                android:text="@string/how_to_add_widget"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:layout_gravity="center_vertical" />
         </LinearLayout>
+
+        <!-- Item: Chuỗi Widget -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:src="@drawable/chuoi"
                 android:layout_marginEnd="16dp" />
 
-            <!-- Text bên trái, giãn ra để đẩy Switch sang phải -->
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text=" Chuỗi trên tiện ích"
+                android:text="@string/widget_chain"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:layout_weight="1" />
 
-            <!-- Switch nằm sát lề phải -->
             <Switch
                 android:id="@+id/switchChain"
                 android:layout_width="wrap_content"
@@ -187,25 +181,22 @@
         </LinearLayout>
 
 
-
-
         <!-- ===== TỔNG QUÁT ===== -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Tổng quát"
+            android:text="@string/general"
             android:textColor="#FFFFFF"
             android:textSize="17sp"
             android:layout_marginTop="30dp" />
 
-        <!-- sửa tên -->
+        <!-- Sửa tên -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -213,7 +204,6 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Nhóm 2 TextView xếp dọc -->
             <LinearLayout
                 android:id="@+id/btnChangeName"
                 android:orientation="vertical"
@@ -224,7 +214,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sửa tên"
+                    android:text="@string/edit_name"
                     android:textSize="15sp"
                     android:textColor="#FFFFFF"/>
 
@@ -237,18 +227,16 @@
                     android:textColor="#bbbbbb"
                     android:layout_marginTop="2dp"/>
             </LinearLayout>
-
         </LinearLayout>
 
 
-        <!-- đổi sđt -->
+        <!-- Đổi SĐT -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -256,7 +244,6 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Nhóm TextView xếp dọc -->
             <LinearLayout
                 android:id="@+id/btnChangePhone"
                 android:orientation="vertical"
@@ -267,7 +254,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Thay đổi số điện thoại"
+                    android:text="@string/change_phone"
                     android:textSize="15sp"
                     android:textColor="#FFFFFF"/>
 
@@ -280,18 +267,16 @@
                     android:textColor="#bbbbbb"
                     android:layout_marginTop="2dp"/>
             </LinearLayout>
-
         </LinearLayout>
 
 
-        <!-- đổi email -->
+        <!-- Đổi Email -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -299,7 +284,6 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Nhóm TextView xếp dọc -->
             <LinearLayout
                 android:id="@+id/btnChangeEmail"
                 android:orientation="vertical"
@@ -310,7 +294,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Thay đổi địa chỉ email"
+                    android:text="@string/change_email"
                     android:textSize="15sp"
                     android:textColor="#FFFFFF"/>
 
@@ -323,27 +307,65 @@
                     android:textColor="#bbbbbb"
                     android:layout_marginTop="2dp"/>
             </LinearLayout>
-
         </LinearLayout>
 
 
-
-        <!-- ===== GIỚI THIỆU (chỉ hiển thị) ===== -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Giới thiệu"
-            android:textColor="#FFFFFF"
-            android:textSize="17sp"
-            android:layout_marginTop="35dp" />
-
+        <!-- Đổi Ngôn Ngữ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/setting"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="20dp" />
+
+            <LinearLayout
+                android:id="@+id/btnChangeLanguage"
+                android:orientation="vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/change_language"
+                    android:textSize="15sp"
+                    android:textColor="#FFFFFF"/>
+
+                <TextView
+                    android:id="@+id/tvLanguageValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tiếng Việt (Mặc định)"
+                    android:textSize="13sp"
+                    android:textColor="#bbbbbb"
+                    android:layout_marginTop="2dp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+
+        <!-- ===== GIỚI THIỆU ===== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/about"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:layout_marginTop="35dp" />
+
+        <!-- Tiktok -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="10dp">
+
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -351,23 +373,22 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Text bên phải -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tiktok"
+                android:text="@string/social_tiktok"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:layout_gravity="center_vertical" />
         </LinearLayout>
 
+        <!-- Instagram -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -375,23 +396,22 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Text bên phải -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Instagram"
+                android:text="@string/social_instagram"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:layout_gravity="center_vertical" />
         </LinearLayout>
 
+        <!-- Twitter/X -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -399,23 +419,22 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Text bên phải -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="X(Twitter)"
+                android:text="@string/social_twitter"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:layout_gravity="center_vertical" />
         </LinearLayout>
 
+        <!-- Chia sẻ -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -423,23 +442,22 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Text bên phải -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Chia sẻ Locket"
+                android:text="@string/share_locket"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:layout_gravity="center_vertical" />
         </LinearLayout>
 
+        <!-- Đánh giá -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -447,23 +465,22 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Text bên phải -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Đánh giá Locket"
+                android:text="@string/rate_locket"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:layout_gravity="center_vertical" />
         </LinearLayout>
 
+        <!-- Điều khoản -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -471,23 +488,22 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Text bên phải -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Điều khoản dịch vụ"
+                android:text="@string/terms_of_service"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:layout_gravity="center_vertical" />
         </LinearLayout>
 
+        <!-- Quyền riêng tư -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:padding="10dp">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -495,11 +511,10 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginEnd="20dp" />
 
-            <!-- Text bên phải -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Chính sách quyền riêng tư"
+                android:text="@string/privacy_policy"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
                 android:layout_gravity="center_vertical" />
@@ -510,11 +525,12 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Vùng nguy hiểm"
+            android:text="@string/danger_zone"
             android:textColor="#FFFFFF"
             android:textSize="17sp"
             android:layout_marginTop="35dp" />
 
+        <!-- Xóa tài khoản -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -522,24 +538,22 @@
             android:padding="10dp"
             android:gravity="center_vertical">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:src="@drawable/xoa_tai_khoan"
                 android:layout_marginEnd="20dp" />
 
-            <!-- TextView bên phải -->
             <TextView
                 android:id="@+id/btnDeleteAccount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Xóa tài khoản"
+                android:text="@string/delete_account"
                 android:textColor="#FF4444"
                 android:textSize="15sp" />
         </LinearLayout>
 
-
+        <!-- Đăng xuất -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -547,19 +561,17 @@
             android:padding="10dp"
             android:gravity="center_vertical">
 
-            <!-- Icon bên trái -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:src="@drawable/dang_xuat"
                 android:layout_marginEnd="20dp" />
 
-            <!-- TextView bên phải -->
             <TextView
                 android:id="@+id/btnLogout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Đăng xuất"
+                android:text="@string/logout"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp" />
         </LinearLayout>

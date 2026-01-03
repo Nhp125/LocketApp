@@ -211,15 +211,15 @@ public class EmojiManager {
                         // Tải ảnh về
                         downloadImage(imageUrl, callback);
                     } catch (Exception e) {
-                        callback.onError("Lỗi parse JSON: " + e.getMessage());
+                        callback.onError(context.getString(R.string.error_parse_json, e.getMessage()));
                     }
                 } else {
-                    callback.onError("Lỗi API Silicon: " + response.code());
+                    callback.onError(context.getString(R.string.error_silicon_api, response.code()));
                 }
             }
             @Override
             public void onFailure(Call<JsonObject> call, Throwable t) {
-                callback.onError("Lỗi mạng: " + t.getMessage());
+                callback.onError(context.getString(R.string.error_network_generic, t.getMessage()));
             }
         });
     }

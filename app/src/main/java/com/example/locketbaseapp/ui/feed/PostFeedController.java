@@ -75,7 +75,7 @@ public class PostFeedController extends AppCompatActivity {
 
     // Filter State
     private String currentFilterUserId = "ALL";
-    private String currentFilterDisplayName = "Mọi người";
+    private String currentFilterDisplayName;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -621,7 +621,7 @@ public class PostFeedController extends AppCompatActivity {
 
         com.example.locketbaseapp.model.User all = new com.example.locketbaseapp.model.User();
         all.userId = "ALL";
-        all.displayName = "Mọi người";
+        all.displayName = getString(R.string.audience_everyone);
         filterOptions.add(all);
 
         com.example.locketbaseapp.model.User me = new com.example.locketbaseapp.model.User();

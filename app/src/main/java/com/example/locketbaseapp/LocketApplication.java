@@ -18,6 +18,11 @@ public class LocketApplication extends Application {
     private static final String TAG = "LocketApplication";
     
     private static LocketApplication instance;
+
+    @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(com.example.locketbaseapp.utils.LocaleHelper.onAttach(base));
+    }
     
     @Override
     public void onCreate() {

@@ -254,7 +254,7 @@ public class RewindActivity extends AppCompatActivity {
         List<Post> monthPosts = postsByMonth.get(month);
 
         // Update Text
-        tvTitle.setText("Tháng " + month);
+        tvTitle.setText(getString(R.string.calendar_month_pattern, month));
         tvTitle.setVisibility(View.VISIBLE);
         tvTitle.bringToFront();
         

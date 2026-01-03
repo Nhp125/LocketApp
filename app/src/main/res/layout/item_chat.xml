@@ -73,7 +73,7 @@
         android:layout_toEndOf="@id/avatarFrame"
         android:layout_marginStart="12dp"
         android:layout_marginTop="4dp"
-        android:text="Chưa có câu trả lời nào!"
+        android:text="@string/chat_no_reply"
         android:textColor="#888888"
         android:textSize="14sp"
         android:maxLines="1"
