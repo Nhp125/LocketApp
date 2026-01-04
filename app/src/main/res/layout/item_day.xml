@@ -1,21 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="48dp"
-    android:layout_height="48dp">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_columnWeight="1"
+    android:layout_margin="4dp">
 
-    <!-- Nền ngày -->
-    <View
-        android:layout_width="10dp"
-        android:layout_height="10dp"
-        android:background="@drawable/bg_day_dot"/>
-
-    <!-- Ảnh Locket (ẩn nếu không có ảnh) -->
-    <ImageView
-        android:id="@+id/imgDay"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:scaleType="centerCrop"
-        android:visibility="gone"/>
+        android:layout_height="wrap_content">
+
+        <!-- Constraint để giữ tỷ lệ 1:1 -->
+        <View
+            android:id="@+id/spacer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- Nền ngày (chấm tròn) - hiển thị khi không có ảnh -->
+        <View
+            android:id="@+id/dotPlaceholder"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:background="@drawable/bg_day_dot"
+            app:layout_constraintTop_toTopOf="@id/spacer"
+            app:layout_constraintBottom_toBottomOf="@id/spacer"
+            app:layout_constraintStart_toStartOf="@id/spacer"
+            app:layout_constraintEnd_toEndOf="@id/spacer"/>
+
+        <!-- Ảnh Locket (ẩn nếu không có ảnh) -->
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgDay"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            app:shapeAppearanceOverlay="@style/RoundedImageStyle"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </FrameLayout>

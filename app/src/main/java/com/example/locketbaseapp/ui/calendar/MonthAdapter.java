@@ -36,7 +36,7 @@ public class MonthAdapter extends RecyclerView.Adapter<MonthAdapter.MonthViewHol
         MonthModel month = months.get(position);
 
         holder.tvMonth.setText(
-                "Tháng " + (month.month + 1) + " " + month.year
+                "tháng " + (month.month + 1) + " " + month.year
         );
 
         holder.gridDays.removeAllViews();

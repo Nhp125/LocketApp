@@ -15,6 +15,7 @@ public class DayViewBinder {
 
     public static void bind(View view, DayModel day) {
         ImageView imgDay = view.findViewById(R.id.imgDay);
+        View dotPlaceholder = view.findViewById(R.id.dotPlaceholder);
 
         if (day.isEmpty()) {
             view.setVisibility(View.INVISIBLE);
@@ -24,7 +25,12 @@ public class DayViewBinder {
         view.setVisibility(View.VISIBLE);
 
         if (day.hasImage && day.imageUrl != null) {
+            // Có ảnh: hiện ảnh, ẩn chấm tròn
             imgDay.setVisibility(View.VISIBLE);
+            if (dotPlaceholder != null) {
+                dotPlaceholder.setVisibility(View.GONE);
+            }
+            
             Glide.with(view)
                     .load(day.imageUrl)
                     .centerCrop()
@@ -40,7 +46,11 @@ public class DayViewBinder {
                 });
             }
         } else {
+            // Không có ảnh: ẩn ảnh, hiện chấm tròn
             imgDay.setVisibility(View.GONE);
+            if (dotPlaceholder != null) {
+                dotPlaceholder.setVisibility(View.VISIBLE);
+            }
             imgDay.setOnClickListener(null);
         }
     }

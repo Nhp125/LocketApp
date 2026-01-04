@@ -4,18 +4,20 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingBottom="16dp">
+    android:background="@drawable/bg_month_card"
+    android:padding="16dp"
+    android:layout_marginBottom="12dp">
 
     <!-- Tiêu đề tháng -->
     <TextView
         android:id="@+id/tvMonth"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tháng 11 2025"
+        android:text="tháng 12 2025"
         android:textColor="#FFFFFF"
-        android:textSize="18sp"
+        android:textSize="20sp"
         android:textStyle="bold"
-        android:padding="8dp"/>
+        android:layout_marginBottom="16dp"/>
 
     <!-- Lịch ngày -->
     <GridLayout
@@ -23,6 +25,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:columnCount="7"
-        android:useDefaultMargins="true"/>
+        android:alignmentMode="alignMargins"
+        android:useDefaultMargins="false"/>
 
 </LinearLayout>
