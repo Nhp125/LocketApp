@@ -670,11 +670,17 @@ public class CameraActivity extends AppCompatActivity {
 
                 if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 100 && Math.abs(velocityX) > 100) {
                     if (diffX > 0) {
+                        // Swipe phải -> Calendar
+                        openCalendar();
+                        return true;
+                    } else {
+                        // Swipe trái -> Chat
                         openChatList();
                         return true;
                     }
                 } else if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 100 && Math.abs(velocityY) > 100) {
-                    if (diffY > 0) {
+                    if (diffY < 0) {
+                        // Swipe lên -> History
                         openHistory();
                         return true;
                     }
@@ -696,12 +702,17 @@ public class CameraActivity extends AppCompatActivity {
 
     private void openChatList() {
         startActivity(new Intent(this, ChatListActivity.class));
-        overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.slide_out_right);
+        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
     }
 
     private void openHistory() {
         startActivity(new Intent(this, PostFeedController.class));
         overridePendingTransition(R.anim.slide_in_bottom, R.anim.slide_out_top);
+    }
+
+    private void openCalendar() {
+        startActivity(new Intent(this, CalendarActivity.class));
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
     }
 
     private boolean allPermissionsGranted() {

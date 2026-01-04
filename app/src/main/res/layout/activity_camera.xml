@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginTop="64dp"
+        android:layout_marginTop="@dimen/screen_margin_top"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
@@ -26,9 +26,9 @@
 
         <ImageButton
             android:id="@+id/btnSettings"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_marginEnd="48dp"
+            android:layout_width="@dimen/button_icon_xl"
+            android:layout_height="@dimen/button_icon_xl"
+            android:layout_marginEnd="@dimen/camera_button_margin"
             android:contentDescription="Settings"
             android:scaleType="centerInside"
             android:background="@android:color/transparent"
@@ -71,9 +71,9 @@
 
         <ImageButton
             android:id="@+id/btnChat"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_marginStart="48dp"
+            android:layout_width="@dimen/button_icon_xl"
+            android:layout_height="@dimen/button_icon_xl"
+            android:layout_marginStart="@dimen/camera_button_margin"
             android:contentDescription="Chat"
             android:scaleType="centerInside"
             android:background="@android:color/transparent"
@@ -89,28 +89,44 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.57" />
+        app:layout_constraintGuide_percent="0.75" />
 
     <FrameLayout
         android:id="@+id/cameraFrameBorder"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginHorizontal="16dp"
+        android:layout_marginHorizontal="@dimen/screen_margin_horizontal"
         android:background="@drawable/camera_frame_border"
+        android:clipChildren="true"
+        android:clipToPadding="true"
         app:layout_constraintTop_toBottomOf="@id/topButtonGroup"
         app:layout_constraintBottom_toTopOf="@id/guideline_camera_bottom"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintDimensionRatio="1:1">
 
-        <FrameLayout
+        <androidx.cardview.widget.CardView
             android:id="@+id/cameraFrameContainer"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_margin="2dp"
-            android:background="@drawable/camera_preview_bg_rounded"
-            android:clipToOutline="true"
-            android:outlineProvider="background">
+            app:cardCornerRadius="30dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#0D0D0D">
+
+            <androidx.camera.view.PreviewView
+                android:id="@+id/previewView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:scaleType="fillCenter" />
+
+            <ImageView
+                android:id="@+id/photoPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:visibility="gone" />
+
             <ImageButton
                 android:id="@+id/btnFlash"
                 android:layout_width="60dp"
@@ -122,22 +138,6 @@
                 android:scaleType="centerInside"
                 android:src="@drawable/selector_flash"
                 android:elevation="10dp"/>
-
-            <androidx.camera.view.PreviewView
-                android:id="@+id/previewView"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                app:scaleType="fillCenter">
-
-
-            </androidx.camera.view.PreviewView>
-
-            <ImageView
-                android:id="@+id/photoPreview"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:scaleType="centerCrop"
-                android:visibility="gone" />
 
             <LinearLayout
                 android:id="@+id/captionContainer"
@@ -259,14 +259,14 @@
                     android:text="Đang lấy vị trí..." />
             </LinearLayout>
 
-        </FrameLayout>
+        </androidx.cardview.widget.CardView>
     </FrameLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/captureControls"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="130dp"
+        android:layout_marginBottom="@dimen/camera_controls_margin_bottom"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
@@ -283,9 +283,9 @@
 
         <ImageButton
             android:id="@+id/btnGallery"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:layout_marginEnd="60dp"
+            android:layout_width="@dimen/button_icon_medium"
+            android:layout_height="@dimen/button_icon_medium"
+            android:layout_marginEnd="@dimen/button_icon_medium"
             android:contentDescription="Gallery"
             android:src="@drawable/ic_gallery"
             android:scaleType="centerInside"
@@ -296,9 +296,9 @@
 
         <ImageButton
             android:id="@+id/btnCancel"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:layout_marginEnd="48dp"
+            android:layout_width="@dimen/button_icon_large"
+            android:layout_height="@dimen/button_icon_large"
+            android:layout_marginEnd="@dimen/camera_button_margin"
             android:contentDescription="Cancel"
             android:src="@drawable/delete"
             android:scaleType="centerInside"
@@ -310,8 +310,8 @@
 
         <FrameLayout
             android:id="@+id/capturePostFrame"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
+            android:layout_width="@dimen/button_capture"
+            android:layout_height="@dimen/button_capture"
             android:layout_marginStart="-40dp"
             android:layout_marginEnd="-40dp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -330,8 +330,8 @@
             
             <ImageButton
                 android:id="@+id/btnPost"
-                android:layout_width="120dp"
-                android:layout_height="120dp"
+                android:layout_width="@dimen/button_capture"
+                android:layout_height="@dimen/button_capture"
                 android:layout_gravity="center"
                 android:contentDescription="Post"
                 android:scaleType="centerInside"
@@ -342,9 +342,9 @@
 
         <ImageButton
             android:id="@+id/btnSwitchCamera"
-            android:layout_width="80dp"
-            android:layout_height="80dp"
-            android:layout_marginStart="48dp"
+            android:layout_width="@dimen/button_icon_large"
+            android:layout_height="@dimen/button_icon_large"
+            android:layout_marginStart="@dimen/camera_button_margin"
             android:contentDescription="Switch camera"
             android:src="@drawable/switchcamera"
             android:scaleType="centerInside"
@@ -416,9 +416,9 @@
 </FrameLayout>
     <Button
         android:id="@+id/btnHistory"
-        android:layout_width="120dp"
-        android:layout_height="60dp"
-        android:layout_marginBottom="72dp"
+        android:layout_width="@dimen/history_button_width"
+        android:layout_height="@dimen/history_button_height"
+        android:layout_marginBottom="@dimen/screen_margin_bottom"
         android:background="@drawable/btn_square_bg"
         android:text="Lịch sử"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -429,9 +429,9 @@
         
     <Button
         android:id="@+id/btnAudience"
-        android:layout_width="120dp"
-        android:layout_height="60dp"
-        android:layout_marginBottom="72dp"
+        android:layout_width="@dimen/history_button_width"
+        android:layout_height="@dimen/history_button_height"
+        android:layout_marginBottom="@dimen/screen_margin_bottom"
         android:background="@drawable/btn_square_bg"
         android:text="Tất cả"
         android:textColor="@color/white"

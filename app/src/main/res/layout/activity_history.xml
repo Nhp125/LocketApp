@@ -17,14 +17,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingTop="80dp"
-        android:paddingHorizontal="16dp"
+        android:paddingTop="@dimen/screen_margin_top"
+        android:paddingHorizontal="@dimen/spacing_md"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageButton
             android:id="@+id/btnSettings"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/button_icon_small"
+            android:layout_height="@dimen/button_icon_small"
             android:background="@android:color/transparent"
             android:src="@drawable/person"
             android:contentDescription="Settings" />
@@ -40,7 +40,7 @@
             android:layout_height="wrap_content"
             android:text="Mọi người"
             android:textColor="#FFFFFF"
-            android:textSize="16sp"
+            android:textSize="@dimen/text_subtitle"
             android:textStyle="bold"
             android:drawableEnd="@drawable/ic_arrow_down"
             android:drawablePadding="4dp"
@@ -53,8 +53,8 @@
 
         <ImageButton
             android:id="@+id/btnChat"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="@dimen/button_icon_small"
+            android:layout_height="@dimen/button_icon_small"
             android:background="@android:color/transparent"
             android:src="@drawable/message"
             android:contentDescription="Chat" />
@@ -80,7 +80,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:padding="16dp"
+        android:padding="@dimen/spacing_md"
         android:layout_marginBottom="100dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
@@ -106,8 +106,8 @@
             
             <TextView
                 android:id="@+id/btnReaction1"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/button_icon_small"
+                android:layout_height="@dimen/button_icon_small"
                 android:text="🔥"
                 android:textSize="24sp"
                 android:gravity="center"
@@ -204,7 +204,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
             android:orientation="horizontal"
-            android:padding="16dp"
+            android:padding="@dimen/spacing_md"
             android:background="#000000">
 
             <EditText

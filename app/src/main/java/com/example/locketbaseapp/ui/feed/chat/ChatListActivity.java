@@ -45,6 +45,7 @@ public class ChatListActivity extends AppCompatActivity {
     private RecyclerView rvFriendNotes;
     private FriendNoteAdapter noteAdapter;
     private List<User> friendNoteList = new ArrayList<>();
+    private android.view.GestureDetector gestureDetector;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -129,12 +130,47 @@ rvFriendNotes.setAdapter(noteAdapter);
             Log.d(TAG, "✅ RecyclerView setup complete");
 
             loadFriendsAndChats();
+            initGestureDetector();
 
         } catch (Exception e) {
             Log.e(TAG, "❌ onCreate: Error", e);
             Log.e(TAG, "❌ Error message: " + e.getMessage());
             Toast.makeText(this, "Lỗi: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
+    }
+
+    private void initGestureDetector() {
+        gestureDetector = new android.view.GestureDetector(this, new android.view.GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onFling(android.view.MotionEvent e1, android.view.MotionEvent e2, float velocityX, float velocityY) {
+                if (e1 == null || e2 == null) return false;
+                float diffX = e2.getX() - e1.getX();
+                float diffY = e2.getY() - e1.getY();
+
+                // Swipe phải -> Quay về Camera
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 100 && Math.abs(velocityX) > 100) {
+                    if (diffX > 0) {
+                        finish();
+                        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            @Override
+            public boolean onDown(android.view.MotionEvent e) {
+                return true;
+            }
+        });
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        if (gestureDetector != null) {
+            gestureDetector.onTouchEvent(event);
+        }
+        return super.dispatchTouchEvent(event);
     }
     @Override
     protected void onResume() {
