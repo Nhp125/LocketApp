@@ -5,7 +5,7 @@
     android:layout_width="0dp"
     android:layout_height="wrap_content"
     android:layout_columnWeight="1"
-    android:layout_margin="4dp">
+    android:layout_margin="2dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -21,7 +21,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"/>
 
-        <!-- Nền ngày (chấm tròn) - hiển thị khi không có ảnh -->
+        <!-- Nền ngày (chấm tròn) - hiển thị cho ngày đã qua không có ảnh -->
         <View
             android:id="@+id/dotPlaceholder"
             android:layout_width="16dp"
@@ -31,6 +31,42 @@
             app:layout_constraintBottom_toBottomOf="@id/spacer"
             app:layout_constraintStart_toStartOf="@id/spacer"
             app:layout_constraintEnd_toEndOf="@id/spacer"/>
+
+        <!-- Ô vuông cho ngày tương lai -->
+        <View
+            android:id="@+id/futureSquare"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_day_future_square"
+            android:visibility="gone"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"/>
+
+        <!-- Ô vuông vàng cho ngày hiện tại (Today) -->
+        <FrameLayout
+            android:id="@+id/todayContainer"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/bg_day_today"
+            android:visibility="gone"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Icon dấu cộng -->
+            <ImageView
+                android:id="@+id/icPlus"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_add"
+                app:tint="#FFD700"/>
+        </FrameLayout>
 
         <!-- Ảnh Locket (ẩn nếu không có ảnh) -->
         <com.google.android.material.imageview.ShapeableImageView

@@ -6,90 +6,22 @@
     android:layout_height="match_parent"
     android:background="#000000">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- Shared Header - dùng chung cho Camera và History -->
+    <include
+        layout="@layout/header_shared"
         android:id="@+id/topButtonGroup"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginTop="@dimen/screen_margin_top"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:layout_editor_absoluteY="37dp">
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/centerGuidelineTop"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.5" />
-
-        <ImageButton
-            android:id="@+id/btnSettings"
-            android:layout_width="@dimen/button_icon_xl"
-            android:layout_height="@dimen/button_icon_xl"
-            android:layout_marginEnd="@dimen/camera_button_margin"
-            android:contentDescription="Settings"
-            android:scaleType="centerInside"
-            android:background="@android:color/transparent"
-            android:src="@drawable/setting"
-            app:layout_constraintBottom_toBottomOf="@id/btnFriendsLayout"
-            app:layout_constraintEnd_toStartOf="@id/btnFriendsLayout"
-            app:layout_constraintTop_toTopOf="@id/btnFriendsLayout"
-            tools:ignore="NotSibling" />
-
-        <LinearLayout
-            android:id="@+id/btnFriendsLayout"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:background="@drawable/rounded_button_gray"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="@id/centerGuidelineTop"
-            app:layout_constraintStart_toStartOf="@id/centerGuidelineTop"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:src="@drawable/friend"
-                app:tint="@color/white"
-                android:layout_marginEnd="8dp" />
-
-            <TextView
-                android:id="@+id/tvFriendCount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0 người bạn"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <ImageButton
-            android:id="@+id/btnChat"
-            android:layout_width="@dimen/button_icon_xl"
-            android:layout_height="@dimen/button_icon_xl"
-            android:layout_marginStart="@dimen/camera_button_margin"
-            android:contentDescription="Chat"
-            android:scaleType="centerInside"
-            android:background="@android:color/transparent"
-            android:src="@drawable/message"
-            app:layout_constraintBottom_toBottomOf="@id/btnFriendsLayout"
-            app:layout_constraintStart_toEndOf="@id/btnFriendsLayout"
-            app:layout_constraintTop_toTopOf="@id/btnFriendsLayout" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        app:layout_constraintStart_toStartOf="parent" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline_camera_bottom"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.75" />
+        app:layout_constraintGuide_percent="0.70" />
 
     <FrameLayout
         android:id="@+id/cameraFrameBorder"
@@ -109,8 +41,7 @@
             android:id="@+id/cameraFrameContainer"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_margin="2dp"
-            app:cardCornerRadius="30dp"
+            app:cardCornerRadius="50dp"
             app:cardElevation="0dp"
             app:cardBackgroundColor="#0D0D0D">
 
@@ -129,8 +60,8 @@
 
             <ImageButton
                 android:id="@+id/btnFlash"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
+                android:layout_width="@dimen/btn_camera_flash_size"
+                android:layout_height="@dimen/btn_camera_flash_size"
                 android:layout_gravity="top|start"
                 android:layout_marginLeft="0dp"
                 android:background="@android:color/transparent"
@@ -266,26 +197,53 @@
         android:id="@+id/captureControls"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/camera_controls_margin_bottom"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@id/statsLayout"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/cameraFrameBorder"
-        app:layout_constraintVertical_bias="0.15">
+        app:layout_constraintVertical_bias="0.0">
 
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/centerGuidelineBottom"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintGuide_end="205dp" />
+        <!-- Capture/Post button - Center (constraint to parent for true center) -->
+        <FrameLayout
+            android:id="@+id/capturePostFrame"
+            android:layout_width="@dimen/btn_camera_capture_size"
+            android:layout_height="@dimen/btn_camera_capture_size"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
+            <ImageButton
+                android:id="@+id/btnCapture"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:padding="0dp"
+                android:contentDescription="Capture"
+                android:scaleType="centerInside"
+                android:background="@android:color/black"
+                android:src="@drawable/capture" />
+            
+            <ImageButton
+                android:id="@+id/btnPost"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:padding="0dp"
+                android:contentDescription="Post"
+                android:scaleType="centerInside"
+                android:background="@android:color/black"
+                android:src="@drawable/post"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Gallery button - Left of Capture -->
         <ImageButton
             android:id="@+id/btnGallery"
-            android:layout_width="@dimen/button_icon_medium"
-            android:layout_height="@dimen/button_icon_medium"
-            android:layout_marginEnd="@dimen/button_icon_medium"
+            android:layout_width="@dimen/btn_camera_gallery_size"
+            android:layout_height="@dimen/btn_camera_gallery_size"
+            android:layout_marginEnd="40dp"
             android:contentDescription="Gallery"
             android:src="@drawable/ic_gallery"
             android:scaleType="centerInside"
@@ -294,11 +252,12 @@
             app:layout_constraintEnd_toStartOf="@id/capturePostFrame"
             app:layout_constraintTop_toTopOf="@id/capturePostFrame" />
 
+        <!-- Cancel button - Left (replaces Gallery when photo taken) -->
         <ImageButton
             android:id="@+id/btnCancel"
-            android:layout_width="@dimen/button_icon_large"
-            android:layout_height="@dimen/button_icon_large"
-            android:layout_marginEnd="@dimen/camera_button_margin"
+            android:layout_width="@dimen/btn_camera_cancel_size"
+            android:layout_height="@dimen/btn_camera_cancel_size"
+            android:layout_marginEnd="40dp"
             android:contentDescription="Cancel"
             android:src="@drawable/delete"
             android:scaleType="centerInside"
@@ -308,43 +267,12 @@
             app:layout_constraintEnd_toStartOf="@id/capturePostFrame"
             app:layout_constraintTop_toTopOf="@id/capturePostFrame" />
 
-        <FrameLayout
-            android:id="@+id/capturePostFrame"
-            android:layout_width="@dimen/button_capture"
-            android:layout_height="@dimen/button_capture"
-            android:layout_marginStart="-40dp"
-            android:layout_marginEnd="-40dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="@id/centerGuidelineBottom"
-            app:layout_constraintStart_toStartOf="@id/centerGuidelineBottom"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ImageButton
-                android:id="@+id/btnCapture"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="Capture"
-                android:scaleType="centerInside"
-                android:background="@android:color/black"
-                android:src="@drawable/capture" />
-            
-            <ImageButton
-                android:id="@+id/btnPost"
-                android:layout_width="@dimen/button_capture"
-                android:layout_height="@dimen/button_capture"
-                android:layout_gravity="center"
-                android:contentDescription="Post"
-                android:scaleType="centerInside"
-                android:background="@android:color/black"
-                android:src="@drawable/post"
-                android:visibility="gone" />
-        </FrameLayout>
-
+        <!-- Switch Camera button - Right of Capture -->
         <ImageButton
             android:id="@+id/btnSwitchCamera"
-            android:layout_width="@dimen/button_icon_large"
-            android:layout_height="@dimen/button_icon_large"
-            android:layout_marginStart="@dimen/camera_button_margin"
+            android:layout_width="@dimen/btn_camera_switch_size"
+            android:layout_height="@dimen/btn_camera_switch_size"
+            android:layout_marginStart="24dp"
             android:contentDescription="Switch camera"
             android:src="@drawable/switchcamera"
             android:scaleType="centerInside"

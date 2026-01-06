@@ -125,7 +125,7 @@ public class FriendNoteAdapter extends RecyclerView.Adapter<FriendNoteAdapter.No
                 }
                 context.startActivity(intent);
             } else {
-                // Click vào bạn bè -> Xem Note (nếu có note đang hiển thị)
+                // Click vào bạn bè -> Xem Note (nếu có note đang hiển thị), hoặc mở Chat
                 if (holder.tvNoteBubble.getVisibility() == View.VISIBLE) {
                     Intent intent = new Intent(context, ViewNoteActivity.class);
                     intent.putExtra("friendId", user.getUid());
@@ -138,8 +138,12 @@ public class FriendNoteAdapter extends RecyclerView.Adapter<FriendNoteAdapter.No
                     }
                     context.startActivity(intent);
                 } else {
-                   // Nếu không có note, có thể mở profile hoặc chat (tùy yêu cầu)
-                   // Hiện tại chưa làm gì
+                   // Mở chat với người này
+                   Intent intent = new Intent(context, com.example.locketbaseapp.ui.feed.chat.ChatActivity.class);
+                   intent.putExtra("friendId", user.getUid());
+                   intent.putExtra("friendName", user.getDisplayName());
+                   intent.putExtra("friendPhoto", user.getPhotoUrl());
+                   context.startActivity(intent);
                 }
             }
         });

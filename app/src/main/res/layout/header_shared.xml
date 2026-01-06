@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Header chung cho Camera và History screens -->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/topButtonGroup"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/screen_margin_top"
+    android:paddingHorizontal="@dimen/spacing_md">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/centerGuidelineTop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <!-- Nút Settings - góc trên bên trái -->
+    <ImageButton
+        android:id="@+id/btnSettings"
+        android:layout_width="@dimen/btn_header_settings_size"
+        android:layout_height="@dimen/btn_header_settings_size"
+        android:layout_marginEnd="@dimen/header_button_margin"
+        android:contentDescription="Settings"
+        android:scaleType="centerInside"
+        android:background="@android:color/transparent"
+        android:src="@drawable/setting"
+        app:layout_constraintBottom_toBottomOf="@id/btnCenterLayout"
+        app:layout_constraintEnd_toStartOf="@id/btnCenterLayout"
+        app:layout_constraintTop_toTopOf="@id/btnCenterLayout" />
+
+    <!-- Ô hiển thị ở giữa - động theo context -->
+    <LinearLayout
+        android:id="@+id/btnCenterLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:background="@drawable/rounded_button_gray"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/centerGuidelineTop"
+        app:layout_constraintStart_toStartOf="@id/centerGuidelineTop"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Icon - thay đổi tùy context (friend/dropdown) -->
+        <ImageView
+            android:id="@+id/ivCenterIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="8dp"
+            android:src="@drawable/friend"
+            app:tint="@color/white" />
+
+        <!-- Text - thay đổi tùy context ("X người bạn" / "Mọi người" / tên người) -->
+        <TextView
+            android:id="@+id/tvCenterLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 người bạn"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Nút Chat - góc trên bên phải -->
+    <ImageButton
+        android:id="@+id/btnChat"
+        android:layout_width="@dimen/btn_header_chat_size"
+        android:layout_height="@dimen/btn_header_chat_size"
+        android:layout_marginStart="@dimen/header_button_margin"
+        android:contentDescription="Chat"
+        android:scaleType="centerInside"
+        android:background="@android:color/transparent"
+        android:src="@drawable/message"
+        app:layout_constraintBottom_toBottomOf="@id/btnCenterLayout"
+        app:layout_constraintStart_toEndOf="@id/btnCenterLayout"
+        app:layout_constraintTop_toTopOf="@id/btnCenterLayout" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

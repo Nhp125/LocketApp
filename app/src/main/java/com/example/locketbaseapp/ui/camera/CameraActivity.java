@@ -75,11 +75,11 @@ public class CameraActivity extends AppCompatActivity {
     private EditText etCaption;
     private ImageButton btnCancel, btnChat, btnGallery, btnMagic;
     private ImageButton btnCapture, btnPost, btnSwitchCamera, btnFlash, btnSetting;
-    private LinearLayout btnFriendsLayout, captionContainer;
+    private LinearLayout btnCenterLayout, captionContainer;
     private FrameLayout cameraContainer;
     private PreviewView previewView;
     private ImageView photoPreview;
-    private TextView tvFriendCount;
+    private TextView tvCenterLabel;
     private Button btnHistory;
 
     private boolean isSecureMode = false;
@@ -451,8 +451,8 @@ public class CameraActivity extends AppCompatActivity {
         etCaption = findViewById(R.id.etCaption);
         btnSetting = findViewById(R.id.btnSettings);
         btnCancel = findViewById(R.id.btnCancel);
-        btnFriendsLayout = findViewById(R.id.btnFriendsLayout);
-        tvFriendCount = findViewById(R.id.tvFriendCount);
+        btnCenterLayout = findViewById(R.id.btnCenterLayout);
+        tvCenterLabel = findViewById(R.id.tvCenterLabel);
         cameraContainer = findViewById(R.id.cameraFrameContainer);
         previewView = findViewById(R.id.previewView);
         photoPreview = findViewById(R.id.photoPreview);
@@ -486,7 +486,7 @@ public class CameraActivity extends AppCompatActivity {
         });
         btnCancel.setOnClickListener(v -> resetUI());
 
-        btnFriendsLayout.setOnClickListener(v -> {
+        btnCenterLayout.setOnClickListener(v -> {
             FriendsBottomSheet bottomSheet = new FriendsBottomSheet();
             bottomSheet.setOnDismissListener(() -> fetchFriendCount());
             bottomSheet.show(getSupportFragmentManager(), "FriendsBottomSheet");
@@ -615,7 +615,7 @@ public class CameraActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     int count = queryDocumentSnapshots.size();
-                    tvFriendCount.setText(count + " người bạn");
+                    tvCenterLabel.setText(count + " người bạn");
                 });
     }
 

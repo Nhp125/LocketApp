@@ -107,10 +107,8 @@ public class CalendarActivity extends AppCompatActivity {
         });
 
 
-        // Avatar click (nếu cần)
-        imgAvatar.setOnClickListener(v -> {
-            Toast.makeText(this, "Profile", Toast.LENGTH_SHORT).show();
-        });
+        // Avatar click - không làm gì
+        // imgAvatar.setOnClickListener(v -> {});
     }
 
     private void setupCalendar() {

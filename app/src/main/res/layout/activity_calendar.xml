@@ -11,7 +11,7 @@
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="0dp"
-        android:layout_height="56dp"
+        android:layout_height="60dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingHorizontal="12dp"
@@ -23,8 +23,8 @@
         <!-- Avatar -->
         <ImageView
             android:id="@+id/imgAvatar"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:scaleType="centerCrop"
             android:background="@drawable/avatar_circle_border"/>
 
@@ -46,10 +46,10 @@
             android:layout_height="wrap_content"
             android:text="2025"
             android:textColor="#FFFFFF"
-            android:textSize="10sp"
+            android:textSize="12sp"
             android:textStyle="bold"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="4dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
             android:layout_marginStart="8dp"
             android:background="@drawable/bg_hologram_gradient"
             android:gravity="center"/>
@@ -63,18 +63,20 @@
         <!-- Icon cài đặt -->
         <ImageView
             android:id="@+id/btnSetting"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:src="@drawable/ic_setting"
+            android:padding="8dp"
             app:tint="#FFFFFF"
-            android:layout_marginEnd="16dp"/>
+            android:layout_marginEnd="4dp"/>
 
         <!-- Icon > -->
         <ImageView
             android:id="@+id/btnNext"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:src="@drawable/ic_right"
+            android:padding="8dp"
             app:tint="#FFFFFF"/>
 
     </LinearLayout>

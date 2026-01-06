@@ -12,13 +12,26 @@
     <dimen name="screen_margin_top">64dp</dimen>
     <dimen name="screen_margin_bottom">72dp</dimen>
     
+    <!-- ========================================== -->
+    <!-- SHARED HEADER (header_shared.xml)         -->
+    <!-- ========================================== -->
+    
+    <!-- Nút Settings trong header chung -->
+    <dimen name="btn_header_settings_size">56dp</dimen>
+    
+    <!-- Nút Chat trong header chung -->
+    <dimen name="btn_header_chat_size">56dp</dimen>
+    
+    <!-- Margin giữa button và ô giữa -->
+    <dimen name="header_button_margin">32dp</dimen>
+    
     <!-- Button Sizes -->
     <dimen name="button_icon_xs">20dp</dimen>
     <dimen name="button_icon_small">40dp</dimen>
-    <dimen name="button_icon_medium">60dp</dimen>
-    <dimen name="button_icon_large">80dp</dimen>
-    <dimen name="button_icon_xl">100dp</dimen>
-    <dimen name="button_capture">120dp</dimen>
+    <dimen name="button_icon_medium">64dp</dimen>   <!-- btnFlash -->
+    <dimen name="button_icon_large">56dp</dimen>   <!-- btnGallery, btnSwitchCamera, btnCancel -->
+    <dimen name="button_icon_xl">56dp</dimen>      <!-- btnSettings, btnChat -->
+    <dimen name="button_capture">112dp</dimen>     <!-- btnCapture, btnPost (2x button size) -->
     
     <!-- Avatar Sizes -->
     <dimen name="avatar_small">40dp</dimen>
@@ -60,8 +73,80 @@
     <dimen name="corner_radius_lg">24dp</dimen>
     
     <!-- Camera Screen Specific -->
-    <dimen name="camera_button_margin">48dp</dimen>
+    <dimen name="camera_button_margin">32dp</dimen>
     <dimen name="camera_controls_margin_bottom">130dp</dimen>
-    <dimen name="history_button_width">120dp</dimen>
-    <dimen name="history_button_height">60dp</dimen>
+    <dimen name="history_button_width">120dp</dimen>   <!-- btnHistory, btnAudience -->
+    <dimen name="history_button_height">48dp</dimen>   <!-- btnHistory, btnAudience -->
+    
+    <!-- ========================================== -->
+    <!-- MÀN HÌNH CAMERA (activity_camera.xml)     -->
+    <!-- ========================================== -->
+    
+    <!-- Nút Cài đặt - góc trên bên trái -->
+    <dimen name="btn_camera_settings_size">56dp</dimen>
+    
+    <!-- Nút Chat - góc trên bên phải -->
+    <dimen name="btn_camera_chat_size">56dp</dimen>
+    
+    <!-- Nút Flash - trong khung camera -->
+    <dimen name="btn_camera_flash_size">64dp</dimen>
+    
+    <!-- Nút Thư viện ảnh - bên trái nút chụp -->
+    <dimen name="btn_camera_gallery_size">56dp</dimen>
+    
+    <!-- Nút Hủy - thay thế gallery sau khi chụp ảnh -->
+    <dimen name="btn_camera_cancel_size">56dp</dimen>
+    
+    <!-- Nút Đổi camera - bên phải nút chụp -->
+    <dimen name="btn_camera_switch_size">56dp</dimen>
+    
+    <!-- Nút Chụp ảnh - ở giữa, gấp đôi các nút khác -->
+    <dimen name="btn_camera_capture_size">112dp</dimen>
+    
+    <!-- Nút Đăng bài - thay thế nút chụp sau khi chụp ảnh -->
+    <dimen name="btn_camera_post_size">112dp</dimen>
+    
+    <!-- ========================================== -->
+    <!-- MÀN HÌNH LỊCH SỬ (activity_history.xml)   -->
+    <!-- ========================================== -->
+    
+    <!-- Nút Profile - góc trên bên trái -->
+    <dimen name="btn_history_settings_size">40dp</dimen>
+    
+    <!-- Nút Chat - góc trên bên phải -->
+    <dimen name="btn_history_chat_size">40dp</dimen>
+    
+    <!-- Nút Reaction - emoji phản hồi bài viết -->
+    <dimen name="btn_history_reaction_size">40dp</dimen>
+    
+    <!-- Nút Xem lịch sử - phía dưới bên trái -->
+    <dimen name="btn_history_histories_size">64dp</dimen>
+    
+    <!-- Nút Chụp ảnh - ở dưới giữa màn hình -->
+    <dimen name="btn_history_capture_size">88dp</dimen>
+    
+    <!-- Nút Gửi reply nhanh -->
+    <dimen name="btn_history_send_reply_size">52dp</dimen>
+    
+    <!-- ========================================== -->
+    <!-- MÀN HÌNH CHAT (activity_chat.xml)         -->
+    <!-- ========================================== -->
+    
+    <!-- Nút Quay lại - góc trên bên trái -->
+    <dimen name="btn_chat_back_size">40dp</dimen>
+    
+    <!-- Avatar bạn bè - header chat -->
+    <dimen name="btn_chat_avatar_size">40dp</dimen>
+    
+    <!-- Nút Menu - góc trên bên phải -->
+    <dimen name="btn_chat_menu_size">40dp</dimen>
+    
+    <!-- Nút Sticker - phía dưới ô nhập tin nhắn -->
+    <dimen name="btn_chat_sticker_size">40dp</dimen>
+    
+    <!-- Nút Tự hủy tin nhắn - bên trái nút gửi -->
+    <dimen name="btn_chat_self_destruct_size">40dp</dimen>
+    
+    <!-- Nút Gửi tin nhắn -->
+    <dimen name="btn_chat_send_size">48dp</dimen>
 </resources>

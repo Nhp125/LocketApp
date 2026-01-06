@@ -18,6 +18,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.locketbaseapp.ui.profile.ProfileActivity;
+import com.example.locketbaseapp.ui.calendar.CalendarActivity;
 import com.example.locketbaseapp.R;
 import com.example.locketbaseapp.model.Post;
 import com.example.locketbaseapp.ui.feed.chat.ChatListActivity;
@@ -54,7 +55,8 @@ public class PostFeedController extends AppCompatActivity {
     private ImageView btnMoreReactions;
     private ImageButton btnHistories;
 
-    private TextView btnFriends;
+    private TextView tvCenterLabel;
+    private View btnCenterLayout;
 
     // Owner Reaction UI
     private TextView tvNoActivity;
@@ -95,7 +97,13 @@ public class PostFeedController extends AppCompatActivity {
         btnMoreReactions = findViewById(R.id.btnMoreReactions);
         btnHistories = findViewById(R.id.btnHistories);
 
-        btnFriends = findViewById(R.id.btnFriends);
+        tvCenterLabel = findViewById(R.id.tvCenterLabel);
+        btnCenterLayout = findViewById(R.id.btnCenterLayout);
+        
+        // Customize header cho History screen
+        ImageView ivCenterIcon = findViewById(R.id.ivCenterIcon);
+        ivCenterIcon.setImageResource(R.drawable.ic_arrow_down);
+        tvCenterLabel.setText("Mọi người");
 
         // Owner UI
         tvNoActivity = findViewById(R.id.tvNoActivity);
@@ -157,11 +165,13 @@ public class PostFeedController extends AppCompatActivity {
         btnChat.setOnClickListener(v -> {
             Intent intent = new Intent(PostFeedController.this, ChatListActivity.class);
             startActivity(intent);
+            overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
         });
 
         btnSettings.setOnClickListener(v -> {
-            Intent intent = new Intent(this, ProfileActivity.class);
+            Intent intent = new Intent(this, CalendarActivity.class);
             startActivity(intent);
+            overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
         });
 
         btnCapture2.setOnClickListener(v -> {
@@ -169,14 +179,32 @@ public class PostFeedController extends AppCompatActivity {
             overridePendingTransition(0, R.anim.slide_out_bottom);
         });
 
-        // Swipe Down to Dismiss
+        // Swipe gestures - Down to dismiss, Left/Right to navigate
         android.view.GestureDetector gestureDetector = new android.view.GestureDetector(this, new android.view.GestureDetector.SimpleOnGestureListener() {
             @Override
             public boolean onFling(android.view.MotionEvent e1, android.view.MotionEvent e2, float velocityX, float velocityY) {
-                if (e1.getY() < e2.getY() && Math.abs(velocityY) > 1000) {
+                if (e1 == null || e2 == null) return false;
+                float diffX = e2.getX() - e1.getX();
+                float diffY = e2.getY() - e1.getY();
+                
+                // Swipe down - dismiss (only on first post)
+                if (e1.getY() < e2.getY() && Math.abs(velocityY) > 1000 && Math.abs(diffY) > Math.abs(diffX)) {
                     if (viewPagerPosts.getCurrentItem() == 0) {
                         finish();
                         overridePendingTransition(0, R.anim.slide_out_bottom);
+                        return true;
+                    }
+                }
+                
+                // Swipe left/right - navigate screens
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 100 && Math.abs(velocityX) > 100) {
+                    if (diffX > 0) {
+                        // Swipe right -> Calendar
+                        openCalendar();
+                        return true;
+                    } else {
+                        // Swipe left -> Chat
+                        openChatList();
                         return true;
                     }
                 }
@@ -192,7 +220,7 @@ public class PostFeedController extends AppCompatActivity {
             child.setOnTouchListener((v, event) -> gestureDetector.onTouchEvent(event));
         }
 
-        btnFriends.setOnClickListener(v -> showFilterPopup(v));
+        btnCenterLayout.setOnClickListener(v -> showFilterPopup(v));
 
         // Handle Back Press
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
@@ -632,7 +660,7 @@ public class PostFeedController extends AppCompatActivity {
         FilterAdapter filterAdapter = new FilterAdapter(filterOptions, (userId, name) -> {
             currentFilterUserId = userId;
             currentFilterDisplayName = name;
-            btnFriends.setText(name);
+            tvCenterLabel.setText(name);
             loadPosts();
             popupWindow.dismiss();
         });
@@ -732,5 +760,17 @@ public class PostFeedController extends AppCompatActivity {
         EmojiBottomSheet bottomSheet = new EmojiBottomSheet();
         bottomSheet.setOnEmojiSelectedListener(this::sendReaction);
         bottomSheet.show(getSupportFragmentManager(), "EmojiBottomSheet");
+    }
+    
+    private void openChatList() {
+        Intent intent = new Intent(this, ChatListActivity.class);
+        startActivity(intent);
+        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+    }
+    
+    private void openCalendar() {
+        Intent intent = new Intent(this, CalendarActivity.class);
+        startActivity(intent);
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
     }
 }

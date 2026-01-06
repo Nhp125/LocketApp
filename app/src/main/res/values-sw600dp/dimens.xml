@@ -10,10 +10,10 @@
     
     <!-- Larger buttons -->
     <dimen name="button_icon_small">48dp</dimen>
-    <dimen name="button_icon_medium">72dp</dimen>
-    <dimen name="button_icon_large">96dp</dimen>
-    <dimen name="button_icon_xl">120dp</dimen>
-    <dimen name="button_capture">140dp</dimen>
+    <dimen name="button_icon_medium">80dp</dimen>   <!-- btnGallery -->
+    <dimen name="button_icon_large">80dp</dimen>   <!-- btnSwitchCamera, btnCancel -->
+    <dimen name="button_icon_xl">80dp</dimen>      <!-- btnSettings, btnChat -->
+    <dimen name="button_capture">240dp</dimen>     <!-- btnCapture, btnPost -->
     
     <!-- Larger avatars -->
     <dimen name="avatar_small">48dp</dimen>
@@ -30,7 +30,7 @@
     <dimen name="input_height">52dp</dimen>
     
     <!-- Tablet margins -->
-    <dimen name="camera_button_margin">64dp</dimen>
-    <dimen name="history_button_width">160dp</dimen>
-    <dimen name="history_button_height">72dp</dimen>
+    <dimen name="camera_button_margin">40dp</dimen>
+    <dimen name="history_button_width">150dp</dimen>   <!-- btnHistory -->
+    <dimen name="history_button_height">56dp</dimen>   <!-- btnHistory -->
 </resources>

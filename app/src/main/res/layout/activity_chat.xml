@@ -5,32 +5,33 @@
     android:background="#263238"
     android:fitsSystemWindows="true">
 
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/chatHeader"
         android:layout_width="match_parent"
         android:layout_height="@dimen/header_height"
         android:background="#1C1C1E"
         android:paddingHorizontal="@dimen/spacing_md"
-        android:elevation="4dp">
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
+        <!-- Back button -->
         <ImageButton
             android:id="@+id/btnBack"
-            android:layout_width="@dimen/button_icon_small"
-            android:layout_height="@dimen/button_icon_small"
-            android:layout_centerVertical="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_back"
             android:tint="#FFFFFF"
+            android:scaleType="centerInside"
             android:contentDescription="Back" />
 
-        <!-- THAY ĐOẠN TRÊN BẰNG ĐOẠN NÀY -->
+        <!-- Avatar với indicator -->
         <FrameLayout
-            android:layout_width="@dimen/button_icon_small"
-            android:layout_height="@dimen/button_icon_small"
-            android:layout_toEndOf="@id/btnBack" 
-            android:layout_marginEnd="8dp">
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp">
 
-            <!-- Green Dot Indicator -->
             <ImageView
                 android:id="@+id/ivFriendAvatar"
                 android:layout_width="match_parent"
@@ -47,27 +48,32 @@
                 android:visibility="gone"/>
         </FrameLayout>
 
+        <!-- Tên bạn bè -->
         <TextView
             android:id="@+id/tvFriendName"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
             android:text="Friend Name"
             android:textColor="#FFFFFF"
             android:textSize="@dimen/text_subtitle"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end" />
 
+        <!-- Menu button -->
         <ImageButton
             android:id="@+id/btnMenu"
-            android:layout_width="@dimen/button_icon_small"
-            android:layout_height="@dimen/button_icon_small"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_more"
             android:tint="#FFFFFF"
+            android:scaleType="centerInside"
             android:contentDescription="Menu" />
-    </RelativeLayout>
+    </LinearLayout>
 
     <!-- Messages RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
@@ -81,7 +87,7 @@
         android:scrollbars="vertical" />
 
     <!-- Input Section -->
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/layoutInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -89,15 +95,15 @@
         android:background="#1C1C1E"
         android:paddingHorizontal="12dp"
         android:paddingVertical="8dp"
-        android:elevation="8dp">
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
         <!-- Icon Sticker -->
         <ImageButton
             android:id="@+id/btnSticker"
-            android:layout_width="@dimen/button_icon_small"
-            android:layout_height="@dimen/button_icon_small"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_emoji"
             android:tint="#FF6B9D"
@@ -106,13 +112,10 @@
 
         <EditText
             android:id="@+id/etMessage"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_toStartOf="@id/btnSelfDestruct"
-            android:layout_toEndOf="@id/btnSticker"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_centerVertical="true"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="8dp"
             android:background="@drawable/bg_input_message"
             android:hint="Gửi tin nhắn..."
             android:textColorHint="#666666"
@@ -124,13 +127,11 @@
             android:imeOptions="actionSend"
             android:gravity="start|center_vertical" />
 
-        <!-- Self-Destruct Icon -->
+        <!-- Self-Destruct Icon (Timer) -->
         <ImageButton
             android:id="@+id/btnSelfDestruct"
-            android:layout_width="@dimen/button_icon_small"
-            android:layout_height="@dimen/button_icon_small"
-            android:layout_toStartOf="@id/btnSend"
-            android:layout_centerVertical="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_marginEnd="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_timer"
@@ -138,16 +139,15 @@
             android:contentDescription="Self-destruct"
             android:scaleType="centerInside" />
 
+        <!-- Send Button -->
         <ImageButton
             android:id="@+id/btnSend"
-            android:layout_width="@dimen/input_height"
-            android:layout_height="@dimen/input_height"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:background="@drawable/circle_send_button"
             android:src="@drawable/ic_send"
             android:tint="#FFFFFF"
             android:contentDescription="Send" />
-    </RelativeLayout>
+    </LinearLayout>
 
 </RelativeLayout>
