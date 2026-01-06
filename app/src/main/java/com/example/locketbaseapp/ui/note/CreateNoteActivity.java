@@ -104,7 +104,7 @@ public class CreateNoteActivity extends AppCompatActivity {
                 }
 
                 new androidx.appcompat.app.AlertDialog.Builder(this)
-                    .setTitle("Chọn người xem")
+                    .setTitle(getString(R.string.dialog_select_audience))
                     .setMultiChoiceItems(names.toArray(new String[0]), checkedItems, (dialog, which, isChecked) -> {
                         String id = ids.get(which);
                         if (isChecked) {
@@ -113,8 +113,8 @@ public class CreateNoteActivity extends AppCompatActivity {
                             selectedFriendIds.remove(id);
                         }
                     })
-                    .setPositiveButton("Lưu", (dialog, which) -> {
-                        Toast.makeText(this, "Đã chọn " + selectedFriendIds.size() + " bạn bè", Toast.LENGTH_SHORT).show();
+                    .setPositiveButton(getString(R.string.btn_save), (dialog, which) -> {
+                        Toast.makeText(this, getString(R.string.toast_friends_selected, selectedFriendIds.size()), Toast.LENGTH_SHORT).show();
                     })
                     .show();
             });

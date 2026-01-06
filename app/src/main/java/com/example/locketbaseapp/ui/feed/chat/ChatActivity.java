@@ -106,7 +106,7 @@ public class ChatActivity extends AppCompatActivity {
 
             if (friendId == null || friendName == null) {
                 Log.e(TAG, "Missing friend info!");
-                Toast.makeText(this, "Lỗi: Thiếu thông tin bạn bè", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.error_missing_friend_info), Toast.LENGTH_SHORT).show();
                 finish();
                 return;
             }
@@ -277,18 +277,18 @@ public class ChatActivity extends AppCompatActivity {
         if (message.text != null && !message.text.isEmpty()) {
             ClipData clip = ClipData.newPlainText("message", message.text);
             clipboardManager.setPrimaryClip(clip);
-            Toast.makeText(this, "Đã sao chép tin nhắn", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.message_copied), Toast.LENGTH_SHORT).show();
         }
     }
 
     private void confirmRecallMessage(Message message) {
         new AlertDialog.Builder(this)
-            .setTitle("Thu hồi tin nhắn")
-            .setMessage("Bạn có chắc chắn muốn thu hồi tin nhắn này?")
-            .setPositiveButton("Thu hồi", (dialog, which) -> {
+            .setTitle(getString(R.string.recall_message))
+            .setMessage(getString(R.string.confirm_recall))
+            .setPositiveButton(getString(R.string.recall_message), (dialog, which) -> {
                 recallMessage(message);
             })
-            .setNegativeButton("Hủy", null)
+            .setNegativeButton(getString(R.string.cancel), null)
             .show();
     }
 
@@ -301,7 +301,7 @@ public class ChatActivity extends AppCompatActivity {
         Map<String, Object> updates = new HashMap<>();
         updates.put("recalled", true);
         updates.put("recalledAt", FieldValue.serverTimestamp());
-        updates.put("text", "Tin nhắn đã được thu hồi");
+        updates.put("text", getString(R.string.message_revoked));
 
         db.collection("chats")
             .document(chatId)
@@ -309,7 +309,7 @@ public class ChatActivity extends AppCompatActivity {
             .document(message.messageId)
             .update(updates)
             .addOnSuccessListener(aVoid -> {
-                Toast.makeText(this, "Đã thu hồi tin nhắn", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.message_recalled_success), Toast.LENGTH_SHORT).show();
                 Log.d(TAG, "✅ Message recalled: " + message.messageId);
             })
             .addOnFailureListener(e -> {
@@ -409,17 +409,17 @@ public class ChatActivity extends AppCompatActivity {
     }
     private void unfriend() {
         new AlertDialog.Builder(this)
-                .setTitle("Xóa bạn")
-                .setMessage("Bạn có chắc muốn xóa " + friendName + " khỏi danh sách bạn bè?")
-                .setPositiveButton("Xóa", (dialog, which) -> {
+                .setTitle(getString(R.string.unfriend))
+                .setMessage(getString(R.string.confirm_unfriend, friendName))
+                .setPositiveButton(getString(R.string.delete), (dialog, which) -> {
                     db.collection("users").document(currentUserId)
                             .collection("friends").document(friendId).delete();
                     db.collection("users").document(friendId)
                             .collection("friends").document(currentUserId).delete();
-                    Toast.makeText(this, "Đã xóa " + friendName, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.deleted_friend, friendName), Toast.LENGTH_SHORT).show();
                     finish();
                 })
-                .setNegativeButton("Hủy", null)
+                .setNegativeButton(getString(R.string.cancel), null)
                 .show();
     }
     private void reportUser() {
@@ -431,7 +431,7 @@ public class ChatActivity extends AppCompatActivity {
         reportData.put("timestamp", FieldValue.serverTimestamp());
         db.collection("reports").add(reportData)
                 .addOnSuccessListener(docRef -> {
-                    Toast.makeText(this, "Báo cáo đã được gửi", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.report_sent), Toast.LENGTH_SHORT).show();
                 })
                 .addOnFailureListener(e -> {
                     Toast.makeText(this, "Lỗi gửi báo cáo", Toast.LENGTH_SHORT).show();
@@ -439,9 +439,9 @@ public class ChatActivity extends AppCompatActivity {
     }
     private void blockUser() {
         new AlertDialog.Builder(this)
-                .setTitle("Chặn người dùng")
-                .setMessage("Bạn sẽ không nhận được tin nhắn từ " + friendName + " nữa.")
-                .setPositiveButton("Chặn", (dialog, which) -> {
+                .setTitle(getString(R.string.block_user))
+                .setMessage(getString(R.string.block_confirm_message, friendName))
+                .setPositiveButton(getString(R.string.block), (dialog, which) -> {
                     Map<String, Object> blockData = new HashMap<>();
                     blockData.put("blockedAt", FieldValue.serverTimestamp());
                     blockData.put("blockedUserName", friendName);
@@ -449,11 +449,11 @@ public class ChatActivity extends AppCompatActivity {
                             .collection("blockedUsers").document(friendId)
                             .set(blockData)
                             .addOnSuccessListener(aVoid -> {
-                                Toast.makeText(this, "Đã chặn " + friendName, Toast.LENGTH_SHORT).show();
+                                Toast.makeText(this, getString(R.string.blocked_user_success, friendName), Toast.LENGTH_SHORT).show();
                                 finish();
                             });
                 })
-                .setNegativeButton("Hủy", null)
+                .setNegativeButton(getString(R.string.cancel), null)
                 .show();
     }
     private String generateChatId(String userId1, String userId2) {
@@ -633,7 +633,7 @@ public class ChatActivity extends AppCompatActivity {
                 );
             })
             .addOnFailureListener(e -> {
-                Toast.makeText(this, "Lỗi gửi tin nhắn: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.error_send) + ": " + e.getMessage(), Toast.LENGTH_SHORT).show();
             });
 }
     private void toggleSelfDestructMode() {
@@ -650,15 +650,19 @@ public class ChatActivity extends AppCompatActivity {
     }
     private void showSelfDestructTimePickerDialog() {
         String[] options = {
-            "5 giây",
-            "30 giây",
-            "1 phút",
-            "5 phút",
-            "30 phút",
-            "1 giờ",
-            "12 giờ",
-            "24 giờ"
+            getString(R.string.timer_5s),
+            getString(R.string.timer_30s),
+            getString(R.string.timer_1m),
+            getString(R.string.timer_5m),
+            getString(R.string.timer_30m),
+            getString(R.string.timer_1h),
+            "12 " + getString(R.string.unit_hour), // Reusing unit for uniformity if needed, or stick to literal keys if defined
+            "24 " + getString(R.string.unit_hour)
         };
+        // Use resource keys for 12h/24h if defined specifically, or construct.
+        // I defined duration_12h and duration_24h in strings.xml, let's use them.
+        options[6] = getString(R.string.duration_12h);
+        options[7] = getString(R.string.duration_24h);
 
         long[] durations = {
             5 * 1000,
@@ -672,11 +676,11 @@ public class ChatActivity extends AppCompatActivity {
         };
 
         new AlertDialog.Builder(this)
-            .setTitle("Chọn thời gian tự hủy")
+            .setTitle(getString(R.string.dialog_self_destruct_title))
             .setItems(options, (dialog, which) -> {
                 enableSelfDestruct(durations[which]);
             })
-            .setNegativeButton("Hủy", (dialog, which) -> {
+            .setNegativeButton(getString(R.string.cancel), (dialog, which) -> {
                 disableSelfDestruct();
             })
             .show();
@@ -691,7 +695,7 @@ public class ChatActivity extends AppCompatActivity {
             .apply();
 
         String durationText = formatDuration(durationMs);
-        Toast.makeText(this, "Tin nhắn tự hủy sau " + durationText, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.self_destruct_timer_message, durationText), Toast.LENGTH_SHORT).show();
 
         Log.d(TAG, "✅ Self-destruct enabled: " + durationMs + "ms");
     }
@@ -704,17 +708,17 @@ public class ChatActivity extends AppCompatActivity {
             .putLong(KEY_DURATION, 0)
             .apply();
 
-        Toast.makeText(this, "Đã tắt tin nhắn tự hủy", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.self_destruct_disabled_message), Toast.LENGTH_SHORT).show();
 
         Log.d(TAG, "✅ Self-destruct disabled");
     }
     private String formatDuration(long ms) {
         if (ms < 60 * 1000) {
-            return (ms / 1000) + " giây";
+            return (ms / 1000) + " " + getString(R.string.unit_second);
         } else if (ms < 60 * 60 * 1000) {
-            return (ms / (60 * 1000)) + " phút";
+            return (ms / (60 * 1000)) + " " + getString(R.string.unit_minute);
         } else {
-            return (ms / (60 * 60 * 1000)) + " giờ";
+            return (ms / (60 * 60 * 1000)) + " " + getString(R.string.unit_hour);
         }
     }
     private void showKeyboard() {
@@ -747,7 +751,7 @@ public class ChatActivity extends AppCompatActivity {
         String currentUserId = com.google.firebase.auth.FirebaseAuth.getInstance().getUid();
 
         if (currentUserId == null) {
-            tvError.setText("Vui lòng đăng nhập để xem sticker.");
+            tvError.setText(getString(R.string.error_login_required_sticker));
             tvError.setVisibility(View.VISIBLE);
             progressBar.setVisibility(View.GONE);
             dialog.show();

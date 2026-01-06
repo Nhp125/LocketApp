@@ -43,7 +43,7 @@
     </LinearLayout>
 
     <TextView
-        android:text="Ảnh trực tiếp từ bạn bè,\nngay trên màn hình chính"
+        android:text="@string/main_slogan"
         android:textColor="#DDDDDD"
         android:textSize="@dimen/text_title"
         android:gravity="center"
@@ -56,7 +56,7 @@
     <Button
         android:id="@+id/btnCreateAccount"
         style="@style/Widget.AppCompat.Button"
-        android:text="Tạo một tài khoản"
+        android:text="@string/btn_create_account"
         android:textAllCaps="false"
         android:textStyle="bold"
         android:textColor="#000000"
@@ -66,15 +66,13 @@
         android:layout_height="wrap_content"
         android:background="@drawable/rounded_button"
         android:layout_marginBottom="12dp"
-        android:backgroundTint="@color/yellow_button"
-
-        />
+        android:backgroundTint="@color/yellow_button" />
 
     <!-- Nút Đăng nhập -->
     <Button
         android:id="@+id/btnLogin"
         style="@style/Widget.AppCompat.Button"
-        android:text="Đăng nhập"
+        android:text="@string/btn_login"
         android:textStyle="bold"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"

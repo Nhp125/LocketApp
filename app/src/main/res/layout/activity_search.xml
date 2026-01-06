@@ -22,7 +22,7 @@
             android:layout_height="48dp"/>
 
         <TextView
-            android:text="Tìm kiếm bạn bè"
+            android:text="@string/search_friends_title"
             android:textColor="@color/white"
             android:textSize="20sp"
             android:textStyle="bold"

@@ -399,8 +399,8 @@ rvFriendNotes.setAdapter(noteAdapter);
             .update(updates)
             .addOnSuccessListener(aVoid -> {
                 String message = isActiveStatusEnabled 
-                    ? "Đã bật trạng thái hoạt động" 
-                    : "Đã tắt trạng thái hoạt động";
+                    ? getString(R.string.active_status_enabled)
+                    : getString(R.string.active_status_disabled);
                 Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
             });
         }

@@ -135,11 +135,11 @@ public class EditImageActivity extends AppCompatActivity implements
         btnUndo = findViewById(R.id.btnUndo);
 
         // Mapping Tabs (Sử dụng helper để set icon/text nhanh)
-        tabCrop = findViewById(R.id.tabCrop); setupTabIcon(tabCrop, android.R.drawable.ic_menu_crop, "Cắt"); // Thay icon của bạn vào
-        tabAdjust = findViewById(R.id.tabAdjust); setupTabIcon(tabAdjust, android.R.drawable.ic_menu_preferences, "Chỉnh");
-        tabFilter = findViewById(R.id.tabFilter); setupTabIcon(tabFilter, android.R.drawable.ic_menu_view, "Màu");
-        tabDoodle = findViewById(R.id.tabDoodle); setupTabIcon(tabDoodle, android.R.drawable.ic_menu_edit, "Vẽ");
-        tabSticker = findViewById(R.id.tabSticker); setupTabIcon(tabSticker, android.R.drawable.ic_menu_my_calendar, "Sticker");
+        tabCrop = findViewById(R.id.tabCrop); setupTabIcon(tabCrop, android.R.drawable.ic_menu_crop, getString(R.string.action_crop)); // Thay icon của bạn vào
+        tabAdjust = findViewById(R.id.tabAdjust); setupTabIcon(tabAdjust, android.R.drawable.ic_menu_preferences, getString(R.string.action_adjust));
+        tabFilter = findViewById(R.id.tabFilter); setupTabIcon(tabFilter, android.R.drawable.ic_menu_view, getString(R.string.action_filter));
+        tabDoodle = findViewById(R.id.tabDoodle); setupTabIcon(tabDoodle, android.R.drawable.ic_menu_edit, getString(R.string.action_doodle));
+        tabSticker = findViewById(R.id.tabSticker); setupTabIcon(tabSticker, android.R.drawable.ic_menu_my_calendar, getString(R.string.action_sticker));
 
         // Top Bar Actions
         findViewById(R.id.btnClose).setOnClickListener(v -> finish());

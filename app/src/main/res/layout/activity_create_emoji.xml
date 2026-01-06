@@ -34,7 +34,7 @@
         android:layout_width="0dp"
         android:layout_height="56dp"
         android:layout_marginStart="16dp"
-        android:text="Phân tích khuôn mặt"
+        android:text="@string/ai_analyze_face"
         android:textColor="#000000"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -63,7 +63,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Bấm 'Phân tích' để bắt đầu..."
+            android:text="@string/ai_press_analyze_hint"
             android:textColor="#888888"
             android:textSize="14sp" />
 

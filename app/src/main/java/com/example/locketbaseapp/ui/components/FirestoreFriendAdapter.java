@@ -77,45 +77,45 @@ public class FirestoreFriendAdapter extends RecyclerView.Adapter<FirestoreFriend
 
         switch (mode) {
             case FRIENDS:
-                holder.btnPrimary.setText("Huỷ bạn");
+                holder.btnPrimary.setText(ctx.getString(R.string.unfriend));
                 holder.btnPrimary.setVisibility(View.VISIBLE);
                 holder.btnPrimary.setOnClickListener(v -> {
                     if (callback != null) callback.onRemove(u);
                 });
-                holder.btnSecondary.setText("Chặn");
+                holder.btnSecondary.setText(ctx.getString(R.string.block));
                 holder.btnSecondary.setVisibility(View.VISIBLE);
                 holder.btnSecondary.setOnClickListener(v -> {
                     if (callback != null) callback.onBlock(u);
                 });
                 break;
             case INCOMING:
-                holder.btnPrimary.setText("Đồng ý");
+                holder.btnPrimary.setText(ctx.getString(R.string.agree));
                 holder.btnPrimary.setVisibility(View.VISIBLE);
                 holder.btnPrimary.setOnClickListener(v -> {
                     if (callback != null) callback.onAccept(u);
                 });
-                holder.btnSecondary.setText("Từ chối");
+                holder.btnSecondary.setText(ctx.getString(R.string.decline));
                 holder.btnSecondary.setVisibility(View.VISIBLE);
                 holder.btnSecondary.setOnClickListener(v -> {
                     if (callback != null) callback.onDecline(u);
                 });
                 break;
             case SENT:
-                holder.btnPrimary.setText("Huỷ");
+                holder.btnPrimary.setText(ctx.getString(R.string.cancel));
                 holder.btnPrimary.setVisibility(View.VISIBLE);
                 holder.btnPrimary.setOnClickListener(v -> {
                     if (callback != null) callback.onCancel(u);
                 });
                 break;
             case SEARCH:
-                holder.btnPrimary.setText("Kết bạn");
+                holder.btnPrimary.setText(ctx.getString(R.string.connect));
                 holder.btnPrimary.setVisibility(View.VISIBLE);
                 holder.btnPrimary.setOnClickListener(v -> {
                     if (callback != null) callback.onSendRequest(u);
                 });
                 break;
             case BLOCKED:
-                holder.btnPrimary.setText("Gỡ chặn");
+                holder.btnPrimary.setText(ctx.getString(R.string.unblock));
                 holder.btnPrimary.setVisibility(View.VISIBLE);
                 holder.btnPrimary.setBackgroundTintList(
                         android.content.res.ColorStateList.valueOf(0xFFFF5252) // Màu đỏ
@@ -134,7 +134,7 @@ public class FirestoreFriendAdapter extends RecyclerView.Adapter<FirestoreFriend
 
         // long-press options as fallback (info)
         holder.itemView.setOnLongClickListener(v -> {
-            CharSequence[] options = {"Thông tin", "Huỷ"};
+            CharSequence[] options = {ctx.getString(R.string.friend_action_info), ctx.getString(R.string.cancel)};
             new AlertDialog.Builder(ctx)
                     .setItems(options, (dialog, which) -> {
                         if (which == 0) {

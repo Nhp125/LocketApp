@@ -32,6 +32,8 @@ import com.google.firebase.firestore.SetOptions;
 
 import java.util.HashMap;
 import java.util.Map;
+import com.example.locketbaseapp.utils.LocaleHelper;
+import android.content.Context;
 
 public class ProfileActivity extends AppCompatActivity {
 
@@ -44,6 +46,23 @@ public class ProfileActivity extends AppCompatActivity {
     private LinearLayout btnChangeNameLayout, btnChangePhoneLayout, btnChangeEmailLayout;
     private TextView btnDeleteAccount, btnLogout;
     private Switch switchChain;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(LocaleHelper.onAttach(newBase));
+    }
+
+    private void showLanguageDialog() {
+        final String[] languages = {"English", getString(R.string.language_vietnamese_default), "Español", "Français", "中文", "日本語", "한국어", "Deutsch", "Русский", "हिन्दी"};
+        final String[] codes = {"en", "vi", "es", "fr", "zh", "ja", "ko", "de", "ru", "hi"};
+
+        new AlertDialog.Builder(this)
+                .setTitle(getString(R.string.change_language))
+                .setItems(languages, (dialog, which) -> {
+                    LocaleHelper.setLocale(this, codes[which]);
+                })
+                .show();
+    }
 
     private FirebaseAuth mAuth;
     private FirebaseUser currentUser;
@@ -75,6 +94,9 @@ public class ProfileActivity extends AppCompatActivity {
         btnChangeEmailLayout = findViewById(R.id.btnChangeEmail);
         btnDeleteAccount = findViewById(R.id.btnDeleteAccount);
         btnLogout = findViewById(R.id.btnLogout);
+        
+        // Language Listener
+        findViewById(R.id.btnChangeLanguage).setOnClickListener(v -> showLanguageDialog());
 
         mAuth = FirebaseAuth.getInstance();
         currentUser = mAuth.getCurrentUser();
@@ -110,36 +132,37 @@ public class ProfileActivity extends AppCompatActivity {
         });
 
 
-        btnDeleteAccount.setOnClickListener(v ->
-                new AlertDialog.Builder(this)
-                        .setTitle("Xóa tài khoản")
-                        .setMessage("Tính năng chưa có.")
-                        .setPositiveButton("OK", null)
-                        .show()
-        );
+
         btnLogout.setOnClickListener(v -> {
-            // 1. Đăng xuất Firebase
-            mAuth.signOut();
+            new AlertDialog.Builder(this)
+                    .setTitle(getString(R.string.logout_confirm_title))
+                    .setMessage(getString(R.string.logout_confirm_message))
+                    .setPositiveButton(getString(R.string.logout), (dialog, which) -> {
+                        // 1. Đăng xuất Firebase
+                        mAuth.signOut();
 
-            // 2. Xóa SharedPreferences để app không nhớ tài khoản nữa
-            getSharedPreferences("MyAppPrefs", MODE_PRIVATE).edit().clear().apply();
+                        // 2. Clear prefs
+                        getSharedPreferences("MyAppPrefs", MODE_PRIVATE).edit().clear().apply();
 
-            // 3. Hiển thị thông báo
-            Toast.makeText(this, "Đã đăng xuất", Toast.LENGTH_SHORT).show();
+                        // 3. Show Toast
+                        Toast.makeText(this, getString(R.string.logout_success), Toast.LENGTH_SHORT).show();
 
-            // 4. Quay về MainActivity và kết thúc tất cả activity hiện tại
-            Intent intent = new Intent(ProfileActivity.this, MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
-            finish();
+                        // 4. Navigate
+                        Intent intent = new Intent(ProfileActivity.this, MainActivity.class);
+                        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(intent);
+                        finish();
+                    })
+                    .setNegativeButton(getString(R.string.cancel), null)
+                    .show();
         });
         btnDeleteAccount.setOnClickListener(v -> {
             if (currentUser == null) return;
 
             new AlertDialog.Builder(this)
-                    .setTitle("Xóa tài khoản")
-                    .setMessage("Bạn có chắc muốn xóa tài khoản? Hành động này không thể hoàn tác.")
-                    .setPositiveButton("Xóa", (dialog, which) -> {
+                    .setTitle(getString(R.string.delete_account))
+                    .setMessage(getString(R.string.delete_account_confirm))
+                    .setPositiveButton(getString(R.string.delete_account), (dialog, which) -> {
 
                         // Hiển thị progress
                         progressDialog.setMessage("Đang xóa tài khoản...");
@@ -157,7 +180,7 @@ public class ProfileActivity extends AppCompatActivity {
                                                 // 3. Xóa SharedPreferences
                                                 getSharedPreferences("MyAppPrefs", MODE_PRIVATE).edit().clear().apply();
 
-                                                Toast.makeText(ProfileActivity.this, "Tài khoản đã bị xóa", Toast.LENGTH_SHORT).show();
+                                                Toast.makeText(ProfileActivity.this, getString(R.string.account_deleted), Toast.LENGTH_SHORT).show();
 
                                                 // 4. Quay về MainActivity
                                                 Intent intent = new Intent(ProfileActivity.this, MainActivity.class);
@@ -170,23 +193,24 @@ public class ProfileActivity extends AppCompatActivity {
                                                 String err = e.getMessage();
                                                 if (err != null && err.contains("requires-recent-login")) {
                                                     new AlertDialog.Builder(ProfileActivity.this)
-                                                            .setTitle("Yêu cầu đăng nhập lại")
-                                                            .setMessage("Vui lòng đăng xuất và đăng nhập lại trước khi xóa tài khoản.")
+                                                            .setTitle(getString(R.string.relogin_required))
+                                                            .setMessage(err)
                                                             .setPositiveButton("OK", null)
                                                             .show();
                                                 } else {
-                                                    Toast.makeText(ProfileActivity.this, "Xóa tài khoản thất bại: " + err, Toast.LENGTH_LONG).show();
+                                                    Toast.makeText(ProfileActivity.this, getString(R.string.error_delete_account) + ": " + err, Toast.LENGTH_LONG).show();
                                                 }
                                             });
 
                                 })
                                 .addOnFailureListener(e -> {
                                     progressDialog.dismiss();
-                                    Toast.makeText(ProfileActivity.this, "Xóa dữ liệu Firestore thất bại: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                                    Toast.makeText(ProfileActivity.this, getString(R.string.error_delete_firestore) + ": " + e.getMessage(), Toast.LENGTH_LONG).show();
                                 });
 
                     })
-                    .setNegativeButton("Hủy", null)
+
+                    .setNegativeButton(getString(R.string.cancel), null)
                     .show();
         });
         
@@ -321,16 +345,16 @@ public class ProfileActivity extends AppCompatActivity {
 
                                 currentUser.updateProfile(new UserProfileChangeRequest.Builder()
                                         .setPhotoUri(Uri.parse(url)).build());
-                                Toast.makeText(ProfileActivity.this, "Đổi avatar thành công", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(ProfileActivity.this, getString(R.string.avatar_change_success), Toast.LENGTH_SHORT).show();
                             })
                             .addOnFailureListener(e -> {
                                 progressDialog.dismiss();
-                                Toast.makeText(ProfileActivity.this, "Lưu Firestore thất bại: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                                Toast.makeText(ProfileActivity.this, getString(R.string.error_save_firestore) + ": " + e.getMessage(), Toast.LENGTH_LONG).show();
                             });
                 })
                 .addOnFailureListener(e -> {
                     progressDialog.dismiss();
-                    Toast.makeText(ProfileActivity.this, "Upload thất bại: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    Toast.makeText(ProfileActivity.this, getString(R.string.error_upload) + ": " + e.getMessage(), Toast.LENGTH_LONG).show();
                 });
     }
 
@@ -343,8 +367,8 @@ public class ProfileActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle(title)
                 .setView(input)
-                .setPositiveButton("Lưu", (d, w) -> listener.ok(input.getText().toString()))
-                .setNegativeButton("Hủy", null)
+                .setPositiveButton(getString(R.string.save), (d, w) -> listener.ok(input.getText().toString()))
+                .setNegativeButton(getString(R.string.cancel), null)
                 .show();
     }
 
@@ -354,7 +378,7 @@ public class ProfileActivity extends AppCompatActivity {
         input.setText(value == null ? "" : value);
 
         new AlertDialog.Builder(this)
-                .setTitle("Email")
+                .setTitle(getString(R.string.email))
                 .setView(input)
                 .setPositiveButton("Lưu", (d, w) -> listener.ok(input.getText().toString()))
                 .setNegativeButton("Hủy", null)

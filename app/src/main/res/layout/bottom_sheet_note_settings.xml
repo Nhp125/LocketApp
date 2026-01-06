@@ -18,7 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
-            android:text="Hủy"
+            android:text="@string/btn_cancel_settings"
             android:textColor="#2196F3"
             android:textSize="16sp" />
 
@@ -26,7 +26,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:text="Cài đặt ghi chú"
+            android:text="@string/new_note_settings_title"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -36,7 +36,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:text="Lưu"
+            android:text="@string/btn_save"
             android:textColor="#2196F3"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -58,7 +58,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
-                android:text="Ai có thể xem ghi chú của bạn?"
+                android:text="@string/note_settings_audience_title"
                 android:textColor="#888888"
                 android:textSize="14sp" />
 
@@ -82,7 +82,7 @@
                         android:id="@+id/tvFriendsTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Bạn bè"
+                        android:text="@string/option_audience_friends"
                         android:textColor="#FFFFFF"
                         android:textSize="16sp" />
 
@@ -91,7 +91,7 @@
                         android:layout_height="wrap_content"
                         android:layout_below="@id/tvFriendsTitle"
                         android:layout_marginTop="4dp"
-                        android:text="Bạn bè trên Locket"
+                        android:text="@string/option_audience_friends_sub"
                         android:textColor="#888888"
                         android:textSize="12sp" />
 
@@ -125,7 +125,7 @@
                         android:id="@+id/tvCustomTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Tùy chỉnh"
+                        android:text="@string/option_audience_custom"
                         android:textColor="#FFFFFF"
                         android:textSize="16sp" />
 
@@ -134,7 +134,7 @@
                         android:layout_height="wrap_content"
                         android:layout_below="@id/tvCustomTitle"
                         android:layout_marginTop="4dp"
-                        android:text="Chọn người có thể xem ghi chú của bạn"
+                        android:text="@string/option_audience_custom_sub"
                         android:textColor="#888888"
                         android:textSize="12sp" />
 
@@ -168,7 +168,7 @@
                         android:id="@+id/tvPrivateTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Riêng tư"
+                        android:text="@string/option_audience_private"
                         android:textColor="#FFFFFF"
                         android:textSize="16sp" />
 
@@ -177,7 +177,7 @@
                         android:layout_height="wrap_content"
                         android:layout_below="@id/tvPrivateTitle"
                         android:layout_marginTop="4dp"
-                        android:text="Chỉ mình tôi"
+                        android:text="@string/option_audience_private_sub"
                         android:textColor="#888888"
                         android:textSize="12sp" />
 
@@ -197,7 +197,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Ghi chú của bạn sẽ hiển thị trên Messenger và Facebook (giả lập)."
+                android:text="@string/note_cross_post_disclaimer"
                 android:textColor="#666666"
                 android:textSize="12sp" />
 
@@ -207,7 +207,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="8dp"
-                android:text="Hiển thị ghi chú trong"
+                android:text="@string/note_settings_duration_title"
                 android:textColor="#888888"
                 android:textSize="14sp" />
 
@@ -226,7 +226,7 @@
                     android:clickable="true"
                     android:padding="16dp">
                     <TextView
-                        android:text="24 giờ"
+                        android:text="@string/duration_24h"
                         android:textColor="#FFFFFF"
                         android:textSize="16sp"
                         android:layout_width="wrap_content"
@@ -252,7 +252,7 @@
                     android:clickable="true"
                     android:padding="16dp">
                     <TextView
-                        android:text="12 giờ"
+                        android:text="@string/duration_12h"
                         android:textColor="#FFFFFF"
                         android:textSize="16sp"
                         android:layout_width="wrap_content"
@@ -278,7 +278,7 @@
                     android:clickable="true"
                     android:padding="16dp">
                     <TextView
-                        android:text="6 giờ"
+                        android:text="@string/duration_6h"
                         android:textColor="#FFFFFF"
                         android:textSize="16sp"
                         android:layout_width="wrap_content"
@@ -304,7 +304,7 @@
                     android:clickable="true"
                     android:padding="16dp">
                     <TextView
-                        android:text="3 giờ"
+                        android:text="@string/duration_3h"
                         android:textColor="#FFFFFF"
                         android:textSize="16sp"
                         android:layout_width="wrap_content"

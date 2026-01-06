@@ -146,4 +146,7 @@ dependencies {
     implementation 'com.squareup.okio:okio:3.5.0'
     implementation 'com.google.code.gson:gson:2.10.1'
 
+    // Room Database (For Offline Queue)
+    implementation "androidx.room:room-runtime:2.6.1"
+    annotationProcessor "androidx.room:room-compiler:2.6.1"
 }
