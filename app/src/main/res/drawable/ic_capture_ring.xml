@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    
+    <!-- Viền vàng ngoài cùng (stroke 4dp tại bán kính 36) -->
+    <path
+        android:pathData="M40,40 m-36,0 a36,36 0 1,0 72,0 a36,36 0 1,0 -72,0"
+        android:strokeColor="#FFD700"
+        android:strokeWidth="4"
+        android:fillColor="@android:color/transparent"/>
+    
+    <!-- Viền đen ở giữa (stroke 4dp tại bán kính 30) -->
+    <path
+        android:pathData="M40,40 m-30,0 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0"
+        android:strokeColor="#000000"
+        android:strokeWidth="4"
+        android:fillColor="@android:color/transparent"/>
+    
+    <!-- Vòng tròn trắng bên trong (bán kính 26, sát với viền đen) -->
+    <path
+        android:pathData="M40,40 m-26,0 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0"
+        android:fillColor="#FFFFFF"/>
+</vector>
