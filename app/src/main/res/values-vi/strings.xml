@@ -79,6 +79,16 @@
     <string name="blocked">Đã chặn</string>
     <string name="connect">Kết bạn</string>
 
+    <!-- Content Validation -->
+    <string name="caption_error_bad_words">Caption chứa từ ngữ không phù hợp!</string>
+    <string name="caption_error_community_standards">Vi phạm tiêu chuẩn cộng đồng</string>
+    <string name="msg_checking_content">Đang kiểm tra nội dung...</string>
+    <string name="title_violation_nsfw">Nội dung 18+</string>
+    <string name="msg_violation_nsfw">Ảnh chứa nội dung nhạy cảm (NSFW) không được phép đăng.</string>
+    <string name="title_violation_gore">Nội dung bạo lực</string>
+    <string name="msg_violation_gore">Ảnh chứa quá nhiều màu sắc giống máu me/bạo lực.</string>
+    <string name="btn_understood">Đã hiểu</string>
+
     <!-- Chat / Messages -->
     <string name="sent">Đã gửi</string>
     <string name="no_reply_yet">Chưa có câu trả lời nào!</string>

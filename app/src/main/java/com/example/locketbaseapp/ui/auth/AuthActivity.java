@@ -1,11 +1,23 @@
 package com.example.locketbaseapp.ui.auth;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextPaint;
 import android.text.TextWatcher;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
+import android.view.View;
 import android.widget.*;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.browser.customtabs.CustomTabsIntent;
+import androidx.core.content.ContextCompat;
 
 import com.example.locketbaseapp.R;
 import com.google.firebase.auth.FirebaseAuth;
@@ -34,8 +46,14 @@ public class AuthActivity extends AppCompatActivity {
 
         // Khi nhập email, kích hoạt nút nếu hợp lệ
         editEmail.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void afterTextChanged(Editable s) {}
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 boolean valid = s.toString().contains("@");
@@ -80,61 +98,70 @@ public class AuthActivity extends AppCompatActivity {
         });
         setupTermsAndPolicyLinks();
     }
+
     private void setupTermsAndPolicyLinks() {
         TextView tvTerms = findViewById(R.id.tvTerms);
-        
-        // 1. Lấy nội dung dựa trên ngôn ngữ máy đang dùng
+
         String fullText = getString(R.string.auth_terms);
-        String termKeyword = getString(R.string.text_terms);   // Tự động lấy "Terms..." hoặc "Điều khoản..."
-        String policyKeyword = getString(R.string.text_policy); // Tự động lấy "Privacy..." hoặc "Chính sách..."
+        String termKeyword = getString(R.string.text_terms);   
+        String policyKeyword = getString(R.string.text_policy);
 
         SpannableString ss = new SpannableString(fullText);
 
-        // 2. ClickableSpan cho Điều khoản (Code cũ giữ nguyên)
         ClickableSpan termSpan = new ClickableSpan() {
             @Override
             public void onClick(@NonNull View widget) {
                 openCustomTab("https://locket-base-app.netlify.app/termsofservice");
             }
+
             @Override
             public void updateDrawState(@NonNull TextPaint ds) {
                 super.updateDrawState(ds);
                 ds.setUnderlineText(false);
-                ds.setColor(Color.parseColor("#FFD700")); 
+                ds.setColor(Color.parseColor("#FFB605"));
             }
         };
 
-        // 3. ClickableSpan cho Chính sách (Code cũ giữ nguyên)
         ClickableSpan policySpan = new ClickableSpan() {
             @Override
             public void onClick(@NonNull View widget) {
                 openCustomTab("https://locket-base-app.netlify.app/privacypolicy");
             }
+
             @Override
             public void updateDrawState(@NonNull TextPaint ds) {
                 super.updateDrawState(ds);
                 ds.setUnderlineText(false);
-                ds.setColor(Color.parseColor("#FFD700"));
+                ds.setColor(Color.parseColor("#FFB605"));
             }
         };
 
-        // 4. TÌM VỊ TRÍ (Phần quan trọng nhất)
-        // indexOf sẽ tìm vị trí của termKeyword TRONG fullText
+ 
         int termStart = fullText.indexOf(termKeyword);
         int policyStart = fullText.indexOf(policyKeyword);
 
-        // Kiểm tra an toàn (đề phòng người dịch viết sai chính tả làm không tìm thấy)
         if (termStart != -1) {
             ss.setSpan(termSpan, termStart, termStart + termKeyword.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
-        
+
         if (policyStart != -1) {
             ss.setSpan(policySpan, policyStart, policyStart + policyKeyword.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
 
-        // 5. Set text
         tvTerms.setText(ss);
         tvTerms.setMovementMethod(LinkMovementMethod.getInstance());
         tvTerms.setHighlightColor(Color.TRANSPARENT);
+    }
+
+    private void openCustomTab(String url) {
+        try {
+            CustomTabsIntent.Builder builder = new CustomTabsIntent.Builder();
+            builder.setToolbarColor(ContextCompat.getColor(this, R.color.black));
+
+            CustomTabsIntent customTabsIntent = builder.build();
+            customTabsIntent.launchUrl(this, Uri.parse(url));
+        } catch (Exception e) {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        }
     }
 }

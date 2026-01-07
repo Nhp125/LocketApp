@@ -80,6 +80,7 @@ import androidx.work.Constraints;
 import androidx.work.NetworkType;
 import com.google.gson.Gson;
 import com.example.locketbaseapp.utils.LocaleHelper;
+import com.example.locketbaseapp.utils.SafeContentChecker;
 
 public class CameraActivity extends AppCompatActivity {
 
@@ -129,6 +130,9 @@ public class CameraActivity extends AppCompatActivity {
     private Button btnAudience;
     private List<String> selectedFriendIds = new ArrayList<>();
 
+    //Censorship and validation
+    private SafeContentChecker safeChecker;
+
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(LocaleHelper.onAttach(newBase));
@@ -140,6 +144,7 @@ public class CameraActivity extends AppCompatActivity {
         setContentView(R.layout.activity_camera);
 
         initViews();
+        safeChecker = new SafeContentChecker(this);
         setupListeners();
 
         SUPABASE_URL = getString(R.string.SUPABASE_URL);
@@ -159,7 +164,6 @@ public class CameraActivity extends AppCompatActivity {
                 ActivityCompat.requestPermissions(this, REQUIRED_PERMISSIONS, REQUEST_CODE_PERMISSIONS);
             }
         }
-
         initGestureDetector();
         checkForAddFriendIntent();
         fetchLocation();
@@ -495,7 +499,68 @@ public class CameraActivity extends AppCompatActivity {
         btnHistory.setOnClickListener(v -> openHistory());
         btnChat.setOnClickListener(v -> openChatList());
 
-        btnPost.setOnClickListener(v -> uploadPhoto(photoFile));
+        btnPost.setOnClickListener(v -> {
+            if (photoFile == null || !photoFile.exists()) {
+                Toast.makeText(this, getString(R.string.error_no_image), Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // Caption check
+            String currentCaption;
+            if (locationContainer.getVisibility() == View.VISIBLE) {
+                currentCaption = tvLocation.getText().toString().trim();
+            } else {
+                currentCaption = etCaption.getText().toString().trim();
+            }
+
+            if (!safeChecker.isTextSafe(currentCaption)) {
+                Toast.makeText(this, getString(R.string.caption_error_bad_words), Toast.LENGTH_LONG).show();
+                etCaption.setError(getString(R.string.caption_error_community_standards));
+                return;
+            }
+
+            // Check image content
+            btnPost.setEnabled(false);
+            Toast.makeText(this, getString(R.string.msg_checking_content), Toast.LENGTH_SHORT).show();
+
+            new Thread(() -> {
+                try {
+                    // Resize
+                    Bitmap bitmapCheck = ImageUtil.getResizedBitmapFromFile(photoFile);
+
+                    if (bitmapCheck == null) {
+                        throw new Exception("Cannot decode bitmap");
+                    }
+
+                    // Check NSFW/Gore
+                    boolean isNSFW = safeChecker.isImageNSFW(bitmapCheck);
+                    boolean isGore = safeChecker.isImageGore(bitmapCheck);
+
+                    // Update UI (Success)
+                    runOnUiThread(() -> {
+                        if (isNSFW) {
+                            showViolationDialog(getString(R.string.title_violation_nsfw), getString(R.string.msg_violation_nsfw));
+                            btnPost.setEnabled(true);
+                        } else if (isGore) {
+                            showViolationDialog(getString(R.string.title_violation_gore), getString(R.string.msg_violation_gore));
+                            btnPost.setEnabled(true);
+                        } else {
+                            // SAFE -> UPLOAD
+                            uploadPhoto(photoFile);
+                        }
+                    });
+
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    Log.e("LocketContentCheck", "Error checking content: " + e.getMessage());
+
+                    runOnUiThread(() -> {
+                        Toast.makeText(this, "Lỗi kiểm duyệt: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        btnPost.setEnabled(true);
+                    });
+                }
+            }).start();
+        });
         btnCapture.setOnClickListener(v -> takePhoto());
         btnSwitchCamera.setOnClickListener(v -> switchCamera());
         btnFlash.setOnClickListener(v -> toggleFlash());
@@ -917,5 +982,18 @@ public class CameraActivity extends AppCompatActivity {
                 })
                 .show();
         });
-}
+    }
+    private void showViolationDialog(String title, String message) {
+        if (isFinishing()) return; // Kiểm tra an toàn để tránh crash nếu activity đã đóng
+
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle(title)
+                .setMessage(message)
+                .setPositiveButton(getString(R.string.btn_understood), (dialog, which) -> {
+                    dialog.dismiss();
+                })
+                .setCancelable(false)
+                .setIcon(android.R.drawable.ic_dialog_alert)
+                .show();
+    }
 }

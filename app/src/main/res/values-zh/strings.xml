@@ -78,7 +78,17 @@
     <string name="others">其他</string>
     <string name="blocked">已屏蔽</string>
     <string name="connect">连接</string>
-    
+
+    <!-- Content Validation -->
+    <string name="caption_error_bad_words">Caption contains inappropriate words!</string>
+    <string name="caption_error_community_standards">Violates community standards</string>
+    <string name="msg_checking_content">Checking content...</string>
+    <string name="title_violation_nsfw">NSFW Content</string>
+    <string name="msg_violation_nsfw">This photo contains sensitive content (NSFW) and cannot be posted.</string>
+    <string name="title_violation_gore">Violent Content</string>
+    <string name="msg_violation_gore">This photo contains excessive gore or violent imagery.</string>
+    <string name="btn_understood">Understood</string>
+
     <!-- Chat / Messages -->
     <string name="sent">已发送</string>
     <string name="no_reply_yet">暂无回复！</string>

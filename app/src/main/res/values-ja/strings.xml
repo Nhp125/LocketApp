@@ -78,7 +78,17 @@
     <string name="others">その他</string>
     <string name="blocked">ブロック中</string>
     <string name="connect">接続</string>
-    
+
+    <!-- Content Validation -->
+    <string name="caption_error_bad_words">Caption contains inappropriate words!</string>
+    <string name="caption_error_community_standards">Violates community standards</string>
+    <string name="msg_checking_content">Checking content...</string>
+    <string name="title_violation_nsfw">NSFW Content</string>
+    <string name="msg_violation_nsfw">This photo contains sensitive content (NSFW) and cannot be posted.</string>
+    <string name="title_violation_gore">Violent Content</string>
+    <string name="msg_violation_gore">This photo contains excessive gore or violent imagery.</string>
+    <string name="btn_understood">Understood</string>
+
     <!-- Chat / Messages -->
     <string name="sent">送信済み</string>
     <string name="no_reply_yet">返信はまだありません！</string>
@@ -271,6 +281,8 @@
     <string name="auth_email_question">What is your email?</string>
     <string name="auth_email_hint">Email address</string>
     <string name="auth_terms">By tapping Continue, you agree to our Terms of Service and Privacy Policy</string>
+    <string name="text_terms">Terms of Service</string>
+    <string name="text_policy">Privacy Policy</string>
     <string name="btn_continue">Continue</string>
     <string name="create_account_title">Choose your name and password</string>
     <string name="hint_your_name">Your name</string>
