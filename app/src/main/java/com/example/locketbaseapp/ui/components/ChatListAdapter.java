@@ -71,7 +71,7 @@ public class ChatListAdapter extends RecyclerView.Adapter<ChatListAdapter.ViewHo
                 }
             });
 
-        // Fetch friend's active status - chỉ hiển thị green dot indicator
+        // Fetch friend's active status
         FirebaseFirestore.getInstance()
             .collection("users")
             .document(chat.friendId)
@@ -91,32 +91,40 @@ public class ChatListAdapter extends RecyclerView.Adapter<ChatListAdapter.ViewHo
                     
                     boolean isOnline = diff < (5 * 60 * 1000); // 5 minutes
 
-                    // Chỉ hiển thị green dot indicator nếu online
-                    if (holder.vActiveIndicator != null) {
-                        holder.vActiveIndicator.setVisibility(isOnline ? View.VISIBLE : View.GONE);
+                    if (isOnline) {
+                        // Active Now
+                        if (holder.vActiveIndicator != null) {
+                            holder.vActiveIndicator.setVisibility(View.VISIBLE);
+                        }
+                        holder.tvLastMessage.setText(context.getString(R.string.active_now));
+                        holder.tvLastMessage.setTextColor(0xFF4CAF50); // Green
+                        holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.BOLD);
+                    } else {
+                        // Active ... ago
+                        if (holder.vActiveIndicator != null) {
+                            holder.vActiveIndicator.setVisibility(View.GONE);
+                        }
+                        String timeAgo = formatTimeAgo(diff);
+                        holder.tvLastMessage.setText(context.getString(R.string.active_ago, timeAgo));
+                        holder.tvLastMessage.setTextColor(0xFF888888); // Gray
+                        holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.NORMAL);
                     }
                 } else {
-                    if (holder.vActiveIndicator != null) {
+                    // Fallback to last message if status disabled or unknown
+                     if (holder.vActiveIndicator != null) {
                         holder.vActiveIndicator.setVisibility(View.GONE);
+                    }
+                    if (chat.lastMessage != null && !chat.lastMessage.isEmpty()) {
+                        holder.tvLastMessage.setText(chat.lastMessage);
+                        holder.tvLastMessage.setTextColor(0xFFAAAAAA);
+                        holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.NORMAL);
+                    } else {
+                        holder.tvLastMessage.setText(context.getString(R.string.no_reply_yet));
+                        holder.tvLastMessage.setTextColor(0xFF888888);
+                        holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.NORMAL);
                     }
                 }
             });
-        
-        // Luôn hiển thị tin nhắn cuối
-        if (chat.lastMessage != null && !chat.lastMessage.isEmpty()) {
-            holder.tvLastMessage.setText(chat.lastMessage);
-        } else {
-            holder.tvLastMessage.setText("Chưa có tin nhắn");
-        }
-        holder.tvLastMessage.setTextColor(0xFF888888);
-        holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.NORMAL);
-        
-        // Hiển thị thời gian
-        if (chat.lastMessageTime != null) {
-            holder.tvTime.setText(formatTime(chat.lastMessageTime.toDate()));
-        } else {
-            holder.tvTime.setText("");
-        }
             
         holder.itemView.setOnClickListener(v -> listener.onChatClick(chat));
     }

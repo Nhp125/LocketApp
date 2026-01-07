@@ -1,4 +1,4 @@
-﻿<resources>
+﻿`<resources>
     <string name="app_name">LocketBaseApp</string>
     <string name="permission_required">Permission Required</string>
     <string name="permission_message">This app needs storage permission</string>
@@ -315,4 +315,13 @@
     <string name="action_filter">Bộ lọc</string>
     <string name="action_doodle">Vẽ</string>
     <string name="action_sticker">Sticker</string>
+
+    <!-- Tutorial Overlay -->
+    <string name="tutorial_title_1">Chụp ảnh khoảnh khắc</string>
+    <string name="tutorial_title_2">Chia sẻ với bạn bè</string>
+    <string name="tutorial_btn_next">Tiếp theo</string>
+    <string name="tutorial_btn_start">Bắt đầu</string>
+    <!-- Delete Confirmation -->
+    <string name="delete_post_confirm_title">Xóa bài viết</string>
+    <string name="delete_post_confirm_message">Bạn có chắc muốn xóa bài viết này không?</string>
 </resources>

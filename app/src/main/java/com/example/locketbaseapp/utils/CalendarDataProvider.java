@@ -30,12 +30,12 @@ public class CalendarDataProvider {
 
             // ➕ Thêm ô trống
             for (int j = 0; j < offset; j++) {
-                days.add(new DayModel(null, month, year));
+                days.add(new DayModel(null));
             }
 
             // ➕ Thêm ngày thật
             for (int d = 1; d <= daysInMonth; d++) {
-                days.add(new DayModel(d, month, year));
+                days.add(new DayModel(d));
             }
 
             months.add(new MonthModel(month, year, days));

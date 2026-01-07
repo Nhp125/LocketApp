@@ -317,4 +317,13 @@
     <string name="action_filter">Filter</string>
     <string name="action_doodle">Doodle</string>
     <string name="action_sticker">Sticker</string>
+
+    <!-- Tutorial Overlay -->
+    <string name="tutorial_title_1">Capture Moments</string>
+    <string name="tutorial_title_2">Share with friends</string>
+    <string name="tutorial_btn_next">Next</string>
+    <string name="tutorial_btn_start">Start</string>
+    <!-- Delete Confirmation -->
+    <string name="delete_post_confirm_title">Delete Post</string>
+    <string name="delete_post_confirm_message">Are you sure you want to delete this post?</string>
 </resources>

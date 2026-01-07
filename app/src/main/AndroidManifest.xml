@@ -20,7 +20,7 @@
 
     <application
         android:name=".LocketApplication"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -137,6 +137,11 @@
         </activity>
 
         <!-- Profile -->
+        <activity
+            android:name=".ui.auth.TutorialActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.LocketBaseApp" />
+            
         <activity
             android:name=".ui.profile.SettingActivity"
         />

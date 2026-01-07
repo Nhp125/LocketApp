@@ -6,7 +6,7 @@
 
     <LinearLayout
         android:orientation="vertical"
-        android:padding="@dimen/padding_xl"
+        android:padding="20dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -19,8 +19,8 @@
 
             <ImageView
                 android:id="@+id/imgAvatar"
-                android:layout_width="@dimen/avatar_large"
-                android:layout_height="@dimen/avatar_large"
+                android:layout_width="110dp"
+                android:layout_height="110dp"
                 android:background="@drawable/avatar_circle_border"
                 android:padding="3dp"
                 android:scaleType="centerCrop" />
@@ -32,7 +32,7 @@
                 android:layout_marginTop="10dp"
                 android:text="NguyenPhuc"
                 android:textColor="#FFFFFF"
-                android:textSize="@dimen/text_title" />
+                android:textSize="20sp" />
 
             <TextView
                 android:id="@+id/btnChangeAvatar"
@@ -54,10 +54,11 @@
             android:gravity="center_vertical"
             android:padding="10dp">
 
+            <!-- Avatar -->
             <ImageView
                 android:id="@+id/imgAvatar1"
-                android:layout_width="@dimen/avatar_small"
-                android:layout_height="@dimen/avatar_small"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:scaleType="centerCrop"
                 android:background="@drawable/avatar_circle_border"
                 android:padding= "0dp"/>
@@ -80,7 +81,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/invite_friends"
                     android:textColor="#FFFFFF"
-                    android:textSize="@dimen/text_subtitle" />
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/tvInviteLink"
@@ -88,7 +89,7 @@
                     android:layout_height="wrap_content"
                     android:text="locket.cam/abcdefghijk"
                     android:textColor="#bbbbbb"
-                    android:textSize="@dimen/text_body_small"
+                    android:textSize="13sp"
                     android:layout_marginTop="3dp" />
 
             </LinearLayout>
@@ -103,7 +104,7 @@
             android:layout_height="wrap_content"
             android:text="@string/widget_settings"
             android:textColor="#FFFFFF"
-            android:textSize="@dimen/text_title_small"
+            android:textSize="17sp"
             android:layout_marginTop="30dp" />
 
         <!-- Item: Thêm Tiện ích -->
@@ -125,7 +126,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/add_widget"
                 android:textColor="#FFFFFF"
-                android:textSize="@dimen/text_body_large"
+                android:textSize="15sp"
                 android:layout_gravity="center_vertical" />
         </LinearLayout>
 

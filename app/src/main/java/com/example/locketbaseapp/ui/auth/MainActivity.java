@@ -40,13 +40,25 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         
         deepLinkHandler = new DeepLinkHandler(this);
+
+        //Check SharedPreferences
+        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         
+        // Check for First Run (Tutorial)
+        boolean isFirstRun = sharedPreferences.getBoolean("isFirstRun", true);
+        if (isFirstRun) {
+            Intent intent = new Intent(this, TutorialActivity.class);
+            startActivity(intent);
+            finish();
+            return;
+        }
+
         // Request notification permission for Android 13+
         requestNotificationPermission();
 
         // Check if user is logged in
         if (com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser() != null) {
-            // Check for notification deep link first
+            // Check for deep links
             if (handleNotificationIntent(getIntent())) {
                 finish();
                 return;
@@ -55,8 +67,6 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        //Check SharedPreferences
-        SharedPreferences sharedPreferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         boolean isLoggedIn = sharedPreferences.getBoolean("isLoggedIn", false);
 
         if (isLoggedIn) {
