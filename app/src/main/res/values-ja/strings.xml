@@ -1,0 +1,311 @@
+﻿<resources>
+    <string name="app_name">LocketBaseApp</string>
+    <string name="permission_required">Permission Required</string>
+    <string name="permission_message">This app needs storage permission</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="post">Post</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="loading">Loading...</string>
+    <string name="api_key">AIzaSyBueyUBH8crv_wFEeiVVWvEoVl7DOMr-jQ</string>
+    <string name="nebiusai_token">v1.CmQKHHN0YXRpY2tleS1lMDB3ZTN6YmZiNXczazhmc2gSIXNlcnZpY2VhY2NvdW50LWUwMHpucnA4emM5dDZqaGs2YzIMCNyipskGENPX1MEBOgwI2qW-lAcQgIXviQNAAloDZTAw.AAAAAAAAAAFcnS3B-PamcjQsdN_x3Vl8vlZWrMLyzCk5uXdUOZPNVkRpzD-hkN0gHs-FpvYFMNtZmMPEftBsYAm4oArpqa0F</string>
+    <string name = "SUPABASE_URL">https://gqfavqyhvdbarymqulkd.supabase.co</string>
+    <string name = "SUPABASE_KEY">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxZmF2cXlodmRiYXJ5bXF1bGtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTQ5ODksImV4cCI6MjA3NzMzMDk4OX0.5aDWgzMuiiOeO1dWe_jS0ySC8FvaF9gAbbuHYOoxaa4</string>
+    <string name = "BUCKET_NAME">mobile_locket</string>
+
+    <string name="change_language">言語を変更</string>
+    <string name="posting_offline">保存しました！オンライン時に投稿されます。</string>
+    <string name="error_no_image">アップロードする画像がありません！</string>
+    <string name="upload_success">投稿に成功しました！</string>
+    <string name="upload_failed">アップロード失敗</string>
+    <string name="error_camera_permission">カメラの許可が必要です。</string>
+    <string name="flash_on">フラッシュオン</string>
+    <string name="flash_off">フラッシュオフ</string>
+    <string name="settings_title">設定</string>
+    <string name="logout">ログアウト</string>
+    <string name="logout_confirm_title">ログアウト</string>
+    <string name="logout_confirm_message">本当にログアウトしますか？</string>
+    <string name="logout_success">ログアウトしました</string>
+
+    <string name="no_images">画像なし</string>
+    <string name="brightness">明るさ</string>
+    <string name="contrast">コントラスト</string>
+    <string name="filter">フィルター</string>
+
+    <string name="invite_friends">友達を Locket に招待！</string>
+    <string name="edit_photo">写真を編集</string>
+    <string name="widget_settings">ウィジェット設定</string>
+    <string name="add_widget">ウィジェットを追加</string>
+    <string name="how_to_add_widget">ウィジェットの追加方法</string>
+    <string name="widget_chain">ウィジェットチェーン</string>
+    <string name="general">一般</string>
+    <string name="edit_name">名前を編集</string>
+    <string name="change_phone">電話番号を変更</string>
+    <string name="change_email">メールを変更</string>
+    <string name="about">について</string>
+    <string name="share_locket">Locket を共有</string>
+    <string name="rate_locket">Locket を評価</string>
+    <string name="terms_of_service">利用規約</string>
+    <string name="privacy_policy">プライバシーポリシー</string>
+    <string name="danger_zone">危険ゾーン</string>
+    <string name="delete_account">アカウント削除</string>
+    <string name="delete_account_confirm">本当にアカウントを削除しますか？この操作は取り消せません。</string>
+    <string name="social_tiktok">TikTok</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="social_twitter">Twitter</string>
+    <!-- Common Actions -->
+    <string name="send">送信</string>
+    <string name="report">報告</string>
+    <string name="block">ブロック</string>
+    <string name="unfriend">友達削除</string>
+    <string name="agree">承認</string>
+    <string name="decline">拒否</string>
+    <string name="copy_text">コピー</string>
+    <string name="recall_message">送信取り消し</string>
+    <string name="view_more">もっと見る</string>
+
+    <!-- Friends / Status -->
+    <string name="friends">友達</string>
+    <string name="active_now">オンライン</string>
+    <string name="friend_requests">リクエスト</string>
+    <string name="sent_requests">送信済み</string>
+    <string name="your_friends">あなたの友達</string>
+    <string name="add_new_friend">友達を追加</string>
+    <string name="find_friends_apps">友達を探す</string>
+    <string name="others">その他</string>
+    <string name="blocked">ブロック中</string>
+    <string name="connect">接続</string>
+    
+    <!-- Chat / Messages -->
+    <string name="sent">送信済み</string>
+    <string name="no_reply_yet">返信はまだありません！</string>
+    <string name="ai_thinking">✨ AIが考え中</string>
+    <!-- Batch 2: Java Strings -->
+    <string name="error_missing_friend_info">エラー：情報不足</string>
+    <string name="message_copied">コピーしました</string>
+    <string name="confirm_recall">このメッセージを取り消しますか？</string>
+    <string name="message_revoked">メッセージを取り消しました</string>
+    <string name="message_recalled_success">取り消し成功</string>
+    <string name="confirm_unfriend">%s を削除しますか？</string>
+    <string name="deleted_friend">%s を削除しました</string>
+    <string name="report_sent">報告を送信しました</string>
+    <string name="block_user">ユーザーをブロック</string>
+    <string name="block_confirm_message">%s からのメッセージは受信されなくなります。</string>
+    <string name="blocked_user_success">%s をブロックしました</string>
+    <string name="error_send">送信エラー</string>
+    <string name="no_friends">友達がいません</string>
+    <string name="share_message">Locketで私を追加してね： </string>
+    <string name="friend_accepted">リクエストを承認しました</string>
+    <string name="friend_declined">リクエストを拒否しました</string>
+    <string name="request_cancelled">リクエストをキャンセルしました</string>
+    <string name="remove_friend_title">友達削除</string>
+    <string name="blocked_users_title">ブロックリスト</string>
+    <string name="unblock">ブロック解除</string>
+    <string name="unblock_confirm">%s のブロックを解除しますか？</string>
+    <string name="unblock_success">%s のブロックを解除しました</string>
+    <string name="collapse">折りたたむ</string>
+    <string name="friends_count_format">友達 (%d)</string>
+    <string name="view_more_count_format">もっと見る (%d)</string>
+    <!-- Batch 3: More Java Strings -->
+    <string name="error_user_not_found">ユーザーが見つかりません</string>
+    <string name="error_add_friend">追加に失敗しました</string>
+    <string name="error_accept_request">承認に失敗しました</string>
+    <string name="error_get_info">情報の取得に失敗しました</string>
+    <string name="error_decline_request">拒否に失敗しました</string>
+    <string name="error_cancel_request">キャンセルに失敗しました</string>
+    <string name="remove_friend_success">友達を削除しました</string>
+    <string name="error_delete_friend">削除に失敗しました</string>
+    <string name="error_block_user">ブロックに失敗しました</string>
+    <string name="error_unblock_user">解除に失敗しました</string>
+    <string name="error_user_blocked">ブロックしています。先に解除してください。</string>
+    <string name="active_ago">%s 前にアクティブ</string>
+    <string name="date_format_short_pattern">M月d日</string>
+    <!-- Batch 4: Search & Time -->
+    <string name="enter_search_keyword">検索</string>
+    <string name="no_results_found">結果なし</string>
+    <string name="search_error">検索エラー</string>
+    <string name="not_logged_in">ログインしていません</string>
+    <string name="already_friends">すでに友達です</string>
+    <string name="request_already_sent">リクエスト送信済み</string>
+    <string name="friend_request_sent">リクエストを送信しました</string>
+    <string name="request_send_error">送信エラー</string>
+    <string name="request_cancel_success">キャンセルしました</string>
+    <string name="blocked_suffix"> (ブロック中)</string>
+    <string name="sent_to_you">受信</string>
+    <string name="just_now">たった今</string>
+    <string name="minutes_ago">%d分前</string>
+    <string name="hours_ago">%d時間前</string>
+    <string name="days_ago">%d日前</string>
+    <string name="weeks_ago">%d週間前</string>
+    <!-- Batch 7: Profile & Camera -->
+    <string name="account_deleted">アカウント削除済み</string>
+    <string name="relogin_required">再ログインが必要です</string>
+    <string name="error_delete_account">削除エラー</string>
+    <string name="error_delete_firestore">データ削除エラー</string>
+    <string name="avatar_change_success">アバターを変更しました</string>
+    <string name="error_save_firestore">保存エラー</string>
+    <string name="error_upload">アップロードエラー</string>
+    <string name="email">メール</string>
+    <string name="camera_permission_required">カメラの権限が必要です</string>
+    <string name="error_process_image">画像エラー</string>
+    <string name="error_save_offline">オフラインエラー</string>
+    <string name="error_connect_friends">接続エラー</string>
+    <string name="error_capture">撮影エラー</string>
+    <string name="no_image_yet">画像がありません！</string>
+    <string name="screenshot_prevention_on">スクショ防止オン</string>
+    <string name="screenshot_prevention_title">スクショ防止</string>
+    <string name="error_self_friend">自分を追加できません</string>
+    <string name="user_not_exist">ユーザーが存在しません</string>
+    <string name="invitation_sent">招待を送信しました！</string>
+    <string name="error_location_unavailable">位置情報が利用できません</string>
+    <string name="error_api">APIエラー</string>
+    <string name="streak_congrats">おめでとう！%d日連続！</string>
+    <string name="select_audience">公開範囲</string>
+    <string name="all">すべて</string>
+
+    <!-- Batch 8: Comprehensive Localization (Calendar, Chat, Friends) -->
+    <string name="calendar_month_pattern">%1$02d/%2$d</string>
+
+    <!-- Batch 10: User Requested Refinements -->
+    <string name="friend_count_format">%d friends</string>
+    <string name="audience_everyone">Everyone</string>
+    <string name="sticker_hint">Choose sticker</string>
+    <string name="no_activity">No activity</string>
+    <string name="quick_reply">Quick reply</string>
+    <string name="dialog_self_destruct">Self-destruct message</string>
+    <string name="language_vietnamese_default">Tiếng Việt (Default)</string>
+    <string name="send_message_hint">Send a message...</string>
+    <string name="reply_hint">Reply...</string>
+    <string name="error_load_stickers">Failed to load stickers</string>
+
+    <!-- Phase 4: User Feedback & Deep Localization -->
+    <!-- Friend Search -->
+    <string name="search_friends_title">Search Friends</string>
+    <string name="search_hint_name_email">Search by name or email</string>
+    <string name="btn_search">SEARCH</string>
+    <string name="btn_see_more">See more</string>
+
+    <!-- Friend Bottom Sheet -->
+    <string name="friends_sheet_title">Friends</string>
+    <string name="search_bar_hint_sheet">Add a new friend</string>
+    <string name="find_friends_apps_title">Find friends from other apps</string>
+    <string name="app_messenger">Messenger</string>
+    <string name="app_zalo">Zalo</string>
+    <string name="app_insta">Insta</string>
+    <string name="app_others">Others</string>
+    <string name="section_requests_received">Friend requests</string>
+    <string name="section_requests_sent">Requests sent</string>
+    <string name="section_your_friends">Your friends</string>
+    <string name="section_blocked">Blocked</string>
+
+    <!-- Note Settings & Toasts -->
+    <string name="toast_settings_saved">Settings saved!</string>
+    <string name="dialog_select_audience">Select Viewers</string>
+    <string name="btn_save">Save</string>
+    <string name="toast_friends_selected">Selected %d friends</string>
+    <string name="toast_enter_content">Please enter content!</string>
+    <string name="toast_note_shared">Note shared!</string>
+    <string name="error_prefix">Error: %s</string>
+    
+    <string name="settings_audience_header">Who can see this?</string>
+    <string name="option_audience_friends">My Friends</string>
+    <string name="option_audience_custom">Custom...</string>
+    <string name="option_audience_private">Only Me</string>
+    <string name="settings_duration_header">Duration</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <string name="new_note_settings_title">Note Settings</string>
+    <string name="option_audience_friends_sub">Your Locket friends</string>
+    <string name="option_audience_custom_sub">Choose specific friends</string>
+    <string name="option_audience_private_sub">Only you can see this</string>
+    <string name="note_cross_post_disclaimer">Your note will also appear on Messenger (simulated).</string>
+    <string name="search_results_title">Search Results</string>
+    <string name="sent_requests_title">Requests Sent</string>
+    <string name="search_bar_hint_home">Find a new friend</string>
+
+    <!-- Note Posting -->
+    <string name="new_note_title">New Note</string>
+    <string name="share_action">Share</string>
+    <string name="share_thought_hint">Share a thought...</string>
+    <string name="note_visibility_disclaimer">Friends can view your note for 24 hours.</string>
+
+    <!-- Chat List -->
+    <string name="menu_active_status">Active Status</string>
+
+    <!-- AI / Emoji -->
+    <string name="ai_analyze_face">Face Analysis</string>
+
+    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
+    <string name="error_gemini_json">Gemini JSON Error: %s</string>
+    <string name="error_gemini_api">Gemini Error: %s</string>
+    <string name="error_gemini_network">Gemini Network Error: %s</string>
+    <string name="error_parse_json">JSON Parse Error: %s</string>
+    <string name="error_silicon_api">Silicon API Error: %s</string>
+    <string name="error_network_generic">Network Error: %s</string>
+    <string name="error_download_image">Failed to download image: %s</string>
+    <string name="error_bg_removal">Background removal error: %s</string>
+    <string name="history_title">履歴</string>
+    <string name="messages_title">メッセージ</string>
+    <string name="active_status_enabled">アクティブ状態オン</string>
+    <string name="active_status_disabled">アクティブ状態オフ</string>
+    <string name="self_destruct_timer_message">%s後に消えます</string>
+    <string name="self_destruct_disabled_message">自動消滅オフ</string>
+    <string name="message_revoked_by_you">🔄 メッセージを取り消しました</string>
+    <string name="message_revoked_by_user">🔄 メッセージが取り消されました</string>
+    <string name="friend_action_info">情報</string>
+    <string name="error_msg_id_not_found">エラー：ID不明</string>
+    <string name="error_recall_failed">取り消し失敗</string>
+    <string name="error_report_failed">報告失敗</string>
+    <string name="date_format_full_pattern">M月d日 HH:mm</string>
+
+    <!-- Batch 9: Camera Layout -->
+    <string name="caption_hint">メッセージを追加</string>
+    <string name="location_loading">位置情報取得中...</string>
+    <string name="total_posts_placeholder">0 locket</string>
+    <string name="milestone_placeholder">おめでとう！10日！</string>
+    <string name="friends_count_placeholder">0人の友達</string>
+    <!-- Batch 11: Layouts & Dialogs -->
+    <string name="auth_email_question">What is your email?</string>
+    <string name="auth_email_hint">Email address</string>
+    <string name="auth_terms">By tapping Continue, you agree to our Terms of Service and Privacy Policy</string>
+    <string name="btn_continue">Continue</string>
+    <string name="create_account_title">Choose your name and password</string>
+    <string name="hint_your_name">Your name</string>
+    <string name="hint_password">Password</string>
+    <string name="password_length_hint">Your password must be at least 8 characters</string>
+    <string name="btn_continue_arrow">Continue →</string>
+    <string name="login_title">Enter your password</string>
+    <string name="btn_forgot_password">Forgot password?</string>
+    <string name="main_slogan">Live photos from friends,\nright on your Home Screen</string>
+    <string name="btn_create_account">Create an account</string>
+    <string name="btn_login">Log In</string>
+    <string name="btn_cancel_settings">Cancel</string>
+    <string name="note_settings_audience_title">Who can see your note?</string>
+    <string name="note_settings_duration_title">Show note for</string>
+    <string name="duration_24h">24 hours</string>
+    <string name="duration_12h">12 hours</string>
+    <string name="duration_6h">6 hours</string>
+    <string name="duration_3h">3 hours</string>
+    <string name="chat_no_reply">No reply yet!</string>
+    <string name="btn_add_friend">Add Friend</string>
+    <string name="error_login_required_sticker">Please login to view stickers.</string>
+    <string name="dialog_self_destruct_title">Choose self-destruct timer</string>
+    <string name="timer_5s">5 seconds</string>
+    <string name="timer_30s">30 seconds</string>
+    <string name="timer_1m">1 minute</string>
+    <string name="timer_5m">5 minutes</string>
+    <string name="timer_30m">30 minutes</string>
+    <string name="timer_1h">1 hour</string>
+    <string name="unit_second">second</string>
+    <string name="unit_minute">minute</string>
+    <string name="unit_hour">hour</string>
+    <!-- Tutorial -->
+    <string name="tutorial_title_1">瞬間をキャプチャ</string>
+    <string name="tutorial_title_2">友達と共有</string>
+    <string name="tutorial_btn_next">次へ</string>
+    <string name="tutorial_btn_start">開始</string>
+    <string name="delete_post_confirm_title">投稿を削除</string>
+    <string name="delete_post_confirm_message">本当にこの投稿を削除しますか？</string>
+</resources>

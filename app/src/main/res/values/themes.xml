@@ -1,0 +1,89 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.LocketBaseApp" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="colorPrimary">@color/yellow_button</item>
+
+        <item name="colorOnPrimary">@color/black</item>
+
+        <item name="colorPrimaryContainer">@color/gray_800</item>
+        <item name="colorOnPrimaryContainer">@color/yellow_accent</item>
+
+        <item name="colorSecondary">@color/yellow_accent</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorSecondaryContainer">@color/gray_600</item>
+        <item name="colorOnSecondaryContainer">@color/white</item>
+
+        <item name="android:windowBackground">@color/black_900</item>
+        <item name="android:colorBackground">@color/black_900</item>
+        <item name="colorOnBackground">@color/white</item> <item name="colorSurface">@color/gray_800</item>
+        <item name="colorOnSurface">@color/white</item> <item name="colorSurfaceVariant">@color/dark_gray</item>
+        <item name="colorOutline">@color/gray_600</item>
+
+        <item name="android:statusBarColor">@color/black_900</item>
+        <item name="android:windowLightStatusBar">false</item> <item name="android:navigationBarColor">@color/black_900</item>
+
+        <item name="android:textColorHint">@color/hint_text</item>
+    </style>
+
+    <style name="Theme.LocketBaseApp" parent="Base.Theme.LocketBaseApp" />
+
+    <style name="Theme.LocketBaseApp.NoActionBar" parent="Base.Theme.LocketBaseApp" />
+    <style name="Theme_LocketClone_BottomSheet" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/CustomBottomSheetStyle</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="CustomBottomSheetStyle" parent="Widget.Design.BottomSheet.Modal">
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="CustomSeekBar" parent="Widget.AppCompat.SeekBar">
+        <item name="android:progressTint">@color/yellow_accent</item>
+        <item name="android:progressBackgroundTint">@color/gray</item>
+        <item name="android:thumbTint">@color/yellow_accent</item>
+    </style>
+
+
+    <style name="EmojiGridBtn" parent="Widget.MaterialComponents.Button.TextButton">
+        <!-- Kích thước -->
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">80dp</item>
+
+        <!-- Chia đều cột trong GridLayout -->
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_rowWeight">1</item>
+        <item name="android:layout_margin">6dp</item>
+
+        <!-- Màu sắc -->
+        <item name="android:backgroundTint">#000000</item> <!-- Nền xám đậm -->
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">32sp</item> <!-- Emoji to -->
+
+        <!-- Hình dáng -->
+        <item name="cornerRadius">16dp</item> <!-- Bo tròn -->
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+
+        <!-- Hiệu ứng bấm -->
+        <item name="rippleColor">#FFD600</item> <!-- Gợn sóng màu vàng khi bấm -->
+    </style>
+
+    <style name="EmojiIconBtn" parent="EmojiGridBtn">
+        <item name="iconTint">@null</item>
+
+        <item name="iconSize">48dp</item>
+
+        <item name="iconGravity">textStart</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="CircleImage" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+</resources>

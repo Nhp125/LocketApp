@@ -1,0 +1,299 @@
+﻿<resources>
+    <string name="app_name">LocketBaseApp</string>
+    <string name="permission_required">Permission Required</string>
+    <string name="permission_message">This app needs storage permission</string>
+    <string name="grant_permission">Grant Permission</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="post">Post</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="loading">Loading...</string>
+    <string name="api_key">AIzaSyBueyUBH8crv_wFEeiVVWvEoVl7DOMr-jQ</string>
+    <string name="nebiusai_token">v1.CmQKHHN0YXRpY2tleS1lMDB3ZTN6YmZiNXczazhmc2gSIXNlcnZpY2VhY2NvdW50LWUwMHpucnA4emM5dDZqaGs2YzIMCNyipskGENPX1MEBOgwI2qW-lAcQgIXviQNAAloDZTAw.AAAAAAAAAAFcnS3B-PamcjQsdN_x3Vl8vlZWrMLyzCk5uXdUOZPNVkRpzD-hkN0gHs-FpvYFMNtZmMPEftBsYAm4oArpqa0F</string>
+    <string name = "SUPABASE_URL">https://gqfavqyhvdbarymqulkd.supabase.co</string>
+    <string name = "SUPABASE_KEY">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxZmF2cXlodmRiYXJ5bXF1bGtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTQ5ODksImV4cCI6MjA3NzMzMDk4OX0.5aDWgzMuiiOeO1dWe_jS0ySC8FvaF9gAbbuHYOoxaa4</string>
+    <string name = "BUCKET_NAME">mobile_locket</string>
+
+    <string name="change_language">언어 변경</string>
+    <string name="posting_offline">저장됨! 온라인 상태일 때 게시됩니다.</string>
+    <string name="error_no_image">업로드할 이미지가 없습니다!</string>
+    <string name="upload_success">게시 성공!</string>
+    <string name="upload_failed">업로드 실패</string>
+    <string name="error_camera_permission">카메라 권한이 필요합니다.</string>
+    <string name="flash_on">플래시 켜짐</string>
+    <string name="flash_off">플래시 꺼짐</string>
+    <string name="settings_title">설정</string>
+    <string name="logout">로그아웃</string>
+    <string name="logout_confirm_title">로그아웃</string>
+    <string name="logout_confirm_message">로그아웃 하시겠습니까?</string>
+    <string name="logout_success">로그아웃됨</string>
+
+    <string name="no_images">이미지 없음</string>
+    <string name="brightness">밝기</string>
+    <string name="contrast">대비</string>
+    <string name="filter">필터</string>
+
+    <string name="invite_friends">Locket에 친구 초대!</string>
+    <string name="edit_photo">사진 편집</string>
+    <string name="widget_settings">위젯 설정</string>
+    <string name="add_widget">위젯 추가</string>
+    <string name="how_to_add_widget">위젯 추가 방법</string>
+    <string name="widget_chain">위젯 체인</string>
+    <string name="general">일반</string>
+    <string name="edit_name">이름 편집</string>
+    <string name="change_phone">전화번호 변경</string>
+    <string name="change_email">이메일 변경</string>
+    <string name="about">정보</string>
+    <string name="share_locket">Locket 공유</string>
+    <string name="rate_locket">Locket 평가</string>
+    <string name="terms_of_service">서비스 약관</string>
+    <string name="privacy_policy">개인정보 보호정책</string>
+    <string name="danger_zone">위험 구역</string>
+    <string name="delete_account">계정 삭제</string>
+    <string name="delete_account_confirm">계정을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</string>
+    <string name="social_tiktok">TikTok</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="social_twitter">Twitter</string>
+    <!-- Common Actions -->
+    <string name="send">보내기</string>
+    <string name="report">신고</string>
+    <string name="block">차단</string>
+    <string name="unfriend">친구 삭제</string>
+    <string name="agree">수락</string>
+    <string name="decline">거절</string>
+    <string name="copy_text">복사</string>
+    <string name="recall_message">취소</string>
+    <string name="view_more">더보기</string>
+
+    <!-- Friends / Status -->
+    <string name="friends">친구</string>
+    <string name="active_now">현재 활동 중</string>
+    <string name="friend_requests">친구 요청</string>
+    <string name="sent_requests">보낸 요청</string>
+    <string name="your_friends">내 친구</string>
+    <string name="add_new_friend">친구 추가</string>
+    <string name="find_friends_apps">친구 찾기</string>
+    <string name="others">기타</string>
+    <string name="blocked">차단됨</string>
+    <string name="connect">연결</string>
+    
+    <!-- Chat / Messages -->
+    <string name="sent">보냄</string>
+    <string name="no_reply_yet">아직 답장이 없습니다!</string>
+    <string name="ai_thinking">✨ AI가 생각 중</string>
+    <!-- Batch 2: Java Strings -->
+    <string name="error_missing_friend_info">오류: 정보 없음</string>
+    <string name="message_copied">메시지 복사됨</string>
+    <string name="confirm_recall">메시지를 취소하시겠습니까?</string>
+    <string name="message_revoked">메시지가 취소되었습니다</string>
+    <string name="message_recalled_success">취소 성공</string>
+    <string name="confirm_unfriend">%s님을 삭제하시겠습니까?</string>
+    <string name="deleted_friend">%s님 삭제됨</string>
+    <string name="report_sent">신고 접수됨</string>
+    <string name="block_user">사용자 차단</string>
+    <string name="block_confirm_message">%s님의 메시지를 받지 않습니다.</string>
+    <string name="blocked_user_success">%s님 차단됨</string>
+    <string name="error_send">전송 오류</string>
+    <string name="no_friends">친구 없음</string>
+    <string name="share_message">Locket에서 저를 추가하세요: </string>
+    <string name="friend_accepted">요청 수락됨</string>
+    <string name="friend_declined">요청 거절됨</string>
+    <string name="request_cancelled">요청 취소됨</string>
+    <string name="remove_friend_title">친구 삭제</string>
+    <string name="blocked_users_title">차단 목록</string>
+    <string name="unblock">차단 해제</string>
+    <string name="unblock_confirm">%s님 차단 해제?</string>
+    <string name="unblock_success">%s님 차단 해제됨</string>
+    <string name="collapse">접기</string>
+    <string name="friends_count_format">친구 (%d)</string>
+    <string name="view_more_count_format">더보기 (%d)</string>
+    <!-- Batch 3: More Java Strings -->
+    <string name="error_user_not_found">사용자를 찾을 수 없음</string>
+    <string name="error_add_friend">추가 실패</string>
+    <string name="error_accept_request">수락 실패</string>
+    <string name="error_get_info">정보 가져오기 실패</string>
+    <string name="error_decline_request">거절 실패</string>
+    <string name="error_cancel_request">취소 실패</string>
+    <string name="remove_friend_success">친구 삭제됨</string>
+    <string name="error_delete_friend">삭제 실패</string>
+    <string name="error_block_user">차단 실패</string>
+    <string name="error_unblock_user">해제 실패</string>
+    <string name="error_user_blocked">차단된 사용자입니다. 먼저 해제하세요.</string>
+    <string name="active_ago">%s 전 활동</string>
+    <string name="date_format_short_pattern">M월 d일</string>
+    <!-- Batch 4: Search & Time -->
+    <string name="enter_search_keyword">검색</string>
+    <string name="no_results_found">결과 없음</string>
+    <string name="search_error">검색 오류</string>
+    <string name="not_logged_in">로그인 안 됨</string>
+    <string name="already_friends">이미 친구입니다</string>
+    <string name="request_already_sent">요청 이미 보냄</string>
+    <string name="friend_request_sent">요청 보냄</string>
+    <string name="request_send_error">전송 오류</string>
+    <string name="request_cancel_success">요청 취소됨</string>
+    <string name="blocked_suffix"> (차단)</string>
+    <string name="sent_to_you">받은 메시지</string>
+    <string name="just_now">방금</string>
+    <string name="minutes_ago">%d분 전</string>
+    <string name="hours_ago">%d시간 전</string>
+    <string name="days_ago">%d일 전</string>
+    <string name="weeks_ago">%d주 전</string>
+    <!-- Batch 7: Profile & Camera -->
+    <string name="account_deleted">계정 삭제됨</string>
+    <string name="relogin_required">주 로그인 필요</string>
+    <string name="error_delete_account">삭제 오류</string>
+    <string name="error_delete_firestore">데이터 오류</string>
+    <string name="avatar_change_success">프로필 변경됨</string>
+    <string name="error_save_firestore">저장 오류</string>
+    <string name="error_upload">업로드 오류</string>
+    <string name="email">이메일</string>
+    <string name="camera_permission_required">카메라 권한 필요</string>
+    <string name="error_process_image">이미지 오류</string>
+    <string name="error_save_offline">오프라인 오류</string>
+    <string name="error_connect_friends">연결 오류</string>
+    <string name="error_capture">촬영 오류</string>
+    <string name="no_image_yet">이미지 없음!</string>
+    <string name="screenshot_prevention_on">캡처 방지 켜짐</string>
+    <string name="screenshot_prevention_title">캡처 방지</string>
+    <string name="error_self_friend">자신을 추가할 수 없음</string>
+    <string name="user_not_exist">사용자 없음</string>
+    <string name="invitation_sent">초대장 보냄!</string>
+    <string name="error_location_unavailable">위치 불가</string>
+    <string name="error_api">API 오류</string>
+    <string name="streak_congrats">축하해요! %d일 연속!</string>
+    <string name="select_audience">대상 선택</string>
+    <string name="all">전체</string>
+
+    <!-- Batch 8: Comprehensive Localization (Calendar, Chat, Friends) -->
+    <string name="calendar_month_pattern">%1$02d/%2$d</string>
+    <string name="history_title">히스토리</string>
+    <string name="messages_title">메시지</string>
+    <string name="active_status_enabled">활동 상태 켜짐</string>
+    <string name="active_status_disabled">활동 상태 꺼짐</string>
+    <string name="self_destruct_timer_message">%s 후 삭제</string>
+    <string name="self_destruct_disabled_message">자동 삭제 꺼짐</string>
+    <string name="message_revoked_by_you">🔄 메시지를 취소했습니다</string>
+    <string name="message_revoked_by_user">🔄 메시지가 취소되었습니다</string>
+    <string name="friend_action_info">정보</string>
+    <string name="error_msg_id_not_found">오류: ID 없음</string>
+    <string name="error_recall_failed">취소 실패</string>
+    <string name="error_report_failed">신고 실패</string>
+    <string name="date_format_full_pattern">M월 d일 HH:mm</string>
+
+    <!-- Batch 9: Camera Layout -->
+    <string name="caption_hint">메시지 추가</string>
+    <string name="location_loading">위치 확인 중...</string>
+    <string name="total_posts_placeholder">0 lockets</string>
+    <string name="milestone_placeholder">축하해요! 10일!</string>
+    <string name="friends_count_placeholder">0명</string>
+    <string name="error_load_stickers">Failed to load stickers</string>
+
+    <!-- Phase 4: User Feedback & Deep Localization -->
+    <!-- Friend Search -->
+    <string name="search_friends_title">Search Friends</string>
+    <string name="search_hint_name_email">Search by name or email</string>
+    <string name="btn_search">SEARCH</string>
+    <string name="search_results_title">Search Results</string>
+    <string name="sent_requests_title">Requests Sent</string>
+    <string name="search_bar_hint_home">Find a new friend</string>
+
+    <!-- Note Posting -->
+    <string name="new_note_title">New Note</string>
+    <string name="share_action">Share</string>
+    <string name="share_thought_hint">Share a thought...</string>
+    <string name="note_visibility_disclaimer">Friends can view your note for 24 hours.</string>
+
+    <!-- Chat List -->
+    <string name="menu_active_status">Active Status</string>
+
+    <!-- AI / Emoji -->
+    <string name="ai_analyze_face">Face Analysis</string>
+
+    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
+    <string name="error_gemini_json">Gemini JSON Error: %s</string>
+    <string name="error_gemini_api">Gemini Error: %s</string>
+    <string name="error_gemini_network">Gemini Network Error: %s</string>
+    <string name="error_parse_json">JSON Parse Error: %s</string>
+    <string name="error_silicon_api">Silicon API Error: %s</string>
+    <string name="error_network_generic">Network Error: %s</string>
+    <string name="error_download_image">Failed to download image: %s</string>
+    <string name="section_blocked">Blocked</string>
+
+    <!-- Note Settings & Toasts -->
+    <string name="toast_settings_saved">Settings saved!</string>
+    <string name="dialog_select_audience">Select Viewers</string>
+    <string name="btn_save">Save</string>
+    <string name="toast_friends_selected">Selected %d friends</string>
+    <string name="toast_enter_content">Please enter content!</string>
+    <string name="toast_note_shared">Note shared!</string>
+    <string name="error_prefix">Error: %s</string>
+    
+    <string name="settings_audience_header">Who can see this?</string>
+    <string name="option_audience_friends">My Friends</string>
+    <string name="option_audience_custom">Custom...</string>
+    <string name="option_audience_private">Only Me</string>
+    <string name="settings_duration_header">Duration</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <!-- Friend Bottom Sheet -->
+    <string name="friends_sheet_title">Friends</string>
+    <string name="search_bar_hint_sheet">Add a new friend</string>
+    <string name="find_friends_apps_title">Find friends from other apps</string>
+    <string name="app_messenger">Messenger</string>
+    <string name="app_zalo">Zalo</string>
+    <string name="app_insta">Insta</string>
+    <string name="app_others">Others</string>
+    <string name="section_requests_received">Friend requests</string>
+    <string name="section_requests_sent">Requests sent</string>
+    <string name="section_your_friends">Your friends</string>
+    <string name="btn_see_more">See more</string>
+
+    <string name="new_note_settings_title">Note Settings</string>
+    <string name="option_audience_friends_sub">Your Locket friends</string>
+    <string name="option_audience_custom_sub">Choose specific friends</string>
+    <string name="option_audience_private_sub">Only you can see this</string>
+    <string name="note_cross_post_disclaimer">Your note will also appear on Messenger (simulated).</string>
+    <!-- Batch 11: Layouts & Dialogs -->
+    <string name="auth_email_question">What is your email?</string>
+    <string name="auth_email_hint">Email address</string>
+    <string name="auth_terms">By tapping Continue, you agree to our Terms of Service and Privacy Policy</string>
+    <string name="btn_continue">Continue</string>
+    <string name="create_account_title">Choose your name and password</string>
+    <string name="hint_your_name">Your name</string>
+    <string name="hint_password">Password</string>
+    <string name="password_length_hint">Your password must be at least 8 characters</string>
+    <string name="btn_continue_arrow">Continue →</string>
+    <string name="login_title">Enter your password</string>
+    <string name="btn_forgot_password">Forgot password?</string>
+    <string name="main_slogan">Live photos from friends,\nright on your Home Screen</string>
+    <string name="btn_create_account">Create an account</string>
+    <string name="btn_login">Log In</string>
+    <string name="btn_cancel_settings">Cancel</string>
+    <string name="note_settings_audience_title">Who can see your note?</string>
+    <string name="note_settings_duration_title">Show note for</string>
+    <string name="duration_24h">24 hours</string>
+    <string name="duration_12h">12 hours</string>
+    <string name="duration_6h">6 hours</string>
+    <string name="duration_3h">3 hours</string>
+    <string name="chat_no_reply">No reply yet!</string>
+    <string name="btn_add_friend">Add Friend</string>
+    <string name="error_login_required_sticker">Please login to view stickers.</string>
+    <string name="dialog_self_destruct_title">Choose self-destruct timer</string>
+    <string name="timer_5s">5 seconds</string>
+    <string name="timer_30s">30 seconds</string>
+    <string name="timer_1m">1 minute</string>
+    <string name="timer_5m">5 minutes</string>
+    <string name="timer_30m">30 minutes</string>
+    <string name="timer_1h">1 hour</string>
+    <string name="unit_second">second</string>
+    <string name="unit_minute">minute</string>
+    <string name="unit_hour">hour</string>
+    <!-- Tutorial -->
+    <string name="tutorial_title_1">순간 포착</string>
+    <string name="tutorial_title_2">친구들과 공유</string>
+    <string name="tutorial_btn_next">다음</string>
+    <string name="tutorial_btn_start">시작</string>
+    <string name="delete_post_confirm_title">게시물 삭제</string>
+    <string name="delete_post_confirm_message">이 게시물을 삭제하시겠습니까?</string>
+</resources>

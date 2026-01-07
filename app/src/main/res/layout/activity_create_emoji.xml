@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:padding="24dp">
+
+    <!-- Ảnh gốc (Selfie) - Bo tròn góc -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardSource"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        app:cardCornerRadius="16dp"
+        app:cardBackgroundColor="#1F1F1F"
+        app:cardElevation="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/imgSource"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:contentDescription="Source Selfie"
+            tools:src="@color/darker_gray" />
+    </androidx.cardview.widget.CardView>
+
+    <!-- Nút Phân Tích (Màu Vàng Locket) -->
+    <Button
+        android:id="@+id/btnAnalyze"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:text="@string/ai_analyze_face"
+        android:textColor="#000000"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:backgroundTint="@color/yellow_button"
+        app:cornerRadius="28dp"
+        app:layout_constraintBottom_toBottomOf="@id/cardSource"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/cardSource"
+        app:layout_constraintTop_toTopOf="@id/cardSource" />
+
+    <!-- Trạng thái (Loading Text) -->
+    <LinearLayout
+        android:id="@+id/barStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:layout_marginTop="12dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardSource">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/ai_press_analyze_hint"
+            android:textColor="#888888"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnGenerateAll"
+            style="@style/EmojiIconBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:layout_margin="0dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="0dp"
+            android:padding="8dp"
+            app:icon="@drawable/ic_emoji_cluster_clean"
+            app:iconSize="70dp"
+            android:tag="all"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+
+    <!-- Grid Biểu Cảm -->
+    <GridLayout
+        android:id="@+id/gridEmotions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="3"
+        android:rowCount="3"
+        android:alignmentMode="alignMargins"
+        android:columnOrderPreserved="false"
+        android:layout_marginTop="24dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/barStatus"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Các nút emoji (sẽ dùng style custom ở dưới) -->
+        <Button android:text="😄" android:tag="happy" style="@style/EmojiGridBtn"/>
+        <Button android:text="🤣" android:tag="laughing" style="@style/EmojiGridBtn"/>
+        <Button android:text="😍" android:tag="love" style="@style/EmojiGridBtn"/>
+
+        <Button android:text="😢" android:tag="sad" style="@style/EmojiGridBtn"/>
+        <Button android:text="😭" android:tag="crying" style="@style/EmojiGridBtn"/>
+        <Button android:text="😡" android:tag="angry" style="@style/EmojiGridBtn"/>
+
+        <Button android:text="😱" android:tag="shocked" style="@style/EmojiGridBtn"/>
+        <Button android:text="🤔" android:tag="thinking" style="@style/EmojiGridBtn"/>
+        <Button android:text="😎" android:tag="cool" style="@style/EmojiGridBtn"/>
+
+    </GridLayout>
+
+    <!-- Ảnh Kết Quả (Sticker to ở giữa) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardResult"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="24dp"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="#121212"
+        app:cardElevation="0dp"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/gridEmotions">
+
+        <ImageView
+            android:id="@+id/imgResult"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="16dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="Result Sticker" />
+
+        <!-- Loading quay quay khi đang vẽ -->
+        <ProgressBar
+            android:id="@+id/loadingBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="@color/yellow_button"
+            android:visibility="gone"/>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
