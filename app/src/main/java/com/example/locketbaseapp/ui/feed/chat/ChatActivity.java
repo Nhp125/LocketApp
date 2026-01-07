@@ -759,7 +759,7 @@ public class ChatActivity extends AppCompatActivity {
         }
 
         // 2. Gọi hàm fetchStickers MỚI (có truyền userId)
-        com.example.locketbaseapp.service.StickerService.fetchStickers(currentUserId, new com.example.locketbaseapp.service.StickerService.StickerCallback() {
+        com.example.locketbaseapp.service.StickerService.fetchStickers(this, currentUserId, new com.example.locketbaseapp.service.StickerService.StickerCallback() {
             @Override
             public void onSuccess(List<Sticker> stickers) {
                 progressBar.setVisibility(View.GONE);
