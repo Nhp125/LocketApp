@@ -270,6 +270,8 @@
     <string name="auth_email_question">Email của bạn là gì?</string>
     <string name="auth_email_hint">Địa chỉ email</string>
     <string name="auth_terms">Thông qua việc chạm vào nút Tiếp tục, bạn đồng ý với các Điều khoản dịch vụ và Chính sách quyền riêng tư của chúng tôi</string>
+    <string name="text_terms">Điều khoản dịch vụ</string>
+    <string name="text_policy">Chính sách quyền riêng tư</string>
     <string name="btn_continue">Tiếp tục</string>
     <string name="create_account_title">Chọn tên và mật khẩu của bạn</string>
     <string name="hint_your_name">Tên của bạn</string>

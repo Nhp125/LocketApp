@@ -78,5 +78,63 @@ public class AuthActivity extends AppCompatActivity {
                         });
             }
         });
+        setupTermsAndPolicyLinks();
+    }
+    private void setupTermsAndPolicyLinks() {
+        TextView tvTerms = findViewById(R.id.tvTerms);
+        
+        // 1. Lấy nội dung dựa trên ngôn ngữ máy đang dùng
+        String fullText = getString(R.string.auth_terms);
+        String termKeyword = getString(R.string.text_terms);   // Tự động lấy "Terms..." hoặc "Điều khoản..."
+        String policyKeyword = getString(R.string.text_policy); // Tự động lấy "Privacy..." hoặc "Chính sách..."
+
+        SpannableString ss = new SpannableString(fullText);
+
+        // 2. ClickableSpan cho Điều khoản (Code cũ giữ nguyên)
+        ClickableSpan termSpan = new ClickableSpan() {
+            @Override
+            public void onClick(@NonNull View widget) {
+                openCustomTab("https://locket-base-app.netlify.app/termsofservice");
+            }
+            @Override
+            public void updateDrawState(@NonNull TextPaint ds) {
+                super.updateDrawState(ds);
+                ds.setUnderlineText(false);
+                ds.setColor(Color.parseColor("#FFD700")); 
+            }
+        };
+
+        // 3. ClickableSpan cho Chính sách (Code cũ giữ nguyên)
+        ClickableSpan policySpan = new ClickableSpan() {
+            @Override
+            public void onClick(@NonNull View widget) {
+                openCustomTab("https://locket-base-app.netlify.app/privacypolicy");
+            }
+            @Override
+            public void updateDrawState(@NonNull TextPaint ds) {
+                super.updateDrawState(ds);
+                ds.setUnderlineText(false);
+                ds.setColor(Color.parseColor("#FFD700"));
+            }
+        };
+
+        // 4. TÌM VỊ TRÍ (Phần quan trọng nhất)
+        // indexOf sẽ tìm vị trí của termKeyword TRONG fullText
+        int termStart = fullText.indexOf(termKeyword);
+        int policyStart = fullText.indexOf(policyKeyword);
+
+        // Kiểm tra an toàn (đề phòng người dịch viết sai chính tả làm không tìm thấy)
+        if (termStart != -1) {
+            ss.setSpan(termSpan, termStart, termStart + termKeyword.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        
+        if (policyStart != -1) {
+            ss.setSpan(policySpan, policyStart, policyStart + policyKeyword.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+
+        // 5. Set text
+        tvTerms.setText(ss);
+        tvTerms.setMovementMethod(LinkMovementMethod.getInstance());
+        tvTerms.setHighlightColor(Color.TRANSPARENT);
     }
 }

@@ -267,6 +267,8 @@
     <string name="auth_email_question">What is your email?</string>
     <string name="auth_email_hint">Email address</string>
     <string name="auth_terms">By tapping Continue, you agree to our Terms of Service and Privacy Policy</string>
+    <string name="text_terms">Terms of Service</string>
+    <string name="text_policy">Privacy Policy</string>
     <string name="btn_continue">Continue</string>
     <string name="create_account_title">Choose your name and password</string>
     <string name="hint_your_name">Your name</string>
