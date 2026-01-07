@@ -324,4 +324,14 @@
     <!-- Delete Confirmation -->
     <string name="delete_post_confirm_title">Xóa bài viết</string>
     <string name="delete_post_confirm_message">Bạn có chắc muốn xóa bài viết này không?</string>
+
+    <!-- Friend Linking -->
+    <string name="find_friends_apps_header">Tìm bạn từ ứng dụng khác</string>
+    <string name="action_copy_link">Sao chép</string>
+    <string name="action_my_code">Mã của tôi</string>
+    <string name="link_copied">Đã sao chép liên kết vào bộ nhớ tạm</string>
+    <string name="scan_qr_title">Quét mã QR</string>
+    <string name="my_qr_code">Mã QR của tôi</string>
+    <string name="share_link_message">Kết bạn với mình trên Locket nhé: %s</string>
+    <string name="qr_scan_instruction">Di chuyển camera đến mã QR để quét</string>
 </resources>

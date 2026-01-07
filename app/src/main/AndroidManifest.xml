@@ -103,6 +103,16 @@
                     android:scheme="locketbase"
                     android:host="chat" />
             </intent-filter>
+
+            <!-- Friend Link Deep Link (https://myapp.com/add-friend/UID) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https"
+                    android:host="myapp.com"
+                    android:pathPrefix="/add-friend" />
+            </intent-filter>
         </activity>
 
         <!-- Posted images -->

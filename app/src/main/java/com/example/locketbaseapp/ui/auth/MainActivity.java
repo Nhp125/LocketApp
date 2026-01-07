@@ -162,10 +162,32 @@ public class MainActivity extends AppCompatActivity {
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         if (sourceIntent != null && Intent.ACTION_VIEW.equals(sourceIntent.getAction())) {
             android.net.Uri data = sourceIntent.getData();
-            if (data != null && "add_friend".equals(data.getHost())) {
-                String friendUid = data.getQueryParameter("uid");
-                if (friendUid != null) {
-                    intent.putExtra("ADD_FRIEND_UID", friendUid);
+            if (data != null) {
+                // Existing scheme: locketbase://add_friend?uid=...
+                if ("add_friend".equals(data.getHost())) {
+                    String friendUid = data.getQueryParameter("uid");
+                    if (friendUid != null) {
+                        intent.putExtra("ADD_FRIEND_UID", friendUid);
+                    }
+                }
+                // New scheme: https://myapp.com/add-friend/{uid}
+                else if ("myapp.com".equals(data.getHost()) && "/add-friend".equals(data.getPath())) {
+                     // Path is exactly /add-friend, check if there is a next segment or query param?
+                     // Actually pathPrefix was /add-friend.
+                     // Expected format: https://myapp.com/add-friend/USER_UID
+                     java.util.List<String> segments = data.getPathSegments();
+                     if (segments.size() >= 2 && "add-friend".equals(segments.get(0))) {
+                         String friendUid = segments.get(1);
+                         intent.putExtra("ADD_FRIEND_UID", friendUid);
+                     }
+                }
+                // Also handle pathPrefix matching if the path is slightly different, but segments check is robust.
+                else if ("myapp.com".equals(data.getHost()) && data.getPath() != null && data.getPath().startsWith("/add-friend/")) {
+                    String path = data.getPath();
+                    String friendUid = path.substring("/add-friend/".length());
+                    if (!friendUid.isEmpty()) {
+                        intent.putExtra("ADD_FRIEND_UID", friendUid);
+                    }
                 }
             }
         }
