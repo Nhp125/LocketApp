@@ -289,4 +289,11 @@
     <string name="unit_second">second</string>
     <string name="unit_minute">minute</string>
     <string name="unit_hour">hour</string>
+    <!-- Tutorial -->
+    <string name="tutorial_title_1">पलों को कैद करें</string>
+    <string name="tutorial_title_2">दोस्तों के साथ साझा करें</string>
+    <string name="tutorial_btn_next">अगला</string>
+    <string name="tutorial_btn_start">शुरू करें</string>
+    <string name="delete_post_confirm_title">पोस्ट हटाएं</string>
+    <string name="delete_post_confirm_message">क्या आप वाकई इस पोस्ट को हटाना चाहते हैं?</string>
 </resources>

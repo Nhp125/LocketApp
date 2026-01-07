@@ -1,4 +1,4 @@
-﻿<resources>
+﻿`<resources>
     <string name="app_name">LocketBaseApp</string>
     <string name="permission_required">Permission Required</string>
     <string name="permission_message">This app needs storage permission</string>
@@ -315,4 +315,23 @@
     <string name="action_filter">Bộ lọc</string>
     <string name="action_doodle">Vẽ</string>
     <string name="action_sticker">Sticker</string>
+
+    <!-- Tutorial Overlay -->
+    <string name="tutorial_title_1">Chụp ảnh khoảnh khắc</string>
+    <string name="tutorial_title_2">Chia sẻ với bạn bè</string>
+    <string name="tutorial_btn_next">Tiếp theo</string>
+    <string name="tutorial_btn_start">Bắt đầu</string>
+    <!-- Delete Confirmation -->
+    <string name="delete_post_confirm_title">Xóa bài viết</string>
+    <string name="delete_post_confirm_message">Bạn có chắc muốn xóa bài viết này không?</string>
+
+    <!-- Friend Linking -->
+    <string name="find_friends_apps_header">Tìm bạn từ ứng dụng khác</string>
+    <string name="action_copy_link">Sao chép</string>
+    <string name="action_my_code">Mã của tôi</string>
+    <string name="link_copied">Đã sao chép liên kết vào bộ nhớ tạm</string>
+    <string name="scan_qr_title">Quét mã QR</string>
+    <string name="my_qr_code">Mã QR của tôi</string>
+    <string name="share_link_message">Kết bạn với mình trên Locket nhé: %s</string>
+    <string name="qr_scan_instruction">Di chuyển camera đến mã QR để quét</string>
 </resources>

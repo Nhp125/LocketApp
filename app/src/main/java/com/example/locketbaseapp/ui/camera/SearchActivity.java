@@ -32,6 +32,24 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import androidx.activity.result.ActivityResultLauncher;
+import com.journeyapps.barcodescanner.ScanContract;
+import com.journeyapps.barcodescanner.ScanOptions;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.view.LayoutInflater;
+import androidx.appcompat.app.AlertDialog;
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.WriterException;
+import com.google.zxing.common.BitMatrix;
+import com.journeyapps.barcodescanner.BarcodeEncoder;
+import android.widget.ImageView;
+import android.content.pm.PackageManager;
+
 public class SearchActivity extends AppCompatActivity {
     private static final String TAG = "SearchActivity";
 
@@ -54,6 +72,9 @@ public class SearchActivity extends AppCompatActivity {
     FirestoreFriendAdapter searchAdapter;
     FirestoreFriendAdapter sentRequestAdapter;
 
+    // --- UI Elements for Friend Linking ---
+    LinearLayout btnShareMessenger, btnShareZalo, btnCopyLink, btnQrCode;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -67,10 +88,22 @@ public class SearchActivity extends AppCompatActivity {
         rvResults = findViewById(R.id.rvResults);
         rvSentRequests = findViewById(R.id.rvSentRequests);
 
+        // Init Friend Link Buttons
+        btnShareMessenger = findViewById(R.id.btnShareMessenger);
+        btnShareZalo = findViewById(R.id.btnShareZalo);
+        btnCopyLink = findViewById(R.id.btnCopyLink);
+        btnQrCode = findViewById(R.id.btnQrCode);
+
         db = FirebaseFirestore.getInstance();
         currentUser = FirebaseAuth.getInstance().getCurrentUser();
 
         btnBack.setOnClickListener(v -> finish());
+        
+        // --- Button Listeners ---
+        btnCopyLink.setOnClickListener(v -> copyLinkToClipboard());
+        btnShareMessenger.setOnClickListener(v -> shareLinkToApp("com.facebook.orca"));
+        btnShareZalo.setOnClickListener(v -> shareLinkToApp("com.zing.zalo"));
+        btnQrCode.setOnClickListener(v -> showQrCodeDialog());
 
         // Setup RecyclerView cho kết quả tìm kiếm
         rvResults.setLayoutManager(new LinearLayoutManager(this));
@@ -98,17 +131,168 @@ public class SearchActivity extends AppCompatActivity {
         rvSentRequests.setLayoutManager(new LinearLayoutManager(this));
 
         btnSearch.setOnClickListener(v -> {
-            String q = etQuery.getText().toString().trim().toLowerCase();
+            String q = etQuery.getText().toString().trim(); // Keep original case for URL check
             if (TextUtils.isEmpty(q)) {
                 Toast.makeText(this, getString(R.string.enter_search_keyword), Toast.LENGTH_SHORT).show();
                 return;
             }
-            searchUsers(q);
+            
+            // Check if it's a link
+            if (q.contains("myapp.com/add-friend/")) {
+                String uid = q.substring(q.lastIndexOf("/") + 1);
+                if (!TextUtils.isEmpty(uid)) {
+                    // Search directly by UID
+                    searchUserByUid(uid);
+                    return;
+                }
+            }
+
+            searchUsers(q.toLowerCase());
         });
 
         // FIX 3: Load status trước khi search để tránh delay
         preloadAllStatuses();
         loadSentRequests();
+        
+        // Check if opened from Deep Link with specific action (e.g. SHOW_REQUESTS is existing, but maybe we add SCANNED_UID)
+        if (getIntent().hasExtra("ADD_FRIEND_UID")) {
+            String targetUid = getIntent().getStringExtra("ADD_FRIEND_UID");
+            searchUserByUid(targetUid);
+            etQuery.setText("ID: " + targetUid); // Or hidden
+        }
+    }
+    
+    // --- Friend Linking Methods ---
+    
+    private String getMyFriendLink() {
+        if (currentUser == null) return "";
+        return "https://myapp.com/add-friend/" + currentUser.getUid();
+    }
+
+    private void copyLinkToClipboard() {
+        String link = getMyFriendLink();
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+        ClipData clip = ClipData.newPlainText("Locket Link", link);
+        clipboard.setPrimaryClip(clip);
+        Toast.makeText(this, getString(R.string.link_copied), Toast.LENGTH_SHORT).show();
+    }
+
+    private void shareLinkToApp(String packageName) {
+        String link = getMyFriendLink();
+        String message = String.format(getString(R.string.share_link_message), link);
+
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_TEXT, message);
+
+        if (isAppInstalled(packageName)) {
+            intent.setPackage(packageName);
+        } else {
+            // Fallback to chooser if app not installed
+            // or just let system decide
+        }
+        
+        try {
+            startActivity(intent);
+        } catch (Exception e) {
+             // Fallback
+             startActivity(Intent.createChooser(intent, getString(R.string.share_locket)));
+        }
+    }
+    
+    private boolean isAppInstalled(String packageName) {
+        try {
+            getPackageManager().getPackageInfo(packageName, 0);
+            return true;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
+    private void showQrCodeDialog() {
+        String link = getMyFriendLink();
+        
+        // Generate QR
+        Bitmap qrBitmap = null;
+        try {
+             BarcodeFormat format = BarcodeFormat.QR_CODE;
+             BarcodeEncoder barcodeEncoder = new BarcodeEncoder();
+             qrBitmap = barcodeEncoder.encodeBitmap(link, format, 400, 400);
+        } catch (Exception e) {
+            Log.e(TAG, "QR Error", e);
+        }
+
+        if (qrBitmap == null) return;
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        View view = getLayoutInflater().inflate(R.layout.dialog_qr_code, null);
+        
+        ImageView ivQr = view.findViewById(R.id.ivQrCode);
+        ivQr.setImageBitmap(qrBitmap);
+        
+        Button btnScan = view.findViewById(R.id.btnScanQr);
+        
+        AlertDialog dialog = builder.setView(view).create();
+        
+        btnScan.setOnClickListener(v -> {
+            dialog.dismiss();
+            startQrScan();
+        });
+        
+        dialog.show();
+    }
+    
+    private void startQrScan() {
+         ScanOptions options = new ScanOptions();
+         options.setDesiredBarcodeFormats(ScanOptions.QR_CODE);
+         options.setPrompt(getString(R.string.qr_scan_instruction));
+         options.setCameraId(0); 
+         options.setBeepEnabled(false);
+         options.setBarcodeImageEnabled(true);
+         options.setOrientationLocked(true); // Portrait
+         
+         qrLauncher.launch(options);
+    }
+    
+    private final ActivityResultLauncher<ScanOptions> qrLauncher = registerForActivityResult(new ScanContract(), result -> {
+        if(result.getContents() != null) {
+            String scannedData = result.getContents();
+            Log.d(TAG, "Scanned: " + scannedData);
+            
+            // Parse URL
+            if (scannedData.contains("myapp.com/add-friend/")) {
+                String uid = scannedData.substring(scannedData.lastIndexOf("/") + 1);
+                searchUserByUid(uid);
+            } else {
+                Toast.makeText(this, "Invalid Locket QR", Toast.LENGTH_SHORT).show();
+            }
+        }
+    });
+    
+    /**
+     * Search directly by UID (used for deep links and QR)
+     */
+    private void searchUserByUid(String targetUid) {
+        if (targetUid == null || targetUid.isEmpty()) return;
+        
+        Log.d(TAG, "Searching by UID: " + targetUid);
+        
+        db.collection("users").document(targetUid).get().addOnSuccessListener(doc -> {
+            if (doc.exists()) {
+                User u = doc.toObject(User.class);
+                if (u != null) {
+                    u.uid = doc.getId();
+                    searchResults.clear();
+                    searchResults.add(u);
+                    tvSearchResultsTitle.setVisibility(View.VISIBLE);
+                    updateSearchAdapter();
+                }
+            } else {
+                 Toast.makeText(this, getString(R.string.user_not_exist), Toast.LENGTH_SHORT).show();
+            }
+        }).addOnFailureListener(e -> {
+             Toast.makeText(this, getString(R.string.search_error), Toast.LENGTH_SHORT).show();
+        });
     }
 
     @Override
