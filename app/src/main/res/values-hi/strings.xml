@@ -14,6 +14,7 @@
     <string name = "SUPABASE_URL">https://gqfavqyhvdbarymqulkd.supabase.co</string>
     <string name = "SUPABASE_KEY">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxZmF2cXlodmRiYXJ5bXF1bGtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTQ5ODksImV4cCI6MjA3NzMzMDk4OX0.5aDWgzMuiiOeO1dWe_jS0ySC8FvaF9gAbbuHYOoxaa4</string>
     <string name = "BUCKET_NAME">mobile_locket</string>
+    <string name = "SUPABASE_KEY_STICKER">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJzcWV3enBoeGx1a2Nia3pybXJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0Mjk5NTEsImV4cCI6MjA4MDAwNTk1MX0.2JRk4RBJbUx3nxmRx-U3SdYEap7xHHk4zlmDZmz8rjs"</string>
 
     <string name="change_language">भष बदल</string>
     <string name="posting_offline">सहज गय! ऑनलइन हन पर पसट कय जएग</string>
