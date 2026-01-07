@@ -161,8 +161,55 @@ public class CameraActivity extends AppCompatActivity {
         }
 
         initGestureDetector();
+        initGestureDetector();
         checkForAddFriendIntent();
         fetchLocation();
+
+        checkTutorial();
+    }
+
+    private void checkTutorial() {
+        android.content.SharedPreferences prefs = getSharedPreferences("MyAppPrefs", MODE_PRIVATE);
+        boolean showTutorial = prefs.getBoolean("show_camera_tutorial", false);
+
+        if (showTutorial) {
+            showTutorialOverlay();
+        }
+    }
+
+    private void showTutorialOverlay() {
+        // Create root layout for overlay
+        FrameLayout rootLayout = findViewById(android.R.id.content);
+        
+        View overlayView = getLayoutInflater().inflate(R.layout.overlay_tutorial, rootLayout, false);
+        rootLayout.addView(overlayView);
+
+        ImageView ivTutorialImage = overlayView.findViewById(R.id.ivTutorialImage);
+        TextView tvTitle = overlayView.findViewById(R.id.tvTitle);
+        Button btnNext = overlayView.findViewById(R.id.btnNext);
+
+        // State 1: Image 1
+        ivTutorialImage.setImageResource(R.drawable.tutorial1);
+        tvTitle.setText(getString(R.string.tutorial_title_1));
+        btnNext.setText(getString(R.string.tutorial_btn_next));
+
+        btnNext.setOnClickListener(v -> {
+            // State 2: Image 2
+            ivTutorialImage.setImageResource(R.drawable.tutorial2);
+            tvTitle.setText(getString(R.string.tutorial_title_2));
+            btnNext.setText(getString(R.string.tutorial_btn_start));
+            
+            btnNext.setOnClickListener(v2 -> {
+                // Remove overlay
+                rootLayout.removeView(overlayView);
+                
+                // Update pref
+                getSharedPreferences("MyAppPrefs", MODE_PRIVATE)
+                        .edit()
+                        .putBoolean("show_camera_tutorial", false)
+                        .apply();
+            });
+        });
     }
 
     @Override

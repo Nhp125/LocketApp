@@ -115,4 +115,16 @@
 
     </LinearLayout>
 
+    <ImageButton
+        android:id="@+id/btnMoreOptions"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_more_vert" 
+        app:tint="#FFFFFF"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cameraFrameBorder" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
