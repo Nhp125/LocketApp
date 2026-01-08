@@ -380,7 +380,7 @@ public class CreateEmojiActivity extends AppCompatActivity {
 
 
 
-        StickerService.uploadSticker(bitmap, user.getUid(), new StickerService.UploadCallback() {
+        StickerService.uploadSticker(this, bitmap, user.getUid(), new StickerService.UploadCallback() {
 
             @Override
 

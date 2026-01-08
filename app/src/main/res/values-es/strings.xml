@@ -14,6 +14,7 @@
     <string name = "SUPABASE_URL">https://gqfavqyhvdbarymqulkd.supabase.co</string>
     <string name = "SUPABASE_KEY">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxZmF2cXlodmRiYXJ5bXF1bGtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTQ5ODksImV4cCI6MjA3NzMzMDk4OX0.5aDWgzMuiiOeO1dWe_jS0ySC8FvaF9gAbbuHYOoxaa4</string>
     <string name = "BUCKET_NAME">mobile_locket</string>
+    <string name = "SUPABASE_KEY_STICKER">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJzcWV3enBoeGx1a2Nia3pybXJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0Mjk5NTEsImV4cCI6MjA4MDAwNTk1MX0.2JRk4RBJbUx3nxmRx-U3SdYEap7xHHk4zlmDZmz8rjs"</string>
 
     <string name="change_language">Cambiar idioma</string>
     <string name="posting_offline">Guardado! Se publicará cuando esté en línea.</string>
@@ -77,7 +78,17 @@
     <string name="others">Otros</string>
     <string name="blocked">Bloqueados</string>
     <string name="connect">Conectar</string>
-    
+
+    <!-- Content Validation -->
+    <string name="caption_error_bad_words">Caption contains inappropriate words!</string>
+    <string name="caption_error_community_standards">Violates community standards</string>
+    <string name="msg_checking_content">Checking content...</string>
+    <string name="title_violation_nsfw">NSFW Content</string>
+    <string name="msg_violation_nsfw">This photo contains sensitive content (NSFW) and cannot be posted.</string>
+    <string name="title_violation_gore">Violent Content</string>
+    <string name="msg_violation_gore">This photo contains excessive gore or violent imagery.</string>
+    <string name="btn_understood">Understood</string>
+
     <!-- Chat / Messages -->
     <string name="sent">Enviado</string>
     <string name="no_reply_yet">¡Sin respuesta aún!</string>
@@ -258,6 +269,8 @@
     <string name="auth_email_question">What is your email?</string>
     <string name="auth_email_hint">Email address</string>
     <string name="auth_terms">By tapping Continue, you agree to our Terms of Service and Privacy Policy</string>
+    <string name="text_terms">Terms of Service</string>
+    <string name="text_policy">Privacy Policy</string>
     <string name="btn_continue">Continue</string>
     <string name="create_account_title">Choose your name and password</string>
     <string name="hint_your_name">Your name</string>

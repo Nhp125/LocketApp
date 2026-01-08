@@ -1,11 +1,13 @@
 package com.example.locketbaseapp.service;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
 
+import com.example.locketbaseapp.R;
 import com.example.locketbaseapp.model.Sticker;
+import com.example.locketbaseapp.ui.camera.CreateEmojiActivity;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -26,15 +28,12 @@ public class StickerService {
 
     // Cấu hình Supabase Sticker
     private static final String SUPABASE_URL = "https://rsqewzphxlukcbkzrmrn.supabase.co";
-    private static final String SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJzcWV3enBoeGx1a2Nia3pybXJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0Mjk5NTEsImV4cCI6MjA4MDAwNTk1MX0.2JRk4RBJbUx3nxmRx-U3SdYEap7xHHk4zlmDZmz8rjs";
+    //private String SUPABASE_KEY;SUPABASE_KEY = getString(R.string.SUPABASE_KEY_STICKER);
 
-//    private static final String SUPABASE_URL = "https://uanrbarcdmlzhchxsgpx.supabase.co";
-//    private static final String SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVhbnJiYXJjZG1semhjaHhzZ3B4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM4NjE0MTcsImV4cCI6MjA3OTQzNzQxN30.HVzjG6kJyliobuwAVm-XRj7u-XdoSbDCHwCNXFuY7Ec";
     private static final String BUCKET_NAME = "stickers";
 
     private static final OkHttpClient client = new OkHttpClient();
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
-
     public interface StickerCallback {
         void onSuccess(List<Sticker> stickers);
         void onError(String error);
@@ -46,7 +45,8 @@ public class StickerService {
     }
 
     // --- 1. UPLOAD STICKER LÊN STORAGE & LƯU DB ---
-    public static void uploadSticker(Bitmap bitmap, String userId, UploadCallback callback) {
+    public static void uploadSticker(CreateEmojiActivity context, Bitmap bitmap, String userId, UploadCallback callback) {
+        String SUPABASE_KEY = context.getString(R.string.SUPABASE_KEY_STICKER);
         new Thread(() -> {
             try {
                 // A. Nén ảnh thành PNG (giữ nền trong suốt)
@@ -77,7 +77,7 @@ public class StickerService {
                 String publicUrl = SUPABASE_URL + "/storage/v1/object/public/" + BUCKET_NAME + "/" + fileName;
 
                 // D. Lưu vào Database (Gắn user_id)
-                saveStickerRefToDb(publicUrl, userId, callback);
+                saveStickerRefToDb(SUPABASE_KEY,publicUrl, userId, callback);
 
             } catch (Exception e) {
                 e.printStackTrace();
@@ -86,7 +86,7 @@ public class StickerService {
         }).start();
     }
 
-    private static void saveStickerRefToDb(String url, String userId, UploadCallback callback) throws IOException {
+    private static void saveStickerRefToDb(String SUPABASE_KEY, String url, String userId, UploadCallback callback) throws IOException {
         String endpoint = SUPABASE_URL + "/rest/v1/stickers";
         String jsonBody = String.format("{\"url\": \"%s\", \"user_id\": \"%s\", \"name\": \"AI Emoji\"}", url, userId);
 
@@ -108,7 +108,8 @@ public class StickerService {
     }
 
     // --- 2. FETCH STICKERS (LỌC THEO USER_ID) ---
-    public static void fetchStickers(String userId, StickerCallback callback) {
+    public static void fetchStickers(Context context, String userId, StickerCallback callback) {
+        String SUPABASE_KEY = context.getString(R.string.SUPABASE_KEY_STICKER);
         new Thread(() -> {
             try {
                 // Query: Lấy tất cả sticker của user này

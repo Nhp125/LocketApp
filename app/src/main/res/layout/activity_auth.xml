@@ -42,6 +42,7 @@
 
     <!-- Điều khoản -->
     <TextView
+        android:id="@+id/tvTerms"
         android:layout_marginTop="60dp"
         android:text="@string/auth_terms"
         android:textSize="14sp"

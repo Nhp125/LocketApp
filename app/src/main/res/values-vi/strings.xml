@@ -14,6 +14,7 @@
     <string name = "SUPABASE_URL">https://gqfavqyhvdbarymqulkd.supabase.co</string>
     <string name = "SUPABASE_KEY">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdxZmF2cXlodmRiYXJ5bXF1bGtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE3NTQ5ODksImV4cCI6MjA3NzMzMDk4OX0.5aDWgzMuiiOeO1dWe_jS0ySC8FvaF9gAbbuHYOoxaa4</string>
     <string name = "BUCKET_NAME">mobile_locket</string>
+    <string name = "SUPABASE_KEY_STICKER">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJzcWV3enBoeGx1a2Nia3pybXJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ0Mjk5NTEsImV4cCI6MjA4MDAwNTk1MX0.2JRk4RBJbUx3nxmRx-U3SdYEap7xHHk4zlmDZmz8rjs"</string>
 
     <string name="change_language">Đổi ngôn ngữ</string>
     <string name="posting_offline">Đã lưu! Ảnh sẽ được gửi khi có mạng.</string>
@@ -77,6 +78,16 @@
     <string name="others">Khác</string>
     <string name="blocked">Đã chặn</string>
     <string name="connect">Kết bạn</string>
+
+    <!-- Content Validation -->
+    <string name="caption_error_bad_words">Caption chứa từ ngữ không phù hợp!</string>
+    <string name="caption_error_community_standards">Vi phạm tiêu chuẩn cộng đồng</string>
+    <string name="msg_checking_content">Đang kiểm tra nội dung...</string>
+    <string name="title_violation_nsfw">Nội dung 18+</string>
+    <string name="msg_violation_nsfw">Ảnh chứa nội dung nhạy cảm (NSFW) không được phép đăng.</string>
+    <string name="title_violation_gore">Nội dung bạo lực</string>
+    <string name="msg_violation_gore">Ảnh chứa quá nhiều màu sắc giống máu me/bạo lực.</string>
+    <string name="btn_understood">Đã hiểu</string>
 
     <!-- Chat / Messages -->
     <string name="sent">Đã gửi</string>
@@ -270,6 +281,8 @@
     <string name="auth_email_question">Email của bạn là gì?</string>
     <string name="auth_email_hint">Địa chỉ email</string>
     <string name="auth_terms">Thông qua việc chạm vào nút Tiếp tục, bạn đồng ý với các Điều khoản dịch vụ và Chính sách quyền riêng tư của chúng tôi</string>
+    <string name="text_terms">Điều khoản dịch vụ</string>
+    <string name="text_policy">Chính sách quyền riêng tư</string>
     <string name="btn_continue">Tiếp tục</string>
     <string name="create_account_title">Chọn tên và mật khẩu của bạn</string>
     <string name="hint_your_name">Tên của bạn</string>
