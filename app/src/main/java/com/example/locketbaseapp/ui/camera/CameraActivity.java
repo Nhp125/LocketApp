@@ -87,6 +87,7 @@ public class CameraActivity extends AppCompatActivity {
     // UI Components
     private EditText etCaption;
     private ImageButton btnCancel, btnChat, btnGallery, btnMagic;
+    private TextView tvChatBadge; // Badge for unread messages
     private ImageButton btnCapture, btnPost, btnSwitchCamera, btnFlash, btnSetting;
     private LinearLayout btnCenterLayout, captionContainer;
     private FrameLayout cameraContainer;
@@ -527,6 +528,7 @@ public class CameraActivity extends AppCompatActivity {
         btnToggleSecurity = findViewById(R.id.btnToggleSecurity);
         ivSecurityIcon = findViewById(R.id.ivSecurityIcon);
         tvSecurityLabel = findViewById(R.id.tvSecurityLabel);
+        tvChatBadge = findViewById(R.id.tvChatBadge);
     }
 
     private void setupListeners() {
@@ -745,6 +747,7 @@ public class CameraActivity extends AppCompatActivity {
         updateActiveStatus(true);
         fetchFriendCount();
         fetchUserStats();
+        loadUnreadBadge();  // Load unread message badge
 
         // Trigger update Widget everytime app is on
         androidx.work.OneTimeWorkRequest updateRequest =
@@ -814,6 +817,84 @@ public class CameraActivity extends AppCompatActivity {
     private void openChatList() {
         startActivity(new Intent(this, ChatListActivity.class));
         overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+    }
+
+    /**
+     * Load unread message badge count.
+     * Counts how many conversations have unread messages.
+     */
+    private void loadUnreadBadge() {
+        if (FirebaseAuth.getInstance().getCurrentUser() == null) return;
+        String currentUserId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        
+        FirebaseFirestore.getInstance().collection("chats")
+            .whereArrayContains("participants", currentUserId)
+            .get()
+            .addOnSuccessListener(chatsSnapshot -> {
+                final int[] unreadConversations = {0};
+                final int[] completedQueries = {0};
+                int totalChats = chatsSnapshot.size();
+                
+                if (totalChats == 0) {
+                    updateBadge(0);
+                    return;
+                }
+                
+                for (DocumentSnapshot chatDoc : chatsSnapshot.getDocuments()) {
+                    String chatId = chatDoc.getId();
+                    
+                    // Get recent messages and filter in code
+                    FirebaseFirestore.getInstance()
+                        .collection("chats").document(chatId).collection("messages")
+                        .orderBy("timestamp", com.google.firebase.firestore.Query.Direction.DESCENDING)
+                        .limit(20)  // Check last 20 messages
+                        .get()
+                        .addOnSuccessListener(messagesSnapshot -> {
+                            boolean hasUnread = false;
+                            for (DocumentSnapshot msgDoc : messagesSnapshot.getDocuments()) {
+                                String senderId = msgDoc.getString("senderId");
+                                Boolean isRead = msgDoc.getBoolean("isRead");
+                                
+                                // Check if message from friend is unread
+                                if (senderId != null && !senderId.equals(currentUserId)) {
+                                    if (isRead == null || !isRead) {
+                                        hasUnread = true;
+                                        break;
+                                    }
+                                }
+                            }
+                            
+                            if (hasUnread) {
+                                unreadConversations[0]++;
+                            }
+                            completedQueries[0]++;
+                            
+                            if (completedQueries[0] >= totalChats) {
+                                Log.d("CameraActivity", "Total unread conversations: " + unreadConversations[0]);
+                                updateBadge(unreadConversations[0]);
+                            }
+                        })
+                        .addOnFailureListener(e -> {
+                            completedQueries[0]++;
+                            if (completedQueries[0] >= totalChats) {
+                                updateBadge(unreadConversations[0]);
+                            }
+                        });
+                }
+            });
+    }
+    
+    private void updateBadge(int count) {
+        runOnUiThread(() -> {
+            if (tvChatBadge != null) {
+                if (count > 0) {
+                    tvChatBadge.setVisibility(View.VISIBLE);
+                    tvChatBadge.setText(count > 99 ? "99+" : String.valueOf(count));
+                } else {
+                    tvChatBadge.setVisibility(View.GONE);
+                }
+            }
+        });
     }
 
     private void openHistory() {

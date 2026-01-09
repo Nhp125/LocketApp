@@ -118,7 +118,7 @@ public class DirectNotificationSender {
      */
     public void sendToUser(String targetUserId, String title, String body, 
                            NotificationType type, String senderId, String senderName,
-                           String imageUrl, String contentId) {
+                           String senderAvatar, String imageUrl, String contentId) {
         
         Log.d(TAG, "Sending notification to user: " + targetUserId + ", type: " + type.getValue());
         
@@ -140,17 +140,17 @@ public class DirectNotificationSender {
                     if (!tokens.isEmpty()) {
                         Log.d(TAG, "Sending to " + tokens.size() + " tokens for user: " + targetUserId);
                         sendToTokens(tokens, title, body, type, senderId, senderName, 
-                                imageUrl, contentId, targetUserId);
+                                senderAvatar, imageUrl, contentId, targetUserId);
                     } else {
                         Log.w(TAG, "No active FCM tokens in subcollection for user: " + targetUserId + ", trying fallback");
                         // Fallback: try getting token from main user document
-                        tryFallbackToken(targetUserId, title, body, type, senderId, senderName, imageUrl, contentId);
+                        tryFallbackToken(targetUserId, title, body, type, senderId, senderName, senderAvatar, imageUrl, contentId);
                     }
                 })
                 .addOnFailureListener(e -> {
                     Log.e(TAG, "Failed to get FCM tokens for user: " + targetUserId + ", trying fallback", e);
                     // Fallback: try getting token from main user document
-                    tryFallbackToken(targetUserId, title, body, type, senderId, senderName, imageUrl, contentId);
+                    tryFallbackToken(targetUserId, title, body, type, senderId, senderName, senderAvatar, imageUrl, contentId);
                 });
     }
     
@@ -159,7 +159,7 @@ public class DirectNotificationSender {
      */
     private void tryFallbackToken(String targetUserId, String title, String body,
                                    NotificationType type, String senderId, String senderName,
-                                   String imageUrl, String contentId) {
+                                   String senderAvatar, String imageUrl, String contentId) {
         db.collection("users").document(targetUserId)
                 .get()
                 .addOnSuccessListener(userDoc -> {
@@ -167,7 +167,7 @@ public class DirectNotificationSender {
                     if (fallbackToken != null && !fallbackToken.isEmpty()) {
                         Log.d(TAG, "Using fallback fcmToken from user document: " + targetUserId);
                         sendToTokens(Collections.singletonList(fallbackToken), title, body, 
-                                type, senderId, senderName, imageUrl, contentId, targetUserId);
+                                type, senderId, senderName, senderAvatar, imageUrl, contentId, targetUserId);
                     } else {
                         Log.e(TAG, "No FCM token found for user (including fallback): " + targetUserId);
                     }
@@ -182,10 +182,10 @@ public class DirectNotificationSender {
      */
     public void sendToUsers(List<String> targetUserIds, String title, String body,
                             NotificationType type, String senderId, String senderName,
-                            String imageUrl, String contentId) {
+                            String senderAvatar, String imageUrl, String contentId) {
         
         for (String userId : targetUserIds) {
-            sendToUser(userId, title, body, type, senderId, senderName, imageUrl, contentId);
+            sendToUser(userId, title, body, type, senderId, senderName, senderAvatar, imageUrl, contentId);
         }
     }
     
@@ -194,7 +194,7 @@ public class DirectNotificationSender {
      */
     private void sendToTokens(List<String> tokens, String title, String body,
                               NotificationType type, String senderId, String senderName,
-                              String imageUrl, String contentId, String targetUserId) {
+                              String senderAvatar, String imageUrl, String contentId, String targetUserId) {
         
         executor.execute(() -> {
             String accessToken = getAccessToken();
@@ -207,7 +207,7 @@ public class DirectNotificationSender {
                 try {
                     JSONObject payload = buildNotificationPayload(
                             token, title, body, type, senderId, senderName, 
-                            imageUrl, contentId, targetUserId
+                            senderAvatar, imageUrl, contentId, targetUserId
                     );
                     
                     sendFcmRequest(payload, accessToken);
@@ -224,8 +224,8 @@ public class DirectNotificationSender {
      */
     private JSONObject buildNotificationPayload(String token, String title, String body,
                                                  NotificationType type, String senderId,
-                                                 String senderName, String imageUrl,
-                                                 String contentId, String targetUserId) throws JSONException {
+                                                 String senderName, String senderAvatar,
+                                                 String imageUrl, String contentId, String targetUserId) throws JSONException {
         
         // Build the message object
         JSONObject message = new JSONObject();
@@ -248,8 +248,9 @@ public class DirectNotificationSender {
         data.put("body", body);
         data.put("sender_id", senderId != null ? senderId : "");
         data.put("sender_name", senderName != null ? senderName : "");
-        data.put("sender_avatar", "");
+        data.put("sender_avatar", senderAvatar != null ? senderAvatar : "");
         data.put("post_id", contentId != null ? contentId : "");
+        data.put("chat_id", type == NotificationType.CHAT_MESSAGE && contentId != null ? contentId : "");
         data.put("image_url", imageUrl != null ? imageUrl : "");
         data.put("user_id", targetUserId != null ? targetUserId : "");
         data.put("timestamp", String.valueOf(System.currentTimeMillis()));
@@ -340,26 +341,26 @@ public class DirectNotificationSender {
      * Send new post notification to all friends
      */
     public void notifyNewPost(String postId, String imageUrl, String caption,
-                              String senderId, String senderName, List<String> friendIds) {
+                              String senderId, String senderName, String senderAvatar, List<String> friendIds) {
         
         String title = senderName + " đã chia sẻ ảnh mới";
         String body = caption != null && !caption.isEmpty() ? caption : "Nhấn để xem ảnh";
         
         sendToUsers(friendIds, title, body, NotificationType.NEW_CONTENT,
-                senderId, senderName, imageUrl, postId);
+                senderId, senderName, senderAvatar, imageUrl, postId);
     }
     
     /**
      * Send reaction notification
      */
     public void notifyReaction(String postId, String postOwnerId, String postImageUrl,
-                               String reactorId, String reactorName, String emoji) {
+                               String reactorId, String reactorName, String reactorAvatar, String emoji) {
         
         String title = reactorName + " đã thả " + emoji;
         String body = "trên ảnh của bạn";
         
         sendToUser(postOwnerId, title, body, NotificationType.INTERACTION,
-                reactorId, reactorName, postImageUrl, postId);
+                reactorId, reactorName, reactorAvatar, postImageUrl, postId);
     }
     
     /**
@@ -372,7 +373,7 @@ public class DirectNotificationSender {
         String body = senderName + " muốn kết bạn với bạn";
         
         sendToUser(targetUserId, title, body, NotificationType.FRIEND_CONNECTION,
-                senderId, senderName, senderAvatar, senderId);
+                senderId, senderName, senderAvatar, null, senderId);
     }
     
     /**
@@ -385,7 +386,7 @@ public class DirectNotificationSender {
         String body = accepterName + " đã chấp nhận lời mời kết bạn của bạn";
         
         sendToUser(targetUserId, title, body, NotificationType.FRIEND_CONNECTION,
-                accepterId, accepterName, accepterAvatar, accepterId);
+                accepterId, accepterName, accepterAvatar, null, accepterId);
     }
     
     /**
@@ -400,6 +401,6 @@ public class DirectNotificationSender {
                 : messagePreview;
         
         sendToUser(receiverId, title, body, NotificationType.CHAT_MESSAGE,
-                senderId, senderName, senderAvatar, chatId);
+                senderId, senderName, senderAvatar, null, chatId);
     }
 }

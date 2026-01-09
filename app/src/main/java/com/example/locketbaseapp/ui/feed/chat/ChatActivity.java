@@ -52,6 +52,11 @@ import java.util.Date;
 
 public class ChatActivity extends AppCompatActivity {
     private static final String TAG = "ChatActivity";
+    
+    // Static field to track which chat is currently being viewed
+    // Used by LocketFCMService to suppress in-app notifications
+    public static volatile String activelyViewingChatId = null;
+    
     private RecyclerView rvMessages;
     private EditText etMessage;
     private ImageButton btnSend, btnBack, btnMenu, btnSticker, btnSelfDestruct;
@@ -193,12 +198,14 @@ public class ChatActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        activelyViewingChatId = chatId;  // Register that we're viewing this chat
         updateActiveStatus(true);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
+        activelyViewingChatId = null;    // Clear the active chat
         updateActiveStatus(false);
     }
 

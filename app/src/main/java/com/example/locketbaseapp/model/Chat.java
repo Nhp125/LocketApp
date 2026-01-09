@@ -14,6 +14,10 @@ public class Chat {
     public String friendName;     // Tên hiển thị
     public String friendPhoto;    // URL avatar
 
+    // Unread message tracking
+    public int unreadCount = 0;      // Số tin nhắn chưa đọc
+    public boolean hasUnread = false; // Có tin nhắn chưa đọc không
+
     public Chat() {}
 
     public Chat(String chatId, List<String> participants, String lastMessage, Timestamp lastMessageTime) {

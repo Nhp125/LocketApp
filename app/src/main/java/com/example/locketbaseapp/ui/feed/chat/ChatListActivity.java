@@ -311,6 +311,9 @@ rvFriendNotes.setAdapter(noteAdapter);
                             runOnUiThread(() -> {
                                 adapter.notifyDataSetChanged();
                                 Log.d(TAG, "✅ Adapter notified - UI updated");
+                                
+                                // Query unread messages count for each chat
+                                loadUnreadCounts();
                             });
 
                             Log.d(TAG, "───────────────────────────────────────");
@@ -448,5 +451,50 @@ rvFriendNotes.setAdapter(noteAdapter);
 
         // 5. Load tin nhắn chat
         loadChatsAndMerge(friends);
+    }
+
+    /**
+     * Load unread message counts for each chat.
+     * Queries messages collection to find messages not sent by current user that are unread.
+     */
+    private void loadUnreadCounts() {
+        for (int i = 0; i < chatList.size(); i++) {
+            Chat chat = chatList.get(i);
+            final int position = i;
+            
+            if (chat.chatId == null || chat.chatId.isEmpty()) continue;
+            
+            // Get recent messages and filter in code (simpler than composite query)
+            db.collection("chats").document(chat.chatId).collection("messages")
+                .orderBy("timestamp", com.google.firebase.firestore.Query.Direction.DESCENDING)
+                .limit(50)  // Check last 50 messages for unread
+                .get()
+                .addOnSuccessListener(snapshot -> {
+                    int unreadCount = 0;
+                    for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                        String senderId = doc.getString("senderId");
+                        Boolean isRead = doc.getBoolean("isRead");
+                        
+                        // Count messages from friend that are unread
+                        if (senderId != null && !senderId.equals(currentUserId)) {
+                            if (isRead == null || !isRead) {
+                                unreadCount++;
+                            }
+                        }
+                    }
+                    
+                    chat.unreadCount = unreadCount;
+                    chat.hasUnread = unreadCount > 0;
+                    
+                    Log.d(TAG, "Chat " + chat.chatId + " has " + unreadCount + " unread messages");
+                    
+                    runOnUiThread(() -> {
+                        adapter.notifyItemChanged(position);
+                    });
+                })
+                .addOnFailureListener(e -> {
+                    Log.w(TAG, "Failed to query unread for chat: " + chat.chatId, e);
+                });
+        }
     }
 }

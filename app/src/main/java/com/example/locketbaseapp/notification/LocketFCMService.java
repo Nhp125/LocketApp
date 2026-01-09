@@ -65,10 +65,10 @@ public class LocketFCMService extends FirebaseMessagingService {
             handleNotificationMessage(notification, data);
         }
     }
-    
     /**
-     * Handle data-only message.
-     * These are fully handled by our app, giving complete control over notification display.
+     * Handle data message when app is in foreground.
+     * System already displays notification from FCM notification payload.
+     * We only perform additional actions here (update UI, badges, etc.)
      */
     private void handleDataMessage(@NonNull Map<String, String> data) {
         // Parse the notification payload
@@ -87,10 +87,36 @@ public class LocketFCMService extends FirebaseMessagingService {
             return;
         }
         
-        // Display the notification
-        PushNotificationManager.getInstance(this).showNotification(payload);
+        // Check if user is already viewing this chat - cancel system notification if so
+        if (payload.getNotificationType() == NotificationType.CHAT_MESSAGE) {
+            String activeChatId = null;
+            try {
+                activeChatId = com.example.locketbaseapp.ui.feed.chat.ChatActivity.activelyViewingChatId;
+            } catch (Exception e) {
+                Log.w(TAG, "Could not check active chat status", e);
+            }
+            String incomingChatId = payload.getChatId();
+            
+            if (activeChatId != null && activeChatId.equals(incomingChatId)) {
+                Log.d(TAG, "User viewing this chat - cancelling notification: " + incomingChatId);
+                // Cancel the system notification that may have been shown
+                try {
+                    android.app.NotificationManager nm = (android.app.NotificationManager) 
+                            getSystemService(android.content.Context.NOTIFICATION_SERVICE);
+                    if (nm != null) {
+                        nm.cancel(payload.getNotificationId());
+                    }
+                } catch (Exception e) {
+                    Log.w(TAG, "Could not cancel notification", e);
+                }
+                // Still perform additional actions
+                performAdditionalActions(payload);
+                return;
+            }
+        }
         
-        // Optionally, perform additional actions based on type
+        // System already displays notification from FCM payload
+        // We just perform additional actions (update badges, broadcast events, etc.)
         performAdditionalActions(payload);
     }
     

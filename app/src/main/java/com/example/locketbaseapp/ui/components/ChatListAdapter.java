@@ -108,8 +108,18 @@ public class ChatListAdapter extends RecyclerView.Adapter<ChatListAdapter.ViewHo
         } else {
             holder.tvLastMessage.setText("Chưa có tin nhắn");
         }
-        holder.tvLastMessage.setTextColor(0xFF888888);
-        holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.NORMAL);
+        
+        // Style based on unread status
+        if (chat.hasUnread) {
+            holder.tvLastMessage.setTextColor(0xFFFFFFFF);  // White for unread
+            holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.BOLD);
+            holder.tvUnreadCount.setVisibility(View.VISIBLE);
+            holder.tvUnreadCount.setText(chat.unreadCount > 99 ? "99+" : String.valueOf(chat.unreadCount));
+        } else {
+            holder.tvLastMessage.setTextColor(0xFF888888);  // Gray for read
+            holder.tvLastMessage.setTypeface(null, android.graphics.Typeface.NORMAL);
+            holder.tvUnreadCount.setVisibility(View.GONE);
+        }
         
         // Hiển thị thời gian
         if (chat.lastMessageTime != null) {
@@ -166,7 +176,7 @@ public class ChatListAdapter extends RecyclerView.Adapter<ChatListAdapter.ViewHo
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView ivAvatar;
-        TextView tvName, tvLastMessage, tvTime, tvInitial;
+        TextView tvName, tvLastMessage, tvTime, tvInitial, tvUnreadCount;
         View vActiveIndicator;
         ViewHolder(View itemView) {
             super(itemView);
@@ -176,6 +186,7 @@ public class ChatListAdapter extends RecyclerView.Adapter<ChatListAdapter.ViewHo
             tvTime = itemView.findViewById(R.id.tvTime);
             tvInitial = itemView.findViewById(R.id.tvInitial);
             vActiveIndicator = itemView.findViewById(R.id.vActiveIndicator);
+            tvUnreadCount = itemView.findViewById(R.id.tvUnreadCount);
         }
     }
 }

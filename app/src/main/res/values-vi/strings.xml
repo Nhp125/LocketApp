@@ -1,4 +1,4 @@
-﻿`<resources>
+﻿<resources>
     <string name="app_name">LocketBaseApp</string>
     <string name="permission_required">Permission Required</string>
     <string name="permission_message">This app needs storage permission</string>

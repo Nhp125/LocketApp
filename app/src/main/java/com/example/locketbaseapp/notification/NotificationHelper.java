@@ -113,12 +113,14 @@ public class NotificationHelper {
                                 }
                                 
                                 if (!friendIds.isEmpty()) {
+                                    String photoUrl = doc.getString("photoUrl");
                                     DirectNotificationSender.getInstance(context).notifyNewPost(
                                             postId,
                                             imageUrl,
                                             caption,
                                             userId,
                                             senderName,
+                                            photoUrl,
                                             friendIds
                                     );
                                     Log.d(TAG, "New post notification sent to " + friendIds.size() + " friends");
@@ -157,6 +159,7 @@ public class NotificationHelper {
                 .get()
                 .addOnSuccessListener(doc -> {
                     String displayName = doc.getString("displayName");
+                    String photoUrl = doc.getString("photoUrl");
                     if (displayName == null) displayName = "Someone";
                     
                     DirectNotificationSender.getInstance(context).notifyReaction(
@@ -165,6 +168,7 @@ public class NotificationHelper {
                             postImageUrl,
                             userId,
                             displayName,
+                            photoUrl,
                             emoji
                     );
                     
