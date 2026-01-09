@@ -8,7 +8,7 @@ import androidx.room.RoomDatabase;
 
 import com.example.locketbaseapp.model.PendingPost;
 
-@Database(entities = {PendingPost.class}, version = 1)
+@Database(entities = {PendingPost.class}, version = 1, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
     public abstract PendingPostDao pendingPostDao();
 

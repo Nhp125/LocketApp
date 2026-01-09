@@ -27,6 +27,7 @@ ucrop = "2.2.8"
 # ML Kit & Vision
 visionCommon = "17.3.0"
 playServicesMlkitSubjectSegmentation = "16.0.0-beta1"
+roomCommonJvm = "2.8.4"
 
 [libraries]
 # Testing
@@ -57,6 +58,7 @@ ucrop = { module = "com.github.yalantis:ucrop", version.ref = "ucrop" }
 # ML Kit
 vision-common = { group = "com.google.mlkit", name = "vision-common", version.ref = "visionCommon" }
 play-services-mlkit-subject-segmentation = { group = "com.google.android.gms", name = "play-services-mlkit-subject-segmentation", version.ref = "playServicesMlkitSubjectSegmentation" }
+room-common-jvm = { group = "androidx.room", name = "room-common-jvm", version.ref = "roomCommonJvm" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
