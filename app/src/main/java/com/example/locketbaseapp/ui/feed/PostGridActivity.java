@@ -28,6 +28,7 @@ public class PostGridActivity extends AppCompatActivity {
     private FirebaseFirestore db;
     private String currentUserId;
     private ListenerRegistration postListener;
+    private android.view.GestureDetector gestureDetector;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +51,41 @@ public class PostGridActivity extends AppCompatActivity {
         currentUserId = FirebaseAuth.getInstance().getCurrentUser().getUid();
 
         loadPosts();
+        initGestureDetector();
+    }
+
+    private void initGestureDetector() {
+        gestureDetector = new android.view.GestureDetector(this, new android.view.GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onFling(android.view.MotionEvent e1, android.view.MotionEvent e2, float velocityX, float velocityY) {
+                if (e1 == null || e2 == null) return false;
+                float diffX = e2.getX() - e1.getX();
+                float diffY = e2.getY() - e1.getY();
+
+                // Swipe phải -> Quay về màn hình trước
+                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 100 && Math.abs(velocityX) > 100) {
+                    if (diffX > 0) {
+                        finish();
+                        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            @Override
+            public boolean onDown(android.view.MotionEvent e) {
+                return true;
+            }
+        });
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        if (gestureDetector != null) {
+            gestureDetector.onTouchEvent(event);
+        }
+        return super.dispatchTouchEvent(event);
     }
 
     private void loadPosts() {

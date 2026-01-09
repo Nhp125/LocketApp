@@ -301,11 +301,4 @@
     <string name="unit_second">second</string>
     <string name="unit_minute">minute</string>
     <string name="unit_hour">hour</string>
-    <!-- Tutorial -->
-    <string name="tutorial_title_1">瞬間をキャプチャ</string>
-    <string name="tutorial_title_2">友達と共有</string>
-    <string name="tutorial_btn_next">次へ</string>
-    <string name="tutorial_btn_start">開始</string>
-    <string name="delete_post_confirm_title">投稿を削除</string>
-    <string name="delete_post_confirm_message">本当にこの投稿を削除しますか？</string>
 </resources>

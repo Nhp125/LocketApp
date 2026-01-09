@@ -299,11 +299,4 @@
     <string name="unit_second">second</string>
     <string name="unit_minute">minute</string>
     <string name="unit_hour">hour</string>
-    <!-- Tutorial -->
-    <string name="tutorial_title_1">Запечатлейте моменты</string>
-    <string name="tutorial_title_2">Поделиться с друзьями</string>
-    <string name="tutorial_btn_next">Далее</string>
-    <string name="tutorial_btn_start">Начать</string>
-    <string name="delete_post_confirm_title">Удалить пост</string>
-    <string name="delete_post_confirm_message">Вы уверены, что хотите удалить этот пост?</string>
 </resources>

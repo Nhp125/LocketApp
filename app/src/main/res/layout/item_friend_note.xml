@@ -2,13 +2,23 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="wrap_content"
-    android:layout_height="130dp"
-    android:layout_gravity="bottom"
+    android:layout_height="wrap_content"
+    android:layout_gravity="top"
     android:paddingStart="8dp"
     android:paddingEnd="8dp"
-    android:paddingTop="12dp">
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
 
-    <!-- Bong bóng ghi chú (Note Bubble) -->
+    <!-- Vùng cố định cho Note Bubble - đảm bảo avatar luôn thẳng hàng -->
+    <Space
+        android:id="@+id/noteSpace"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Bong bóng ghi chú (Note Bubble) - nằm trong vùng cố định -->
     <TextView
         android:id="@+id/tvNoteBubble"
         android:layout_width="wrap_content"
@@ -17,20 +27,19 @@
         android:ellipsize="end"
         android:ems="6"
         android:gravity="center"
-        android:maxLines="2"
+        android:maxLines="1"
+        android:singleLine="true"
         android:paddingHorizontal="8dp"
         android:paddingVertical="6dp"
         android:text="Suy nghĩ..."
         android:textColor="#000000"
         android:textSize="11sp"
         android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/imgAvatar"
-        app:layout_constraintEnd_toEndOf="@+id/imgAvatar"
-        app:layout_constraintStart_toStartOf="@+id/imgAvatar"
-        app:layout_constraintVertical_bias="1.0"
-        android:layout_marginBottom="4dp"/>
+        app:layout_constraintBottom_toBottomOf="@+id/noteSpace"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-    <!-- Avatar -->
+    <!-- Avatar - luôn căn theo noteSpace để thẳng hàng -->
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/imgAvatar"
         android:layout_width="60dp"
@@ -38,7 +47,7 @@
         android:padding="2dp"
         android:scaleType="centerCrop"
         android:src="@drawable/ic_launcher_background"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/noteSpace"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:shapeAppearanceOverlay="@style/CircleImage"

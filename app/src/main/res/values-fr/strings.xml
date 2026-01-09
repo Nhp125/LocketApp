@@ -300,11 +300,4 @@
     <string name="unit_second">second</string>
     <string name="unit_minute">minute</string>
     <string name="unit_hour">hour</string>
-    <!-- Tutorial -->
-    <string name="tutorial_title_1">Capturer des moments</string>
-    <string name="tutorial_title_2">Partager avec des amis</string>
-    <string name="tutorial_btn_next">Suivant</string>
-    <string name="tutorial_btn_start">Commencer</string>
-    <string name="delete_post_confirm_title">Supprimer la publication</string>
-    <string name="delete_post_confirm_message">Voulez-vous vraiment supprimer cette publication ?</string>
 </resources>

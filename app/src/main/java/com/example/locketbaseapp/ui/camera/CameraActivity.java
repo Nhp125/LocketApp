@@ -87,11 +87,11 @@ public class CameraActivity extends AppCompatActivity {
     private EditText etCaption;
     private ImageButton btnCancel, btnChat, btnGallery, btnMagic;
     private ImageButton btnCapture, btnPost, btnSwitchCamera, btnFlash, btnSetting;
-    private LinearLayout btnFriendsLayout, captionContainer;
+    private LinearLayout btnCenterLayout, captionContainer;
     private FrameLayout cameraContainer;
     private PreviewView previewView;
     private ImageView photoPreview;
-    private TextView tvFriendCount;
+    private TextView tvCenterLabel;
     private Button btnHistory;
 
     private boolean isSecureMode = false;
@@ -161,55 +161,8 @@ public class CameraActivity extends AppCompatActivity {
         }
 
         initGestureDetector();
-        initGestureDetector();
         checkForAddFriendIntent();
         fetchLocation();
-
-        checkTutorial();
-    }
-
-    private void checkTutorial() {
-        android.content.SharedPreferences prefs = getSharedPreferences("MyAppPrefs", MODE_PRIVATE);
-        boolean showTutorial = prefs.getBoolean("show_camera_tutorial", false);
-
-        if (showTutorial) {
-            showTutorialOverlay();
-        }
-    }
-
-    private void showTutorialOverlay() {
-        // Create root layout for overlay
-        FrameLayout rootLayout = findViewById(android.R.id.content);
-        
-        View overlayView = getLayoutInflater().inflate(R.layout.overlay_tutorial, rootLayout, false);
-        rootLayout.addView(overlayView);
-
-        ImageView ivTutorialImage = overlayView.findViewById(R.id.ivTutorialImage);
-        TextView tvTitle = overlayView.findViewById(R.id.tvTitle);
-        Button btnNext = overlayView.findViewById(R.id.btnNext);
-
-        // State 1: Image 1
-        ivTutorialImage.setImageResource(R.drawable.tutorial1);
-        tvTitle.setText(getString(R.string.tutorial_title_1));
-        btnNext.setText(getString(R.string.tutorial_btn_next));
-
-        btnNext.setOnClickListener(v -> {
-            // State 2: Image 2
-            ivTutorialImage.setImageResource(R.drawable.tutorial2);
-            tvTitle.setText(getString(R.string.tutorial_title_2));
-            btnNext.setText(getString(R.string.tutorial_btn_start));
-            
-            btnNext.setOnClickListener(v2 -> {
-                // Remove overlay
-                rootLayout.removeView(overlayView);
-                
-                // Update pref
-                getSharedPreferences("MyAppPrefs", MODE_PRIVATE)
-                        .edit()
-                        .putBoolean("show_camera_tutorial", false)
-                        .apply();
-            });
-        });
     }
 
     @Override
@@ -497,8 +450,8 @@ public class CameraActivity extends AppCompatActivity {
         etCaption = findViewById(R.id.etCaption);
         btnSetting = findViewById(R.id.btnSettings);
         btnCancel = findViewById(R.id.btnCancel);
-        btnFriendsLayout = findViewById(R.id.btnFriendsLayout);
-        tvFriendCount = findViewById(R.id.tvFriendCount);
+        btnCenterLayout = findViewById(R.id.btnCenterLayout);
+        tvCenterLabel = findViewById(R.id.tvCenterLabel);
         cameraContainer = findViewById(R.id.cameraFrameContainer);
         previewView = findViewById(R.id.previewView);
         photoPreview = findViewById(R.id.photoPreview);
@@ -532,7 +485,7 @@ public class CameraActivity extends AppCompatActivity {
         });
         btnCancel.setOnClickListener(v -> resetUI());
 
-        btnFriendsLayout.setOnClickListener(v -> {
+        btnCenterLayout.setOnClickListener(v -> {
             FriendsBottomSheet bottomSheet = new FriendsBottomSheet();
             bottomSheet.setOnDismissListener(() -> fetchFriendCount());
             bottomSheet.show(getSupportFragmentManager(), "FriendsBottomSheet");
@@ -661,7 +614,7 @@ public class CameraActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     int count = queryDocumentSnapshots.size();
-                    tvFriendCount.setText(getString(R.string.friend_count_format, count));
+                    tvCenterLabel.setText(count + " người bạn");
                 });
     }
 
@@ -716,11 +669,17 @@ public class CameraActivity extends AppCompatActivity {
 
                 if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 100 && Math.abs(velocityX) > 100) {
                     if (diffX > 0) {
+                        // Swipe phải -> Calendar
+                        openCalendar();
+                        return true;
+                    } else {
+                        // Swipe trái -> Chat
                         openChatList();
                         return true;
                     }
                 } else if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 100 && Math.abs(velocityY) > 100) {
-                    if (diffY > 0) {
+                    if (diffY < 0) {
+                        // Swipe lên -> History
                         openHistory();
                         return true;
                     }
@@ -742,12 +701,17 @@ public class CameraActivity extends AppCompatActivity {
 
     private void openChatList() {
         startActivity(new Intent(this, ChatListActivity.class));
-        overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.slide_out_right);
+        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
     }
 
     private void openHistory() {
         startActivity(new Intent(this, PostFeedController.class));
         overridePendingTransition(R.anim.slide_in_bottom, R.anim.slide_out_top);
+    }
+
+    private void openCalendar() {
+        startActivity(new Intent(this, CalendarActivity.class));
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
     }
 
     private boolean allPermissionsGranted() {

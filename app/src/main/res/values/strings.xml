@@ -317,23 +317,4 @@
     <string name="action_filter">Filter</string>
     <string name="action_doodle">Doodle</string>
     <string name="action_sticker">Sticker</string>
-
-    <!-- Tutorial Overlay -->
-    <string name="tutorial_title_1">Capture Moments</string>
-    <string name="tutorial_title_2">Share with friends</string>
-    <string name="tutorial_btn_next">Next</string>
-    <string name="tutorial_btn_start">Start</string>
-    <!-- Delete Confirmation -->
-    <string name="delete_post_confirm_title">Delete Post</string>
-    <string name="delete_post_confirm_message">Are you sure you want to delete this post?</string>
-
-    <!-- Friend Linking -->
-    <string name="find_friends_apps_header">Find friends from other apps</string>
-    <string name="action_copy_link">Copy Link</string>
-    <string name="action_my_code">My Code</string>
-    <string name="link_copied">Link copied to clipboard</string>
-    <string name="scan_qr_title">Scan QR Code</string>
-    <string name="my_qr_code">My QR Code</string>
-    <string name="share_link_message">Add me on Locket: %s</string>
-    <string name="qr_scan_instruction">Align code within frame to scan</string>
 </resources>

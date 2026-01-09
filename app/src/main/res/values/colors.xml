@@ -6,10 +6,7 @@
     <color name="yellow_accent">#FFB300</color>
     <color name="yellow_button">#FFB605</color>
     <color name="gray_800">#262626</color>
-    <color name="gray_700">#616161</color>
     <color name="gray_600">#757575</color>
-    <color name="gray_400">#BDBDBD</color>
-    <color name="gray_300">#E0E0E0</color>
     <color name="hint_text">#BDBDBD</color>
     <color name="transparent_black">#80000000</color>
     <color name="gray">#FF808080</color>

@@ -298,11 +298,4 @@
     <string name="unit_second">second</string>
     <string name="unit_minute">minute</string>
     <string name="unit_hour">hour</string>
-    <!-- Tutorial -->
-    <string name="tutorial_title_1">捕捉瞬间</string>
-    <string name="tutorial_title_2">与朋友分享</string>
-    <string name="tutorial_btn_next">下一步</string>
-    <string name="tutorial_btn_start">开始</string>
-    <string name="delete_post_confirm_title">删除帖子</string>
-    <string name="delete_post_confirm_message">您确定要删除此帖子吗？</string>
 </resources>
