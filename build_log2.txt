@@ -1,0 +1,61 @@
+﻿> Task :app:clean
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :app:processDebugNavigationResources
+> Task :app:checkDebugAarMetadata
+> Task :app:generateDebugResValues
+> Task :app:compileDebugNavigationResources
+> Task :app:processDebugGoogleServices
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:mergeDebugResources
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+warn: removing resource com.example.locketbaseapp:string/active_ago_new without required default value.
+warn: removing resource com.example.locketbaseapp:string/days_ago_new without required default value.
+warn: removing resource com.example.locketbaseapp:string/hours_ago_new without required default value.
+warn: removing resource com.example.locketbaseapp:string/just_now_new without required default value.
+warn: removing resource com.example.locketbaseapp:string/minutes_ago_new without required default value.
+
+> Task :app:processDebugResources
+
+> Task :app:compileDebugJavaWithJavac
+.\gradlew.bat : D:\HK1 25-26\Mobile\Source\LocketBaseApp\app\
+src\main\java\com\example\locketbaseapp\database\AppDatabase.
+java:12: warning: Schema export directory was not provided 
+to the annotation processor so Room cannot export the 
+schema. You can either provide `room.schemaLocation` 
+annotation processor argument by applying the Room Gradle 
+plugin (id 'androidx.room') OR set exportSchema to false.
+At line:1 char:1
++ .\gradlew.bat clean compileDebugJavaWithJavac 2>&1 | 
+Out-File -FilePa ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\HK1 25-26\Mo 
+   ...chema to false.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+public abstract class AppDatabase extends RoomDatabase {
+                ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+1 warning
+
+[Incubating] Problems report is available at: file:///D:/HK1%2025-26/Mobile/Source/LocketBaseApp/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 37s
+19 actionable tasks: 19 executed
