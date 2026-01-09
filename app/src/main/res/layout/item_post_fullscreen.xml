@@ -20,36 +20,36 @@
         android:id="@+id/cameraFrameBorder"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginHorizontal="@dimen/screen_margin_horizontal"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         android:background="@drawable/camera_frame_border"
-        android:clipChildren="true"
-        android:clipToPadding="true"
         app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginTop="80dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toTopOf="@id/guideline_camera_bottom"
         app:layout_constraintDimensionRatio="1:1">
 
         <!-- Inner camera preview container -->
-        <androidx.cardview.widget.CardView
+        <FrameLayout
             android:id="@+id/cameraFrameContainer"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:cardCornerRadius="50dp"
-            app:cardElevation="0dp"
-            app:cardBackgroundColor="#0D0D0D">
+            android:layout_margin="2dp"
+            android:background="@drawable/camera_preview_bg_rounded"
+            android:clipToOutline="true"
+            android:outlineProvider="background">
 
             <androidx.camera.view.PreviewView
                 android:id="@+id/previewView"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:visibility="gone" />
+                android:layout_height="match_parent" />
+
 
             <ImageView
                 android:id="@+id/ivPost"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:visibility="gone"
                 android:scaleType="centerCrop" />
 
             <TextView
@@ -57,13 +57,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|center_horizontal"
-                android:layout_marginBottom="@dimen/spacing_md"
                 android:background="@drawable/camera_preview_bg_rounded"
-                android:padding="@dimen/padding_sm"
+                android:padding="8dp"
                 android:textColor="#FFFFFF"
-                android:textSize="@dimen/text_subtitle" />
+                android:textSize="16sp" />
 
-        </androidx.cardview.widget.CardView>
+        </FrameLayout>
     </FrameLayout>
 
     <!-- User Info Container -->
@@ -114,5 +113,17 @@
             android:textSize="14sp" />
 
     </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnMoreOptions"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_more_vert" 
+        app:tint="#FFFFFF"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cameraFrameBorder" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

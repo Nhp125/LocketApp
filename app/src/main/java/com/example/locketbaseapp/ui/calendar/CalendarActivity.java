@@ -30,7 +30,6 @@ public class CalendarActivity extends AppCompatActivity {
     private RecyclerView rvCalendar;
 
     private MonthAdapter monthAdapter;
-    private android.view.GestureDetector gestureDetector;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -40,41 +39,6 @@ public class CalendarActivity extends AppCompatActivity {
         initView();
         setupTopBar();
         setupCalendar();
-        initGestureDetector();
-    }
-
-    private void initGestureDetector() {
-        gestureDetector = new android.view.GestureDetector(this, new android.view.GestureDetector.SimpleOnGestureListener() {
-            @Override
-            public boolean onFling(android.view.MotionEvent e1, android.view.MotionEvent e2, float velocityX, float velocityY) {
-                if (e1 == null || e2 == null) return false;
-                float diffX = e2.getX() - e1.getX();
-                float diffY = e2.getY() - e1.getY();
-
-                // Swipe trái -> Quay về Camera
-                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 100 && Math.abs(velocityX) > 100) {
-                    if (diffX < 0) {
-                        finish();
-                        overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
-                        return true;
-                    }
-                }
-                return false;
-            }
-
-            @Override
-            public boolean onDown(android.view.MotionEvent e) {
-                return true;
-            }
-        });
-    }
-
-    @Override
-    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
-        if (gestureDetector != null) {
-            gestureDetector.onTouchEvent(event);
-        }
-        return super.dispatchTouchEvent(event);
     }
 
     private void initView() {
@@ -107,8 +71,10 @@ public class CalendarActivity extends AppCompatActivity {
         });
 
 
-        // Avatar click - không làm gì
-        // imgAvatar.setOnClickListener(v -> {});
+        // Avatar click (nếu cần)
+        imgAvatar.setOnClickListener(v -> {
+            Toast.makeText(this, "Profile", Toast.LENGTH_SHORT).show();
+        });
     }
 
     private void setupCalendar() {

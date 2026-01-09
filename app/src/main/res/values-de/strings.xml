@@ -305,4 +305,11 @@
     <string name="unit_second">second</string>
     <string name="unit_minute">minute</string>
     <string name="unit_hour">hour</string>
+    <!-- Tutorial -->
+    <string name="tutorial_title_1">Momente festhalten</string>
+    <string name="tutorial_title_2">Mit Freunden teilen</string>
+    <string name="tutorial_btn_next">Weiter</string>
+    <string name="tutorial_btn_start">Starten</string>
+    <string name="delete_post_confirm_title">Beitrag löschen</string>
+    <string name="delete_post_confirm_message">Möchten Sie diesen Beitrag wirklich löschen?</string>
 </resources>

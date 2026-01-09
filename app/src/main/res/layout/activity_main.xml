@@ -5,7 +5,7 @@
     android:background="#000000"
     android:orientation="vertical"
     android:gravity="center"
-    android:padding="@dimen/spacing_xl">
+    android:padding="32dp">
 
     <!-- Ảnh chiếc điện thoại -->
     <ImageView
@@ -36,7 +36,7 @@
             android:text="Locket"
             android:textColor="#FFFFFF"
             android:textStyle="bold"
-            android:textSize="@dimen/text_display"
+            android:textSize="35sp"
             android:layout_marginStart="8dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
@@ -45,7 +45,7 @@
     <TextView
         android:text="@string/main_slogan"
         android:textColor="#DDDDDD"
-        android:textSize="@dimen/text_title"
+        android:textSize="20sp"
         android:gravity="center"
         android:textStyle="bold"
         android:layout_marginBottom="15dp"
@@ -60,8 +60,7 @@
         android:textAllCaps="false"
         android:textStyle="bold"
         android:textColor="#000000"
-        android:textSize="@dimen/text_title"
-
+        android:textSize="20sp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/rounded_button"
@@ -76,7 +75,7 @@
         android:textStyle="bold"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
-        android:textSize="@dimen/text_title"
+        android:textSize="20sp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/rounded_button"

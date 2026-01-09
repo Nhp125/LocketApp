@@ -90,7 +90,6 @@ public class ChatActivity extends AppCompatActivity {
     private Set<String> markedMessageIds = new HashSet<>();
     private ExecutorService messageExecutor = Executors.newSingleThreadExecutor();
     private boolean timersStarted = false;  // Flag to prevent duplicate timer starts
-    private android.view.GestureDetector gestureDetector;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -181,7 +180,6 @@ public class ChatActivity extends AppCompatActivity {
 
             // Timer will be started in listenToMessages() after messages load
             startTimerUpdater();
-            initGestureDetector();
         } catch (Exception e) {
             Log.e(TAG, "onCreate: Error", e);
             Toast.makeText(this, "Lỗi: " + e.getMessage(), Toast.LENGTH_LONG).show();
@@ -997,40 +995,6 @@ public class ChatActivity extends AppCompatActivity {
         long lastActiveTime = lastActive.toDate().getTime();
         long diff = now - lastActiveTime;
         return diff < (5 * 60 * 1000); // 5 minutes
-    }
-    
-    private void initGestureDetector() {
-        gestureDetector = new android.view.GestureDetector(this, new android.view.GestureDetector.SimpleOnGestureListener() {
-            @Override
-            public boolean onFling(android.view.MotionEvent e1, android.view.MotionEvent e2, float velocityX, float velocityY) {
-                if (e1 == null || e2 == null) return false;
-                float diffX = e2.getX() - e1.getX();
-                float diffY = e2.getY() - e1.getY();
-
-                // Swipe phải -> Quay về màn hình trước
-                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 100 && Math.abs(velocityX) > 100) {
-                    if (diffX > 0) {
-                        finish();
-                        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
-                        return true;
-                    }
-                }
-                return false;
-            }
-
-            @Override
-            public boolean onDown(android.view.MotionEvent e) {
-                return true;
-            }
-        });
-    }
-
-    @Override
-    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
-        if (gestureDetector != null) {
-            gestureDetector.onTouchEvent(event);
-        }
-        return super.dispatchTouchEvent(event);
     }
 
 }
