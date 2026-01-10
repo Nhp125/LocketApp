@@ -205,15 +205,12 @@
     <string name="quick_reply">Gửi tin nhắn nhanh</string>
     <string name="dialog_self_destruct">Tin nhắn tự hủy</string>
     <string name="language_vietnamese_default">Tiếng Việt (mặc định)</string>
-    <string name="send_message_hint">Gửi tin nhắn...</string>
-    <string name="reply_hint">Trả lời...</string>
     <string name="error_load_stickers">Không thể tải stickers</string>
 
     <!-- Phase 4: User Feedback & Deep Localization -->
     <!-- Friend Search -->
     <string name="search_friends_title">Tìm kiếm bạn bè</string>
     <string name="search_hint_name_email">Tìm theo tên hoặc email</string>
-    <string name="btn_search">TÌM</string>
     <string name="search_results_title">Kết quả tìm kiếm</string>
     <string name="sent_requests_title">Đã gửi yêu cầu</string>
     <string name="search_bar_hint_home">Tìm một người bạn mới</string>
@@ -230,7 +227,6 @@
     <!-- AI / Emoji -->
     <string name="ai_analyze_face">Phân tích khuôn mặt</string>
     <string name="ai_press_analyze_hint">Bấm \'Phân tích\' để bắt đầu...</string>
-    <string name="error_face_not_analyzed">Chưa phân tích khuôn mặt!</string>
     <string name="error_gemini_json">Lỗi JSON Gemini: %s</string>
     <string name="error_gemini_api">Lỗi Gemini: %s</string>
     <string name="error_gemini_network">Lỗi mạng Gemini: %s</string>
@@ -380,4 +376,104 @@
     <string name="error_load_prefix">Lỗi tải: %s</string>
     <string name="create_note">Tạo tin</string>
     <string name="saving_to_cloud">Đang lưu lên mây...</string>
+
+    <!-- Newly Added for Localization -->
+    <string name="please_enter_all_fields">Hãy nhập đầy đủ thông tin</string>
+    <string name="user_not_found_relogin">Không tìm thấy người dùng, vui lòng đăng nhập lại.</string>
+    <string name="email_changed_success">Đổi email thành công!</string>
+    <string name="error_update_database">Lỗi cập nhật CSDL: %s</string>
+    <string name="error_change_email">Lỗi đổi email: %s</string>
+    <string name="wrong_password_or_email">Sai mật khẩu hoặc email không đúng.</string>
+    <string name="account_not_exist">Tài khoản không tồn tại.</string>
+    <string name="error_auth_generic">Lỗi xác thực: %s</string>
+    <string name="changing_style">Đang đổi kiểu...</string>
+    <string name="no_image_to_save">Chưa có ảnh để lưu!</string>
+    <string name="running_test_mode">Đang chạy chế độ TEST (Fake Data)</string>
+    <string name="no_posts_found">Không tìm thấy bài viết nào!</string>
+    <string name="tap_to_change_style">Chạm vào ảnh để đổi kiểu!</string>
+    <string name="error_msg_id_not_found_toast">Lỗi: Không tìm thấy ID tin nhắn</string>
+    <string name="error_recall_message">Lỗi thu hồi tin nhắn</string>
+    <string name="error_send_report">Lỗi gửi báo cáo</string>
+    <string name="please_login">Vui lòng đăng nhập!</string>
+    <string name="error_load_friends">Lỗi tải bạn bè</string>
+    <string name="settings_saved">Đã lưu cài đặt!</string>
+    <string name="please_enter_content">Hãy nhập nội dung!</string>
+    <string name="note_shared">Đã chia sẻ ghi chú!</string>
+    <string name="deleting_account">Đang xóa tài khoản...</string>
+    <string name="btn_ok">OK</string>
+    <string name="uploading_avatar">Đang upload avatar...</string>
+    <string name="image_saved_to_library">Đã lưu ảnh vào thư viện!</string>
+    <string name="image_saved_to_gallery">Đã lưu vào Gallery!</string>
+    <string name="error_save_image">Lỗi lưu ảnh: %s</string>
+    <string name="hint_current_email">Email hiện tại</string>
+    <string name="hint_new_email">Email mới</string>
+
+    <!-- Batch 2: Additional Strings -->
+    <string name="invalid_qr_code">Mã QR Locket không hợp lệ</string>
+    <string name="search_hint">Tìm theo tên hoặc email</string>
+    <string name="btn_search">Tìm</string>
+    <string name="no_activity_yet">Chưa có hoạt động</string>
+    <string name="save_image_btn">Lưu ảnh</string>
+    <string name="tutorial_welcome">Chào mừng đến với Locket</string>
+    <string name="tutorial_subtitle">Cách đơn giản nhất để kết nối với bạn thân.</string>
+    <string name="tutorial_question">Bạn đã từng sử dụng Locket chưa?</string>
+    <string name="tutorial_new_user">Tôi là người dùng mới</string>
+    <string name="tutorial_existing_user">Tôi đã có tài khoản</string>
+    <string name="time_days_ago">%d ngày</string>
+    <string name="time_hours_ago">%d giờ</string>
+    <string name="time_minutes_ago">%d phút</string>
+    <string name="time_just_now">Vừa xong</string>
+    <string name="dialog_title_name">Tên</string>
+    <string name="dialog_title_phone">Số điện thoại</string>
+    <string name="error_json_gemini">Lỗi JSON Gemini: %s</string>
+    <string name="error_network_gemini">Lỗi mạng Gemini: %s</string>
+    <string name="error_image_download">Không tải được ảnh: %s</string>
+    <string name="default_language">Tiếng Việt (Mặc định)</string>
+    <string name="no_name">Không tên</string>
+    <string name="label_me">Bạn</string>
+    <string name="share_via">Chia sẻ qua</string>
+    
+    <!-- Batch 3: Additional Strings -->
+    <string name="friends_count">%d người bạn</string>
+    <string name="friends_selected_count">%d bạn bè</string>
+    <string name="month_format">%1$s %2$d</string>
+    <string name="done">Xong</string>
+    <string name="error_moderation">Lỗi kiểm duyệt: %s</string>
+    <string name="user_label">Người dùng</string>
+    <string name="messages_header">TIN NHẮN</string>
+    <string name="activity_status">Trạng thái hoạt động</string>
+    <string name="turn_on_activity_status">Bật trạng thái hoạt động</string>
+    <string name="turn_off_activity_status">Tắt trạng thái hoạt động</string>
+    <string name="activity_status_on">Trạng thái hoạt động đã BẬT</string>
+    <string name="activity_status_off">Trạng thái hoạt động đã TẮT</string>
+    
+    <!-- Month Names -->
+    <string name="month_january">Tháng Một</string>
+    <string name="month_february">Tháng Hai</string>
+    <string name="month_march">Tháng Ba</string>
+    <string name="month_april">Tháng Tư</string>
+    <string name="month_may">Tháng Năm</string>
+    <string name="month_june">Tháng Sáu</string>
+    <string name="month_july">Tháng Bảy</string>
+    <string name="month_august">Tháng Tám</string>
+    <string name="month_september">Tháng Chín</string>
+    <string name="month_october">Tháng Mười</string>
+    <string name="month_november">Tháng Mười Một</string>
+    <string name="month_december">Tháng Mười Hai</string>
+    
+    <!-- Month Names Array -->
+    <string-array name="month_names">
+        <item>@string/month_january</item>
+        <item>@string/month_february</item>
+        <item>@string/month_march</item>
+        <item>@string/month_april</item>
+        <item>@string/month_may</item>
+        <item>@string/month_june</item>
+        <item>@string/month_july</item>
+        <item>@string/month_august</item>
+        <item>@string/month_september</item>
+        <item>@string/month_october</item>
+        <item>@string/month_november</item>
+        <item>@string/month_december</item>
+    </string-array>
 </resources>

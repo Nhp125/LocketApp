@@ -251,7 +251,7 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
 
     private void shareLink(String packageName) {
         String currentUserId = FirebaseAuth.getInstance().getCurrentUser().getUid();
-        String link = "locketbase://add_friend?uid=" + currentUserId;
+        String link = "https://locketclone-f84b2.web.app/add-friend/" + currentUserId;
         String message = getString(R.string.share_message) + link;
 
         Intent shareIntent = new Intent(Intent.ACTION_SEND);
@@ -264,10 +264,10 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
                 startActivity(shareIntent);
             } catch (Exception e) {
                 // App not installed, fallback to chooser
-                startActivity(Intent.createChooser(shareIntent, "Chia sẻ qua"));
+                startActivity(Intent.createChooser(shareIntent, getString(R.string.share_via)));
             }
         } else {
-            startActivity(Intent.createChooser(shareIntent, "Chia sẻ qua"));
+            startActivity(Intent.createChooser(shareIntent, getString(R.string.share_via)));
         }
     }
 
@@ -377,7 +377,7 @@ public class FriendsBottomSheet extends BottomSheetDialogFragment {
             // Add "Me" option
             User me = new User();
             me.uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
-            me.displayName = "Bạn";
+            me.displayName = getString(R.string.label_me);
             allFriends.add(me);
         }
 

@@ -207,15 +207,12 @@
     <string name="quick_reply">Быстрый ответ</string>
     <string name="dialog_self_destruct">Исчезающее сообщение</string>
     <string name="language_vietnamese_default">Tiếng Việt (По умолчанию)</string>
-    <string name="send_message_hint">Написать сообщение...</string>
-    <string name="reply_hint">Ответить...</string>
     <string name="error_load_stickers">Ошибка загрузки стикеров</string>
 
     <!-- Phase 4: User Feedback & Deep Localization -->
     <!-- Friend Search -->
     <string name="search_friends_title">Search Friends</string>
     <string name="search_hint_name_email">Search by name or email</string>
-    <string name="btn_search">SEARCH</string>
     <string name="search_results_title">Search Results</string>
     <string name="sent_requests_title">Requests Sent</string>
     <string name="search_bar_hint_home">Find a new friend</string>
@@ -232,7 +229,6 @@
     <!-- AI / Emoji -->
     <string name="ai_analyze_face">Face Analysis</string>
 
-    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
     <string name="error_gemini_json">Gemini JSON Error: %s</string>
     <string name="error_gemini_api">Gemini Error: %s</string>
     <string name="error_gemini_network">Gemini Network Error: %s</string>
@@ -320,4 +316,114 @@
     <string name="tutorial_btn_start">Начать</string>
     <string name="delete_post_confirm_title">Удалить пост</string>
     <string name="delete_post_confirm_message">Вы уверены, что хотите удалить этот пост?</string>
+
+    <!-- Newly Added for Localization -->
+    <string name="please_enter_all_fields">Заполните все поля</string>
+    <string name="user_not_found_relogin">Пользователь не найден, войдите снова.</string>
+    <string name="email_changed_success">Email успешно изменен!</string>
+    <string name="error_update_database">Ошибка базы данных: %s</string>
+    <string name="error_change_email">Ошибка изменения email: %s</string>
+    <string name="wrong_password_or_email">Неверный пароль или email.</string>
+    <string name="account_not_exist">Аккаунт не существует.</string>
+    <string name="error_auth_generic">Ошибка аутентификации: %s</string>
+    <string name="changing_style">Смена стиля...</string>
+    <string name="no_image_to_save">Нет изображения для сохранения!</string>
+    <string name="running_test_mode">Тестовый режим (фиктивные данные)</string>
+    <string name="no_posts_found">Постов не найдено!</string>
+    <string name="tap_to_change_style">Нажмите на изображение для смены стиля!</string>
+    <string name="error_msg_id_not_found_toast">Ошибка: ID сообщения не найден</string>
+    <string name="error_recall_message">Ошибка отмены сообщения</string>
+    <string name="error_send_report">Ошибка отправки жалобы</string>
+    <string name="please_login">Пожалуйста, войдите!</string>
+    <string name="error_load_friends">Ошибка загрузки друзей</string>
+    <string name="settings_saved">Настройки сохранены!</string>
+    <string name="please_enter_content">Введите содержимое!</string>
+    <string name="note_shared">Заметка опубликована!</string>
+    <string name="deleting_account">Удаление аккаунта...</string>
+    <string name="btn_ok">ОК</string>
+    <string name="uploading_avatar">Загрузка аватара...</string>
+    <string name="image_saved_to_library">Сохранено в галерею!</string>
+    <string name="image_saved_to_gallery">Сохранено в Галерею!</string>
+    <string name="error_save_image">Ошибка сохранения: %s</string>
+    <string name="hint_current_email">Текущий email</string>
+    <string name="hint_new_email">Новый email</string>
+    <string name="rewind_you_captured">Вы сняли...</string>
+    <string name="rewind_moments_count">%d Моментов</string>
+    <string name="rewind_friends_important">Друзья были важной\nчастью года</string>
+    <string name="rewind_lockets_count">%d Lockets</string>
+    <string name="rewind_top3_friends">Топ-3 Лучших Друзей</string>
+    <string name="rewind_month_1">Январь</string>
+    <string name="rewind_month_2">Февраль</string>
+    <string name="rewind_month_3">Март</string>
+    <string name="rewind_month_4">Апрель</string>
+    <string name="rewind_month_5">Май</string>
+    <string name="rewind_month_6">Июнь</string>
+    <string name="rewind_month_7">Июль</string>
+    <string name="rewind_month_8">Август</string>
+    <string name="rewind_month_9">Сентябрь</string>
+    <string name="rewind_month_10">Октябрь</string>
+    <string name="rewind_month_11">Ноябрь</string>
+    <string name="rewind_month_12">Декабрь</string>
+    <string name="no_stickers_hint">У вас нет стикеров.\nСоздайте с помощью ИИ!</string>
+    <string name="error_load_prefix">Ошибка загрузки: %s</string>
+    <string name="create_note">Создать заметку</string>
+    <string name="saving_to_cloud">Сохранение в облако...</string>
+
+    <!-- Batch 2: Additional Strings -->
+    <string name="invalid_qr_code">Недействительный QR-код Locket</string>
+    <string name="search_hint">Поиск по имени или email</string>
+    <string name="btn_search">Поиск</string>
+    <string name="no_activity_yet">Пока нет активности</string>
+    <string name="send_message_hint">Отправить сообщение...</string>
+    <string name="save_image_btn">Сохранить изображение</string>
+    <string name="tutorial_welcome">Добро пожаловать в Locket</string>
+    <string name="tutorial_subtitle">Самый простой способ общаться с близкими друзьями.</string>
+    <string name="tutorial_question">Вы уже пользовались Locket?</string>
+    <string name="tutorial_new_user">Я новый пользователь</string>
+    <string name="tutorial_existing_user">У меня уже есть аккаунт</string>
+    <string name="time_days_ago">%d дней</string>
+    <string name="time_hours_ago">%d часов</string>
+    <string name="time_minutes_ago">%d минут</string>
+    <string name="time_just_now">Только что</string>
+    <string name="dialog_title_name">Имя</string>
+    <string name="dialog_title_phone">Номер телефона</string>
+    <string name="error_json_gemini">Ошибка JSON Gemini: %s</string>
+    <string name="error_network_gemini">Сетевая ошибка Gemini: %s</string>
+    <string name="error_face_not_analyzed">Лицо ещё не проанализировано!</string>
+    <string name="error_image_download">Не удалось загрузить изображение: %s</string>
+    <string name="default_language">Вьетнамский (По умолчанию)</string>
+    <string name="no_name">Без имени</string>
+    <string name="label_me">Вы</string>
+
+    <!-- Batch 3 -->
+    <string name="friends_count">%d друзей</string>
+    <string name="friends_selected_count">%d друзей</string>
+    <string name="month_format">%1$s %2$d</string>
+    <string name="done">Готово</string>
+    <string name="error_moderation">Ошибка модерации: %s</string>
+    <string name="user_label">Пользователь</string>
+    <string name="messages_header">СООБЩЕНИЯ</string>
+    <string name="activity_status">Статус активности</string>
+    <string name="turn_on_activity_status">Включить статус активности</string>
+    <string name="turn_off_activity_status">Отключить статус активности</string>
+    <string name="activity_status_on">Статус активности ВКЛ</string>
+    <string name="activity_status_off">Статус активности ВЫКЛ</string>
+    <string name="month_january">Январь</string>
+    <string name="month_february">Февраль</string>
+    <string name="month_march">Март</string>
+    <string name="month_april">Апрель</string>
+    <string name="month_may">Май</string>
+    <string name="month_june">Июнь</string>
+    <string name="month_july">Июль</string>
+    <string name="month_august">Август</string>
+    <string name="month_september">Сентябрь</string>
+    <string name="month_october">Октябрь</string>
+    <string name="month_november">Ноябрь</string>
+    <string name="month_december">Декабрь</string>
+    <string-array name="month_names">
+        <item>@string/month_january</item><item>@string/month_february</item><item>@string/month_march</item>
+        <item>@string/month_april</item><item>@string/month_may</item><item>@string/month_june</item>
+        <item>@string/month_july</item><item>@string/month_august</item><item>@string/month_september</item>
+        <item>@string/month_october</item><item>@string/month_november</item><item>@string/month_december</item>
+    </string-array>
 </resources>

@@ -10,6 +10,8 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.widget.Toast;
 
+import com.example.locketbaseapp.R;
+
 import java.io.IOException;
 import java.io.OutputStream;
 
@@ -32,11 +34,11 @@ public class SaveImageHelper {
                 fos = resolver.openOutputStream(imageUri);
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos);
                 if (fos != null) fos.close();
-                Toast.makeText(context, "Đã lưu ảnh vào thư viện!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, context.getString(R.string.image_saved_to_library), Toast.LENGTH_SHORT).show();
             }
         } catch (IOException e) {
             e.printStackTrace();
-            Toast.makeText(context, "Lỗi lưu ảnh: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, context.getString(R.string.error_save_image, e.getMessage()), Toast.LENGTH_SHORT).show();
         }
     }
 }

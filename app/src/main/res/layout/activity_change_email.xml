@@ -10,28 +10,28 @@
         android:id="@+id/edtCurrentEmail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Email hiện tại"
+        android:hint="@string/hint_current_email"
         android:inputType="textEmailAddress" />
 
     <EditText
         android:id="@+id/edtPassword"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Mật khẩu"
+        android:hint="@string/hint_password"
         android:inputType="textPassword" />
 
     <EditText
         android:id="@+id/edtNewEmail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Email mới"
+        android:hint="@string/hint_new_email"
         android:inputType="textEmailAddress" />
 
     <Button
         android:id="@+id/btnChangeEmail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Đổi Email"
+        android:text="@string/change_email"
         android:padding="10dp"
         android:layout_marginTop="20dp"/>
 

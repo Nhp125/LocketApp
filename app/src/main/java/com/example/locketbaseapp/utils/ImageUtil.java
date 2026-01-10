@@ -12,6 +12,8 @@ import android.provider.MediaStore;
 import android.util.Base64;
 import android.widget.Toast;
 
+import com.example.locketbaseapp.R;
+
 import androidx.exifinterface.media.ExifInterface;
 
 import java.io.ByteArrayOutputStream;
@@ -127,11 +129,11 @@ public class ImageUtil {
                     context.getContentResolver().update(imageUri, contentValues, null, null);
                 }
 
-                Toast.makeText(context, "Đã lưu vào Gallery!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, context.getString(R.string.image_saved_to_gallery), Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
             e.printStackTrace();
-            Toast.makeText(context, "Lỗi lưu ảnh: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, context.getString(R.string.error_save_image, e.getMessage()), Toast.LENGTH_SHORT).show();
         }
     }
 }

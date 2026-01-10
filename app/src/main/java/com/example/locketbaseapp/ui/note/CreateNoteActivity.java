@@ -59,7 +59,7 @@ public class CreateNoteActivity extends AppCompatActivity {
                     public void onSettingsSaved(int mode, int duration) {
                         audienceMode = mode;
                         durationHours = duration;
-                        Toast.makeText(CreateNoteActivity.this, "Đã lưu cài đặt!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(CreateNoteActivity.this, getString(R.string.settings_saved), Toast.LENGTH_SHORT).show();
                     }
 
                     @Override
@@ -135,7 +135,7 @@ public class CreateNoteActivity extends AppCompatActivity {
     private void shareNote() {
         String content = etNoteContent.getText().toString().trim();
         if (content.isEmpty()) {
-            Toast.makeText(this, "Hãy nhập nội dung!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.please_enter_content), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -151,11 +151,11 @@ public class CreateNoteActivity extends AppCompatActivity {
                         "noteVisibleTo", selectedFriendIds
                 )
                 .addOnSuccessListener(aVoid -> {
-                    Toast.makeText(this, "Đã chia sẻ ghi chú!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.note_shared), Toast.LENGTH_SHORT).show();
                     finish();
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Lỗi: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.error_prefix, e.getMessage()), Toast.LENGTH_SHORT).show();
                 });
     }
 }

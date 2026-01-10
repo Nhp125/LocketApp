@@ -206,15 +206,12 @@
     <string name="quick_reply">快速回复</string>
     <string name="dialog_self_destruct">自毁消息</string>
     <string name="language_vietnamese_default">Tiếng Việt (默认)</string>
-    <string name="send_message_hint">发送消息...</string>
-    <string name="reply_hint">回复...</string>
     <string name="error_load_stickers">加载贴纸失败</string>
 
     <!-- Phase 4: User Feedback & Deep Localization -->
     <!-- Friend Search -->
     <string name="search_friends_title">Search Friends</string>
     <string name="search_hint_name_email">Search by name or email</string>
-    <string name="btn_search">SEARCH</string>
     <string name="search_results_title">Search Results</string>
     <string name="sent_requests_title">Requests Sent</string>
     <string name="search_bar_hint_home">Find a new friend</string>
@@ -230,7 +227,6 @@
 
     <!-- AI / Emoji -->
     <string name="ai_analyze_face">Face Analysis</string>
-    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
     <string name="error_gemini_json">Gemini JSON Error: %s</string>
     <string name="error_gemini_api">Gemini Error: %s</string>
     <string name="error_gemini_network">Gemini Network Error: %s</string>
@@ -318,4 +314,113 @@
     <string name="tutorial_btn_start">开始</string>
     <string name="delete_post_confirm_title">删除帖子</string>
     <string name="delete_post_confirm_message">您确定要删除此帖子吗？</string>
+
+    <!-- Newly Added for Localization -->
+    <string name="please_enter_all_fields">请填写所有字段</string>
+    <string name="user_not_found_relogin">找不到用户，请重新登录。</string>
+    <string name="email_changed_success">邮箱修改成功！</string>
+    <string name="error_update_database">数据库错误: %s</string>
+    <string name="error_change_email">更改邮箱错误: %s</string>
+    <string name="wrong_password_or_email">密码或邮箱错误。</string>
+    <string name="account_not_exist">帐户不存在。</string>
+    <string name="error_auth_generic">认证错误: %s</string>
+    <string name="changing_style">正在更换风格...</string>
+    <string name="no_image_to_save">没有可保存的图片！</string>
+    <string name="running_test_mode">正在运行测试模式（假数据）</string>
+    <string name="no_posts_found">未找到帖子！</string>
+    <string name="tap_to_change_style">点击图片更换风格！</string>
+    <string name="error_msg_id_not_found_toast">错误：未找到消息ID</string>
+    <string name="error_recall_message">撤回消息错误</string>
+    <string name="error_send_report">发送举报错误</string>
+    <string name="please_login">请登录！</string>
+    <string name="error_load_friends">加载好友错误</string>
+    <string name="settings_saved">设置已保存！</string>
+    <string name="please_enter_content">请输入内容！</string>
+    <string name="note_shared">便签已分享！</string>
+    <string name="deleting_account">正在删除帐户...</string>
+    <string name="btn_ok">确定</string>
+    <string name="uploading_avatar">正在上传头像...</string>
+    <string name="image_saved_to_library">已保存到相册！</string>
+    <string name="image_saved_to_gallery">已保存到相册！</string>
+    <string name="error_save_image">保存图片错误: %s</string>
+    <string name="hint_current_email">当前邮箱</string>
+    <string name="hint_new_email">新邮箱</string>
+    <string name="rewind_you_captured">你拍摄了...</string>
+    <string name="rewind_moments_count">%d 个瞬间</string>
+    <string name="rewind_friends_important">朋友是\n一年中重要的一部分</string>
+    <string name="rewind_lockets_count">%d Lockets</string>
+    <string name="rewind_top3_friends">Top 3 最好的朋友</string>
+    <string name="rewind_month_1">一月</string>
+    <string name="rewind_month_2">二月</string>
+    <string name="rewind_month_3">三月</string>
+    <string name="rewind_month_4">四月</string>
+    <string name="rewind_month_5">五月</string>
+    <string name="rewind_month_6">六月</string>
+    <string name="rewind_month_7">七月</string>
+    <string name="rewind_month_8">八月</string>
+    <string name="rewind_month_9">九月</string>
+    <string name="rewind_month_10">十月</string>
+    <string name="rewind_month_11">十一月</string>
+    <string name="rewind_month_12">十二月</string>
+    <string name="no_stickers_hint">您没有贴纸。\n用AI创建一个吧！</string>
+    <string name="error_load_prefix">加载错误: %s</string>
+    <string name="create_note">创建便签</string>
+    <string name="saving_to_cloud">正在保存到云端...</string>
+
+    <!-- Batch 2: Additional Strings -->
+    <string name="invalid_qr_code">无效的Locket二维码</string>
+    <string name="search_hint">按名称或邮箱搜索</string>
+    <string name="btn_search">搜索</string>
+    <string name="no_activity_yet">暂无活动</string>
+    <string name="save_image_btn">保存图片</string>
+    <string name="tutorial_welcome">欢迎来到Locket</string>
+    <string name="tutorial_subtitle">与亲密朋友保持联系的最简单方式。</string>
+    <string name="tutorial_question">您之前使用过Locket吗？</string>
+    <string name="tutorial_new_user">我是新用户</string>
+    <string name="tutorial_existing_user">我已经有账户了</string>
+    <string name="time_days_ago">%d天</string>
+    <string name="time_hours_ago">%d小时</string>
+    <string name="time_minutes_ago">%d分钟</string>
+    <string name="time_just_now">刚刚</string>
+    <string name="dialog_title_name">名称</string>
+    <string name="dialog_title_phone">电话号码</string>
+    <string name="error_json_gemini">Gemini JSON错误: %s</string>
+    <string name="error_network_gemini">Gemini网络错误: %s</string>
+    <string name="error_face_not_analyzed">尚未分析面部!</string>
+    <string name="error_image_download">无法下载图片: %s</string>
+    <string name="default_language">越南语 (默认)</string>
+    <string name="no_name">无名</string>
+    <string name="label_me">您</string>
+
+    <!-- Batch 3 -->
+    <string name="friends_count">%d位朋友</string>
+    <string name="friends_selected_count">%d位</string>
+    <string name="month_format">%2$d年%1$s</string>
+    <string name="done">完成</string>
+    <string name="error_moderation">审核错误: %s</string>
+    <string name="user_label">用户</string>
+    <string name="messages_header">消息</string>
+    <string name="activity_status">活动状态</string>
+    <string name="turn_on_activity_status">开启活动状态</string>
+    <string name="turn_off_activity_status">关闭活动状态</string>
+    <string name="activity_status_on">活动状态已开启</string>
+    <string name="activity_status_off">活动状态已关闭</string>
+    <string name="month_january">一月</string>
+    <string name="month_february">二月</string>
+    <string name="month_march">三月</string>
+    <string name="month_april">四月</string>
+    <string name="month_may">五月</string>
+    <string name="month_june">六月</string>
+    <string name="month_july">七月</string>
+    <string name="month_august">八月</string>
+    <string name="month_september">九月</string>
+    <string name="month_october">十月</string>
+    <string name="month_november">十一月</string>
+    <string name="month_december">十二月</string>
+    <string-array name="month_names">
+        <item>@string/month_january</item><item>@string/month_february</item><item>@string/month_march</item>
+        <item>@string/month_april</item><item>@string/month_may</item><item>@string/month_june</item>
+        <item>@string/month_july</item><item>@string/month_august</item><item>@string/month_september</item>
+        <item>@string/month_october</item><item>@string/month_november</item><item>@string/month_december</item>
+    </string-array>
 </resources>

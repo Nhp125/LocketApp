@@ -104,14 +104,23 @@
                     android:host="chat" />
             </intent-filter>
 
-            <!-- Friend Link Deep Link (https://myapp.com/add-friend/UID) -->
-            <intent-filter android:autoVerify="true">
+            <!-- Friend Link Deep Link (https://locketclone-f84b2.web.app/add-friend/UID) -->
+            <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https"
-                    android:host="myapp.com"
+                    android:host="locketclone-f84b2.web.app"
                     android:pathPrefix="/add-friend" />
+            </intent-filter>
+            
+            <!-- Legacy support for locketbase:// scheme -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="locketbase"
+                    android:host="add-friend" />
             </intent-filter>
         </activity>
 
@@ -136,6 +145,7 @@
         <!-- Friends List -->
         <activity
             android:name=".ui.camera.SearchActivity"
+            android:screenOrientation="portrait"
             android:exported="true"/>
 
 

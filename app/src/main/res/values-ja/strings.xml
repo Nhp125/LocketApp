@@ -187,15 +187,12 @@
     <string name="quick_reply">Quick reply</string>
     <string name="dialog_self_destruct">Self-destruct message</string>
     <string name="language_vietnamese_default">Tiếng Việt (Default)</string>
-    <string name="send_message_hint">Send a message...</string>
-    <string name="reply_hint">Reply...</string>
     <string name="error_load_stickers">Failed to load stickers</string>
 
     <!-- Phase 4: User Feedback & Deep Localization -->
     <!-- Friend Search -->
     <string name="search_friends_title">Search Friends</string>
     <string name="search_hint_name_email">Search by name or email</string>
-    <string name="btn_search">SEARCH</string>
     <string name="btn_see_more">See more</string>
 
     <!-- Friend Bottom Sheet -->
@@ -248,7 +245,6 @@
     <!-- AI / Emoji -->
     <string name="ai_analyze_face">Face Analysis</string>
 
-    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
     <string name="error_gemini_json">Gemini JSON Error: %s</string>
     <string name="error_gemini_api">Gemini Error: %s</string>
     <string name="error_gemini_network">Gemini Network Error: %s</string>
@@ -321,4 +317,115 @@
     <string name="tutorial_btn_start">開始</string>
     <string name="delete_post_confirm_title">投稿を削除</string>
     <string name="delete_post_confirm_message">本当にこの投稿を削除しますか？</string>
+
+    <!-- Newly Added for Localization -->
+    <string name="please_enter_all_fields">すべての項目を入力してください</string>
+    <string name="user_not_found_relogin">ユーザーが見つかりません。再度ログインしてください。</string>
+    <string name="email_changed_success">メールアドレスを変更しました！</string>
+    <string name="error_update_database">データベースエラー: %s</string>
+    <string name="error_change_email">メール変更エラー: %s</string>
+    <string name="wrong_password_or_email">パスワードまたはメールアドレスが違います。</string>
+    <string name="account_not_exist">アカウントが存在しません。</string>
+    <string name="error_auth_generic">認証エラー: %s</string>
+    <string name="changing_style">スタイル変更中...</string>
+    <string name="no_image_to_save">保存する画像がありません！</string>
+    <string name="running_test_mode">テストモード実行中（フェイクデータ）</string>
+    <string name="no_posts_found">投稿が見つかりません！</string>
+    <string name="tap_to_change_style">タップしてスタイルを変更！</string>
+    <string name="error_msg_id_not_found_toast">エラー: メッセージIDが見つかりません</string>
+    <string name="error_recall_message">メッセージ取消エラー</string>
+    <string name="error_send_report">報告送信エラー</string>
+    <string name="please_login">ログインしてください！</string>
+    <string name="error_load_friends">友達の読み込みエラー</string>
+    <string name="settings_saved">設定を保存しました！</string>
+    <string name="please_enter_content">内容を入力してください！</string>
+    <string name="note_shared">ノートを共有しました！</string>
+    <string name="deleting_account">アカウント削除中...</string>
+    <string name="btn_ok">OK</string>
+    <string name="uploading_avatar">アバターをアップロード中...</string>
+    <string name="image_saved_to_library">ギャラリーに保存しました！</string>
+    <string name="image_saved_to_gallery">ギャラリーに保存しました！</string>
+    <string name="error_save_image">画像保存エラー: %s</string>
+    <string name="hint_current_email">現在のメールアドレス</string>
+    <string name="hint_new_email">新しいメールアドレス</string>
+    <string name="rewind_you_captured">あなたが撮った...</string>
+    <string name="rewind_moments_count">%d モーメント</string>
+    <string name="rewind_friends_important">友達は\n大切な一年の一部でした</string>
+    <string name="rewind_lockets_count">%d Lockets</string>
+    <string name="rewind_top3_friends">トップ3 親友</string>
+    <string name="rewind_month_1">1月</string>
+    <string name="rewind_month_2">2月</string>
+    <string name="rewind_month_3">3月</string>
+    <string name="rewind_month_4">4月</string>
+    <string name="rewind_month_5">5月</string>
+    <string name="rewind_month_6">6月</string>
+    <string name="rewind_month_7">7月</string>
+    <string name="rewind_month_8">8月</string>
+    <string name="rewind_month_9">9月</string>
+    <string name="rewind_month_10">10月</string>
+    <string name="rewind_month_11">11月</string>
+    <string name="rewind_month_12">12月</string>
+    <string name="no_stickers_hint">スタンプがありません。\nAIで作成してください！</string>
+    <string name="error_load_prefix">読込エラー: %s</string>
+    <string name="create_note">ノート作成</string>
+    <string name="saving_to_cloud">クラウドに保存中...</string>
+
+    <!-- Batch 2: Additional Strings -->
+    <string name="invalid_qr_code">無効なLocket QRコード</string>
+    <string name="search_hint">名前またはメールで検索</string>
+    <string name="btn_search">検索</string>
+    <string name="no_activity_yet">まだ活動がありません</string>
+    <string name="send_message_hint">メッセージを送信...</string>
+    <string name="reply_hint">返信...</string>
+    <string name="save_image_btn">画像を保存</string>
+    <string name="tutorial_welcome">Locketへようこそ</string>
+    <string name="tutorial_subtitle">親しい友人とつながる最も簡単な方法。</string>
+    <string name="tutorial_question">Locketを使ったことがありますか?</string>
+    <string name="tutorial_new_user">新規ユーザーです</string>
+    <string name="tutorial_existing_user">すでにアカウントを持っています</string>
+    <string name="time_days_ago">%d日</string>
+    <string name="time_hours_ago">%d時間</string>
+    <string name="time_minutes_ago">%d分</string>
+    <string name="time_just_now">たった今</string>
+    <string name="dialog_title_name">名前</string>
+    <string name="dialog_title_phone">電話番号</string>
+    <string name="error_json_gemini">Gemini JSONエラー: %s</string>
+    <string name="error_network_gemini">Gemini ネットワークエラー: %s</string>
+    <string name="error_face_not_analyzed">顔がまだ分析されていません!</string>
+    <string name="error_image_download">画像をダウンロードできません: %s</string>
+    <string name="default_language">ベトナム語 (デフォルト)</string>
+    <string name="no_name">名前なし</string>
+    <string name="label_me">あなた</string>
+
+    <!-- Batch 3 -->
+    <string name="friends_count">%d人の友達</string>
+    <string name="friends_selected_count">%d人</string>
+    <string name="month_format">%2$d年%1$s</string>
+    <string name="done">完了</string>
+    <string name="error_moderation">モデレーションエラー: %s</string>
+    <string name="user_label">ユーザー</string>
+    <string name="messages_header">メッセージ</string>
+    <string name="activity_status">アクティビティステータス</string>
+    <string name="turn_on_activity_status">アクティビティステータスをオン</string>
+    <string name="turn_off_activity_status">アクティビティステータスをオフ</string>
+    <string name="activity_status_on">アクティビティステータスはオン</string>
+    <string name="activity_status_off">アクティビティステータスはオフ</string>
+    <string name="month_january">1月</string>
+    <string name="month_february">2月</string>
+    <string name="month_march">3月</string>
+    <string name="month_april">4月</string>
+    <string name="month_may">5月</string>
+    <string name="month_june">6月</string>
+    <string name="month_july">7月</string>
+    <string name="month_august">8月</string>
+    <string name="month_september">9月</string>
+    <string name="month_october">10月</string>
+    <string name="month_november">11月</string>
+    <string name="month_december">12月</string>
+    <string-array name="month_names">
+        <item>@string/month_january</item><item>@string/month_february</item><item>@string/month_march</item>
+        <item>@string/month_april</item><item>@string/month_may</item><item>@string/month_june</item>
+        <item>@string/month_july</item><item>@string/month_august</item><item>@string/month_september</item>
+        <item>@string/month_october</item><item>@string/month_november</item><item>@string/month_december</item>
+    </string-array>
 </resources>

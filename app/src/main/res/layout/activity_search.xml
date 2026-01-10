@@ -41,7 +41,7 @@
 
         <EditText
             android:id="@+id/etQuery"
-            android:hint="Tìm theo tên hoặc email"
+            android:hint="@string/search_hint"
             android:backgroundTint="@color/gray_600"
             android:textColor="@color/white"
             android:layout_weight="1"
@@ -50,7 +50,7 @@
 
         <Button
             android:id="@+id/btnSearch"
-            android:text="Tìm"
+            android:text="@string/btn_search"
             android:layout_marginLeft="8dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -211,7 +211,7 @@
 
                 <TextView
                     android:id="@+id/tvSearchResultsTitle"
-                    android:text="Kết quả tìm kiếm"
+                    android:text="@string/search_results_title"
                     android:textColor="@color/white"
                     android:textStyle="bold"
                     android:textSize="16sp"
@@ -237,7 +237,7 @@
                 android:layout_height="wrap_content">
 
                 <TextView
-                    android:text="Đã gửi yêu cầu"
+                    android:text="@string/sent_requests_title"
                     android:textColor="@color/white"
                     android:textStyle="bold"
                     android:textSize="16sp"

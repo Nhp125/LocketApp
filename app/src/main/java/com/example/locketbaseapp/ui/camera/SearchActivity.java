@@ -137,9 +137,10 @@ public class SearchActivity extends AppCompatActivity {
                 return;
             }
             
-            // Check if it's a link
-            if (q.contains("myapp.com/add-friend/")) {
+            // Check if it's a link (support both old https and new locketbase:// scheme)
+            if (q.contains("add-friend/") || q.contains("add-friend%2F")) {
                 String uid = q.substring(q.lastIndexOf("/") + 1);
+                if (uid.contains("%2F")) uid = uid.substring(uid.lastIndexOf("%2F") + 3);
                 if (!TextUtils.isEmpty(uid)) {
                     // Search directly by UID
                     searchUserByUid(uid);
@@ -166,7 +167,7 @@ public class SearchActivity extends AppCompatActivity {
     
     private String getMyFriendLink() {
         if (currentUser == null) return "";
-        return "https://myapp.com/add-friend/" + currentUser.getUid();
+        return "https://locketclone-f84b2.web.app/add-friend/" + currentUser.getUid();
     }
 
     private void copyLinkToClipboard() {
@@ -259,12 +260,12 @@ public class SearchActivity extends AppCompatActivity {
             String scannedData = result.getContents();
             Log.d(TAG, "Scanned: " + scannedData);
             
-            // Parse URL
-            if (scannedData.contains("myapp.com/add-friend/")) {
+            // Parse URL - support both old https and new locketbase:// scheme
+            if (scannedData.contains("add-friend/") || scannedData.contains("add-friend%2F")) {
                 String uid = scannedData.substring(scannedData.lastIndexOf("/") + 1);
                 searchUserByUid(uid);
             } else {
-                Toast.makeText(this, "Invalid Locket QR", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.invalid_qr_code), Toast.LENGTH_SHORT).show();
             }
         }
     });

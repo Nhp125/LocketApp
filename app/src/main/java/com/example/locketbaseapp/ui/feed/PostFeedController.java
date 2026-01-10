@@ -262,7 +262,7 @@ public class PostFeedController extends AppCompatActivity {
                         loadPosts();
                         checkIncomingReaction();
                     } else {
-                        Toast.makeText(this, "Bài viết không tồn tại", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, getString(R.string.post_not_exist), Toast.LENGTH_SHORT).show();
                         loadPosts();
                     }
                 })
@@ -349,7 +349,7 @@ public class PostFeedController extends AppCompatActivity {
         db.collection("chats").document(chatId).collection("messages")
                 .add(textMessage)
                 .addOnSuccessListener(docRef -> {
-                    Toast.makeText(this, "Đã gửi tin nhắn!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.message_sent_toast), Toast.LENGTH_SHORT).show();
                     hideQuickReplyOverlay();
 
                     java.util.Map<String, Object> chatUpdates = new java.util.HashMap<>();
@@ -362,7 +362,7 @@ public class PostFeedController extends AppCompatActivity {
                     // Send notification for reply to post
                     NotificationHelper.notifyNewMessage(this, otherUserId, chatId, text);
                 })
-                .addOnFailureListener(e -> Toast.makeText(this, "Gửi thất bại", Toast.LENGTH_SHORT).show());
+                .addOnFailureListener(e -> Toast.makeText(this, getString(R.string.send_failed), Toast.LENGTH_SHORT).show());
     }
 
     private void loadPosts() {
@@ -390,7 +390,7 @@ public class PostFeedController extends AppCompatActivity {
             if (error != null) {
                 Log.e(TAG, "Error loading posts", error);
                 if (error.getMessage() != null && error.getMessage().contains("requires an index")) {
-                    Toast.makeText(this, "Missing Index! Check Logcat to create it.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, getString(R.string.missing_index_logcat), Toast.LENGTH_LONG).show();
                 }
                 return;
             }
@@ -654,7 +654,7 @@ public class PostFeedController extends AppCompatActivity {
 
         com.example.locketbaseapp.model.User me = new com.example.locketbaseapp.model.User();
         me.userId = currentUserId;
-        me.displayName = "Bạn";
+        me.displayName = getString(R.string.label_me);
         filterOptions.add(me);
 
         FilterAdapter filterAdapter = new FilterAdapter(filterOptions, (userId, name) -> {
