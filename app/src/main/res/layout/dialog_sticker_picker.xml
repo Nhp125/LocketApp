@@ -38,7 +38,7 @@
         android:id="@+id/tvError"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Không thể tải stickers"
+        android:text="@string/error_load_stickers"
         android:textColor="#FF6B6B"
         android:gravity="center"
         android:padding="32dp"

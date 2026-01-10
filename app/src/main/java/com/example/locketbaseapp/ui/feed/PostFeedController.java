@@ -103,7 +103,7 @@ public class PostFeedController extends AppCompatActivity {
         // Customize header cho History screen
         ImageView ivCenterIcon = findViewById(R.id.ivCenterIcon);
         ivCenterIcon.setImageResource(R.drawable.ic_arrow_down);
-        tvCenterLabel.setText("Mọi người");
+        tvCenterLabel.setText(getString(R.string.audience_everyone));
 
         // Owner UI
         tvNoActivity = findViewById(R.id.tvNoActivity);

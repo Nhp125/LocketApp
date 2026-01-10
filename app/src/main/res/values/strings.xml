@@ -349,4 +349,37 @@
     <string name="my_qr_code">My QR Code</string>
     <string name="share_link_message">Add me on Locket: %s</string>
     <string name="qr_scan_instruction">Align code within frame to scan</string>
+
+    <!-- UI Placeholders (New) -->
+    <string name="message_sent_status">Sent</string>
+    <string name="reactions_title">Reactions</string>
+    <string name="save_image">Save Image</string>
+    <string name="placeholder_username">User</string>
+    <string name="placeholder_thinking">Thinking...</string>
+
+
+    <!-- Rewind Activity -->
+    <string name="rewind_you_captured">You captured...</string>
+    <string name="rewind_moments_count">%d Moments</string>
+    <string name="rewind_friends_important">Friends are an important\npart of the year</string>
+    <string name="rewind_lockets_count">%d Lockets</string>
+    <string name="rewind_top3_friends">Top 3 Best Friends</string>
+    <string name="rewind_month_1">January</string>
+    <string name="rewind_month_2">February</string>
+    <string name="rewind_month_3">March</string>
+    <string name="rewind_month_4">April</string>
+    <string name="rewind_month_5">May</string>
+    <string name="rewind_month_6">June</string>
+    <string name="rewind_month_7">July</string>
+    <string name="rewind_month_8">August</string>
+    <string name="rewind_month_9">September</string>
+    <string name="rewind_month_10">October</string>
+    <string name="rewind_month_11">November</string>
+    <string name="rewind_month_12">December</string>
+
+    <!-- Stickers/Notes -->
+    <string name="no_stickers_hint">You have no stickers yet.\nCreate one with AI!</string>
+    <string name="error_load_prefix">Load error: %s</string>
+    <string name="create_note">Create note</string>
+    <string name="saving_to_cloud">Saving to cloud...</string>
 </resources>

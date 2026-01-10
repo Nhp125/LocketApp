@@ -772,7 +772,7 @@ public class ChatActivity extends AppCompatActivity {
                 progressBar.setVisibility(View.GONE);
 
                 if (stickers.isEmpty()) {
-                    tvError.setText("Bạn chưa có sticker nào.\nHãy tạo bằng AI nhé!");
+                    tvError.setText(getString(R.string.no_stickers_hint));
                     tvError.setVisibility(View.VISIBLE);
                 } else {
                     rvStickers.setVisibility(View.VISIBLE);
@@ -787,7 +787,7 @@ public class ChatActivity extends AppCompatActivity {
             @Override
             public void onError(String error) {
                 progressBar.setVisibility(View.GONE);
-                tvError.setText("Lỗi tải: " + error);
+                tvError.setText(getString(R.string.error_load_prefix, error));
                 tvError.setVisibility(View.VISIBLE);
             }
         });

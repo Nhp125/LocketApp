@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="24dp"
-        android:text="Bạn bè"
+        android:text="@string/friends_sheet_title"
         android:textSize="24sp"
         android:textStyle="bold"
         android:textColor="#FFFFFF" />
@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginStart="12dp"
-            android:text="Thêm một người bạn mới"
+            android:text="@string/search_bar_hint_sheet"
             android:textSize="14sp"
             android:textColor="#B0B0B0" />
     </LinearLayout>
@@ -74,7 +74,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:text="Find friends from other apps"
+            android:text="@string/find_friends_apps_title"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF" />
@@ -108,7 +108,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Messenger"
+                    android:text="@string/app_messenger"
                     android:textSize="12sp"
                     android:textColor="#FFFFFF"/>
             </LinearLayout>
@@ -134,7 +134,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Zalo"
+                    android:text="@string/app_zalo"
                     android:textSize="12sp"
                     android:textColor="#FFFFFF"/>
             </LinearLayout>
@@ -159,7 +159,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Insta"
+                    android:text="@string/app_insta"
                     android:textSize="12sp"
                     android:textColor="#FFFFFF"/>
             </LinearLayout>
@@ -185,7 +185,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Others"
+                    android:text="@string/app_others"
                     android:textSize="12sp"
                     android:textColor="#FFFFFF"/>
             </LinearLayout>
@@ -207,7 +207,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:text="Yêu cầu kết bạn"
+            android:text="@string/section_requests_received"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF" />
@@ -234,7 +234,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:text="Bạn đã gửi"
+            android:text="@string/section_requests_sent"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF" />
@@ -260,7 +260,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:text="Bạn bè của bạn"
+            android:text="@string/section_your_friends"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF" />
@@ -300,7 +300,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_marginEnd="12dp"
-            android:text="Xem thêm"
+            android:text="@string/btn_see_more"
             android:textSize="14sp"
             android:textColor="#BB86FC"
             android:textStyle="bold" />

@@ -106,7 +106,7 @@ public class ChatListAdapter extends RecyclerView.Adapter<ChatListAdapter.ViewHo
         if (chat.lastMessage != null && !chat.lastMessage.isEmpty()) {
             holder.tvLastMessage.setText(chat.lastMessage);
         } else {
-            holder.tvLastMessage.setText("Chưa có tin nhắn");
+            holder.tvLastMessage.setText(context.getString(R.string.no_reply_yet));
         }
         
         // Style based on unread status

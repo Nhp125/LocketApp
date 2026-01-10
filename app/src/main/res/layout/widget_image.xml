@@ -17,7 +17,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center"
-        android:text="No photo yet!"
+        android:text="@string/no_image_yet"
         android:textColor="@color/yellow_accent"
         android:background="#33000000"
         android:visibility="gone" />

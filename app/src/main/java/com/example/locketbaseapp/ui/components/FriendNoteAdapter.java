@@ -54,7 +54,7 @@ public class FriendNoteAdapter extends RecyclerView.Adapter<FriendNoteAdapter.No
 
         // 1. Tên hiển thị
         if (isMe) {
-            holder.tvName.setText("Tạo tin");
+            holder.tvName.setText(context.getString(R.string.create_note));
             // Hiển thị nút "+" nếu là mình
             holder.containerAddNote.setVisibility(View.VISIBLE);
         } else {

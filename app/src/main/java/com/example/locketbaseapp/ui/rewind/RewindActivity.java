@@ -253,8 +253,14 @@ public class RewindActivity extends AppCompatActivity {
         int month = monthKeys.get(currentMonthIndex);
         List<Post> monthPosts = postsByMonth.get(month);
 
-        // Update Text
-        tvTitle.setText(getString(R.string.calendar_month_pattern, month));
+        // Update Text - show month name using localized string resources
+        int[] monthStringIds = {
+            R.string.rewind_month_1, R.string.rewind_month_2, R.string.rewind_month_3,
+            R.string.rewind_month_4, R.string.rewind_month_5, R.string.rewind_month_6,
+            R.string.rewind_month_7, R.string.rewind_month_8, R.string.rewind_month_9,
+            R.string.rewind_month_10, R.string.rewind_month_11, R.string.rewind_month_12
+        };
+        tvTitle.setText(month >= 1 && month <= 12 ? getString(monthStringIds[month - 1]) : getString(R.string.rewind_month_1));
         tvTitle.setVisibility(View.VISIBLE);
         tvTitle.bringToFront();
         
@@ -311,8 +317,8 @@ public class RewindActivity extends AppCompatActivity {
         // Show "You took X lockets" scene
         sceneContainer.setVisibility(View.VISIBLE);
         sceneContainer.setAlpha(0f);
-        tvSceneTextPrimary.setText("Bạn đã chụp...");
-        tvSceneTextSecondary.setText(myPosts.size() + " Khoảnh khắc");
+        tvSceneTextPrimary.setText(getString(R.string.rewind_you_captured));
+        tvSceneTextSecondary.setText(getString(R.string.rewind_moments_count, myPosts.size()));
         
         // Slight delay to let Title vanish
         sceneContainer.animate().alpha(1f).setDuration(500).setStartDelay(300).start();
@@ -343,7 +349,7 @@ public class RewindActivity extends AppCompatActivity {
 
         // Show "Friends were a big part..."
         // Reuse Title, but wait for UserStats to fade
-        tvTitle.setText("Bạn bè là một phần\nquan trọng của năm");
+        tvTitle.setText(getString(R.string.rewind_friends_important));
         tvTitle.setScaleX(0.8f); tvTitle.setScaleY(0.8f);
         tvTitle.setAlpha(0f);
         tvTitle.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(500).setStartDelay(500).start();
@@ -386,7 +392,7 @@ public class RewindActivity extends AppCompatActivity {
         spotlightLayout.setAlpha(0f);
         
         tvBestFriendName.setText(bestie.displayName);
-        tvBestFriendStats.setText(bestie.streak + " Lockets");
+        tvBestFriendStats.setText(getString(R.string.rewind_lockets_count, bestie.streak));
         String url = (bestie.email != null && bestie.email.startsWith("http")) ? bestie.email : "";
         
         if (!url.isEmpty()) {
@@ -406,7 +412,7 @@ public class RewindActivity extends AppCompatActivity {
         spotlightLayout.animate().alpha(0f).setDuration(500).withEndAction(() -> spotlightLayout.setVisibility(View.GONE)).start();
         
         // Show Title High Up
-        tvTitle.setText("Top 3 Bạn Thân");
+        tvTitle.setText(getString(R.string.rewind_top3_friends));
         tvTitle.setTranslationY(-400f); // Move up
         tvTitle.setAlpha(0f);
         tvTitle.animate().alpha(1f).setDuration(500).start();

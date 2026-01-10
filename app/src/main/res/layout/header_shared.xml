@@ -60,7 +60,7 @@
             android:id="@+id/tvCenterLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="0 người bạn"
+            android:text="@string/friends_count_placeholder"
             android:textColor="@color/white"
             android:textSize="14sp"
             android:textStyle="bold" />
