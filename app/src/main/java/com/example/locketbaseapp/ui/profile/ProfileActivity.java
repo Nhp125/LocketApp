@@ -120,10 +120,10 @@ public class ProfileActivity extends AppCompatActivity {
         imgAvatar.setOnClickListener(v -> pickImageWithPermission());
 
         btnChangeNameLayout.setOnClickListener(v ->
-                showInputDialog("Tên", tvNameValue.getText().toString(), this::updateName));
+                showInputDialog(getString(R.string.dialog_title_name), tvNameValue.getText().toString(), this::updateName));
 
         btnChangePhoneLayout.setOnClickListener(v ->
-                showInputDialog("Số điện thoại", tvPhoneValue.getText().toString(), this::updatePhone));
+                showInputDialog(getString(R.string.dialog_title_phone), tvPhoneValue.getText().toString(), this::updatePhone));
 
         btnChangeEmailLayout.setOnClickListener(v -> {
             Intent intent = new Intent(ProfileActivity.this, ChangeEmailActivity.class);
@@ -165,7 +165,7 @@ public class ProfileActivity extends AppCompatActivity {
                     .setPositiveButton(getString(R.string.delete_account), (dialog, which) -> {
 
                         // Hiển thị progress
-                        progressDialog.setMessage("Đang xóa tài khoản...");
+                        progressDialog.setMessage(getString(R.string.deleting_account));
                         progressDialog.show();
 
                         // 1. Xóa dữ liệu trong Firestore
@@ -195,7 +195,7 @@ public class ProfileActivity extends AppCompatActivity {
                                                     new AlertDialog.Builder(ProfileActivity.this)
                                                             .setTitle(getString(R.string.relogin_required))
                                                             .setMessage(err)
-                                                            .setPositiveButton("OK", null)
+                                                            .setPositiveButton(getString(R.string.btn_ok), null)
                                                             .show();
                                                 } else {
                                                     Toast.makeText(ProfileActivity.this, getString(R.string.error_delete_account) + ": " + err, Toast.LENGTH_LONG).show();
@@ -319,7 +319,7 @@ public class ProfileActivity extends AppCompatActivity {
     private void uploadAvatar(Uri imageUri) {
         if (currentUser == null || imageUri == null) return;
 
-        progressDialog.setMessage("Đang upload avatar...");
+        progressDialog.setMessage(getString(R.string.uploading_avatar));
         progressDialog.show();
 
         cloudinaryUploader.uploadAvatar(this, imageUri)
@@ -380,8 +380,8 @@ public class ProfileActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.email))
                 .setView(input)
-                .setPositiveButton("Lưu", (d, w) -> listener.ok(input.getText().toString()))
-                .setNegativeButton("Hủy", null)
+                .setPositiveButton(getString(R.string.save), (d, w) -> listener.ok(input.getText().toString()))
+                .setNegativeButton(getString(R.string.cancel), null)
                 .show();
     }
 

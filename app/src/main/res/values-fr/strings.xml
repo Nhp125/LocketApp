@@ -186,8 +186,6 @@
     <string name="quick_reply">Quick reply</string>
     <string name="dialog_self_destruct">Self-destruct message</string>
     <string name="language_vietnamese_default">Tiếng Việt (Default)</string>
-    <string name="send_message_hint">Send a message...</string>
-    <string name="reply_hint">Reply...</string>
     <string name="error_load_stickers">Failed to load stickers</string>
 
     <!-- Phase 4: User Feedback & Deep Localization -->
@@ -230,7 +228,6 @@
     <string name="option_audience_custom_sub">Choose specific friends</string>
     <string name="option_audience_private_sub">Only you can see this</string>
     <string name="note_cross_post_disclaimer">Your note will also appear on Messenger (simulated).</string>
-    <string name="btn_search">SEARCH</string>
     <string name="search_results_title">Search Results</string>
     <string name="sent_requests_title">Requests Sent</string>
     <string name="search_bar_hint_home">Find a new friend</string>
@@ -247,7 +244,6 @@
     <!-- AI / Emoji -->
     <string name="ai_analyze_face">Face Analysis</string>
 
-    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
     <string name="error_gemini_json">Gemini JSON Error: %s</string>
     <string name="error_gemini_api">Gemini Error: %s</string>
     <string name="error_gemini_network">Gemini Network Error: %s</string>
@@ -320,4 +316,115 @@
     <string name="tutorial_btn_start">Commencer</string>
     <string name="delete_post_confirm_title">Supprimer la publication</string>
     <string name="delete_post_confirm_message">Voulez-vous vraiment supprimer cette publication ?</string>
+
+    <!-- Newly Added for Localization -->
+    <string name="please_enter_all_fields">Veuillez remplir tous les champs</string>
+    <string name="user_not_found_relogin">Utilisateur non trouvé, veuillez vous reconnecter.</string>
+    <string name="email_changed_success">Email modifié avec succès !</string>
+    <string name="error_update_database">Erreur de base de données : %s</string>
+    <string name="error_change_email">Erreur de changement d\'email : %s</string>
+    <string name="wrong_password_or_email">Mot de passe ou email incorrect.</string>
+    <string name="account_not_exist">Le compte n\'existe pas.</string>
+    <string name="error_auth_generic">Erreur d\'authentification : %s</string>
+    <string name="changing_style">Changement de style...</string>
+    <string name="no_image_to_save">Pas d\'image à sauvegarder !</string>
+    <string name="running_test_mode">Mode test actif (Données fictives)</string>
+    <string name="no_posts_found">Aucune publication trouvée !</string>
+    <string name="tap_to_change_style">Touchez l\'image pour changer de style !</string>
+    <string name="error_msg_id_not_found_toast">Erreur : ID de message non trouvé</string>
+    <string name="error_recall_message">Erreur de rappel du message</string>
+    <string name="error_send_report">Erreur d\'envoi du signalement</string>
+    <string name="please_login">Veuillez vous connecter !</string>
+    <string name="error_load_friends">Erreur de chargement des amis</string>
+    <string name="settings_saved">Paramètres enregistrés !</string>
+    <string name="please_enter_content">Veuillez entrer du contenu !</string>
+    <string name="note_shared">Note partagée !</string>
+    <string name="deleting_account">Suppression du compte...</string>
+    <string name="btn_ok">OK</string>
+    <string name="uploading_avatar">Téléchargement de l\'avatar...</string>
+    <string name="image_saved_to_library">Image enregistrée dans la galerie !</string>
+    <string name="image_saved_to_gallery">Enregistré dans la Galerie !</string>
+    <string name="error_save_image">Erreur de sauvegarde : %s</string>
+    <string name="hint_current_email">Email actuel</string>
+    <string name="hint_new_email">Nouvel email</string>
+    <string name="rewind_you_captured">Vous avez capturé...</string>
+    <string name="rewind_moments_count">%d Moments</string>
+    <string name="rewind_friends_important">Les amis étaient une partie\nimportante de l\'année</string>
+    <string name="rewind_lockets_count">%d Lockets</string>
+    <string name="rewind_top3_friends">Top 3 Meilleurs Amis</string>
+    <string name="rewind_month_1">Janvier</string>
+    <string name="rewind_month_2">Février</string>
+    <string name="rewind_month_3">Mars</string>
+    <string name="rewind_month_4">Avril</string>
+    <string name="rewind_month_5">Mai</string>
+    <string name="rewind_month_6">Juin</string>
+    <string name="rewind_month_7">Juillet</string>
+    <string name="rewind_month_8">Août</string>
+    <string name="rewind_month_9">Septembre</string>
+    <string name="rewind_month_10">Octobre</string>
+    <string name="rewind_month_11">Novembre</string>
+    <string name="rewind_month_12">Décembre</string>
+    <string name="no_stickers_hint">Vous n\'avez pas de stickers.\nCréez-en un avec l\'IA !</string>
+    <string name="error_load_prefix">Erreur de chargement : %s</string>
+    <string name="create_note">Créer une note</string>
+    <string name="saving_to_cloud">Enregistrement dans le cloud...</string>
+
+    <!-- Batch 2: Additional Strings -->
+    <string name="invalid_qr_code">Code QR Locket invalide</string>
+    <string name="search_hint">Rechercher par nom ou email</string>
+    <string name="btn_search">Rechercher</string>
+    <string name="no_activity_yet">Aucune activité pour le moment</string>
+    <string name="send_message_hint">Envoyer un message...</string>
+    <string name="reply_hint">Répondre...</string>
+    <string name="save_image_btn">Enregistrer l\'image</string>
+    <string name="tutorial_welcome">Bienvenue sur Locket</string>
+    <string name="tutorial_subtitle">La façon la plus simple de rester connecté avec vos proches.</string>
+    <string name="tutorial_question">Avez-vous déjà utilisé Locket ?</string>
+    <string name="tutorial_new_user">Je suis un nouvel utilisateur</string>
+    <string name="tutorial_existing_user">J\'ai déjà un compte</string>
+    <string name="time_days_ago">%d jours</string>
+    <string name="time_hours_ago">%d heures</string>
+    <string name="time_minutes_ago">%d minutes</string>
+    <string name="time_just_now">À l\'instant</string>
+    <string name="dialog_title_name">Nom</string>
+    <string name="dialog_title_phone">Numéro de téléphone</string>
+    <string name="error_json_gemini">Erreur JSON Gemini : %s</string>
+    <string name="error_network_gemini">Erreur réseau Gemini : %s</string>
+    <string name="error_face_not_analyzed">Visage non analysé !</string>
+    <string name="error_image_download">Impossible de télécharger l\'image : %s</string>
+    <string name="default_language">Vietnamien (Par défaut)</string>
+    <string name="no_name">Sans nom</string>
+    <string name="label_me">Vous</string>
+
+    <!-- Batch 3: Additional Strings -->
+    <string name="friends_count">%d amis</string>
+    <string name="friends_selected_count">%d amis</string>
+    <string name="month_format">%1$s %2$d</string>
+    <string name="done">Terminé</string>
+    <string name="error_moderation">Erreur de modération: %s</string>
+    <string name="user_label">Utilisateur</string>
+    <string name="messages_header">MESSAGES</string>
+    <string name="activity_status">Statut d\'activité</string>
+    <string name="turn_on_activity_status">Activer le statut d\'activité</string>
+    <string name="turn_off_activity_status">Désactiver le statut d\'activité</string>
+    <string name="activity_status_on">Statut d\'activité ACTIVÉ</string>
+    <string name="activity_status_off">Statut d\'activité DÉSACTIVÉ</string>
+    <string name="month_january">Janvier</string>
+    <string name="month_february">Février</string>
+    <string name="month_march">Mars</string>
+    <string name="month_april">Avril</string>
+    <string name="month_may">Mai</string>
+    <string name="month_june">Juin</string>
+    <string name="month_july">Juillet</string>
+    <string name="month_august">Août</string>
+    <string name="month_september">Septembre</string>
+    <string name="month_october">Octobre</string>
+    <string name="month_november">Novembre</string>
+    <string name="month_december">Décembre</string>
+    <string-array name="month_names">
+        <item>@string/month_january</item><item>@string/month_february</item><item>@string/month_march</item>
+        <item>@string/month_april</item><item>@string/month_may</item><item>@string/month_june</item>
+        <item>@string/month_july</item><item>@string/month_august</item><item>@string/month_september</item>
+        <item>@string/month_october</item><item>@string/month_november</item><item>@string/month_december</item>
+    </string-array>
 </resources>

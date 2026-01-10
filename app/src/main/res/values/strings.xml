@@ -208,15 +208,12 @@
     <string name="quick_reply">Quick reply</string>
     <string name="dialog_self_destruct">Self-destruct message</string>
     <string name="language_vietnamese_default">Tiếng Việt (Default)</string>
-    <string name="send_message_hint">Send a message...</string>
-    <string name="reply_hint">Reply...</string>
     <string name="error_load_stickers">Failed to load stickers</string>
     
     <!-- Phase 4: User Feedback & Deep Localization -->
     <!-- Friend Search -->
     <string name="search_friends_title">Search Friends</string>
     <string name="search_hint_name_email">Search by name or email</string>
-    <string name="btn_search">SEARCH</string>
     <string name="search_results_title">Search Results</string>
     <string name="sent_requests_title">Requests Sent</string>
     <string name="search_bar_hint_home">Find a new friend</string>
@@ -233,7 +230,6 @@
     <!-- AI / Emoji -->
     <string name="ai_analyze_face">Face Analysis</string>
     <string name="ai_press_analyze_hint">Press Analyze to start...</string>
-    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
     <string name="error_gemini_json">Gemini JSON Error: %s</string>
     <string name="error_gemini_api">Gemini Error: %s</string>
     <string name="error_gemini_network">Gemini Network Error: %s</string>
@@ -382,4 +378,172 @@
     <string name="error_load_prefix">Load error: %s</string>
     <string name="create_note">Create note</string>
     <string name="saving_to_cloud">Saving to cloud...</string>
+
+    <!-- Localization Batch: Rewind Activity -->
+    <string name="changing_style">Changing style...</string>
+    <string name="no_image_to_save">No image to save!</string>
+    <string name="running_test_mode">Running TEST mode (Fake Data)</string>
+    <string name="no_posts_found">No posts found!</string>
+    <string name="tap_to_change_style">Tap on image to change style!</string>
+
+    <!-- Localization Batch: Change Email -->
+    <string name="hint_current_email">Current email</string>
+    <string name="hint_new_email">New email</string>
+    <string name="please_enter_all_fields">Please enter all fields</string>
+    <string name="user_not_found_relogin">User not found, please login again.</string>
+    <string name="email_changed_success">Email changed successfully!</string>
+    <string name="error_update_database">Error updating database: %s</string>
+    <string name="error_change_email">Error changing email: %s</string>
+    <string name="wrong_password_or_email">Wrong password or email.</string>
+    <string name="account_not_exist">Account does not exist.</string>
+    <string name="error_auth_generic">Authentication error: %s</string>
+
+    <!-- Localization Batch: Create Note -->
+    <string name="settings_saved">Settings saved!</string>
+    <string name="please_enter_content">Please enter content!</string>
+    <string name="note_shared">Note shared!</string>
+
+    <!-- Localization Batch: Feed / Posts -->
+    <string name="error_load_image">Error loading image: %s</string>
+    <string name="post_not_exist">Post does not exist</string>
+    <string name="message_sent_toast">Message sent!</string>
+    <string name="send_failed">Send failed</string>
+    <string name="missing_index_logcat">Missing Index! Check Logcat to create it.</string>
+
+    <!-- Localization Batch: Chat -->
+    <string name="please_login">Please login!</string>
+    <string name="error_load_friends">Error loading friends</string>
+    <string name="error_recall_message">Error recalling message</string>
+    <string name="error_send_report">Error sending report</string>
+    <string name="error_msg_id_not_found_toast">Error: Message ID not found</string>
+
+    <!-- Localization Batch: Profile -->
+    <string name="deleting_account">Deleting account...</string>
+    <string name="uploading_avatar">Uploading avatar...</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_done">Done</string>
+
+    <!-- Localization Batch: Image Utils -->
+    <string name="image_saved_to_gallery">Saved to Gallery!</string>
+    <string name="error_save_image">Error saving image: %s</string>
+    <string name="image_saved_to_library">Image saved to library!</string>
+
+    <!-- Localization Batch: Content Descriptions -->
+    <string name="cd_post_image">Post image</string>
+    <string name="cd_user_avatar">User avatar</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_menu">Menu</string>
+    <string name="cd_send">Send</string>
+    <string name="cd_stickers">Stickers</string>
+    <string name="cd_capture">Capture</string>
+    <string name="cd_gallery">Gallery</string>
+    <string name="cd_cancel">Cancel</string>
+    <string name="cd_switch_camera">Switch camera</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_chat">Chat</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_logo">Logo</string>
+    <string name="cd_icon">Icon</string>
+    <string name="cd_self_destruct">Self-destruct</string>
+    <string name="cd_make_emoji">Make emoji</string>
+    <string name="cd_source_selfie">Source selfie</string>
+    <string name="cd_result_sticker">Result sticker</string>
+    <string name="cd_post">Post</string>
+    <string name="cd_unfriend">Unfriend</string>
+    <string name="cd_report">Report</string>
+    <string name="cd_block">Block</string>
+
+    <!-- Localization Batch: Placeholders -->
+    <string name="streak_fire_emoji">🔥</string>
+    <string name="app_brand_name">Locket</string>
+    <string name="timer_prefix">⏱️ %s</string>
+    <string name="email_info_format">Email: %s</string>
+
+    <!-- Localization Batch 2: Additional Strings -->
+    <string name="invalid_qr_code">Invalid Locket QR code</string>
+    <string name="search_hint">Search by name or email</string>
+    <string name="btn_search">Search</string>
+    <string name="no_activity_yet">No activity yet</string>
+    <string name="send_message_hint">Send a message...</string>
+    <string name="reply_hint">Reply...</string>
+    <string name="save_image_btn">Save Image</string>
+    <string name="active_ago_new">Active %s ago</string>
+    <string name="days_ago_new">%d days</string>
+    <string name="hours_ago_new">%d hours</string>
+    <string name="minutes_ago_new">%d minutes</string>
+    <string name="just_now_new">Just now</string>
+    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
+    
+    <!-- Tutorial Screen -->
+    <string name="tutorial_welcome">Welcome to Locket</string>
+    <string name="tutorial_subtitle">The simplest way to connect with close friends.</string>
+    <string name="tutorial_question">Have you used Locket before?</string>
+    <string name="tutorial_new_user">I am a new user</string>
+    <string name="tutorial_existing_user">I already have an account</string>
+    
+    <!-- Time Ago Format -->
+    <string name="time_days_ago">%d days</string>
+    <string name="time_hours_ago">%d hours</string>
+    <string name="time_minutes_ago">%d minutes</string>
+    <string name="time_just_now">Just now</string>
+    
+    <!-- Dialog Titles -->
+    <string name="dialog_title_name">Name</string>
+    <string name="dialog_title_phone">Phone number</string>
+    
+    <!-- EmojiManager Errors -->
+    <string name="error_json_gemini">Gemini JSON Error: %s</string>
+    <string name="error_network_gemini">Gemini Network Error: %s</string>
+    <string name="error_image_download">Could not download image: %s</string>
+    
+    <!-- Placeholder/Default Values -->
+    <string name="default_language">Vietnamese (Default)</string>
+    <string name="no_name">No name</string>
+    <string name="label_me">You</string>
+    <string name="share_via">Share via</string>
+    
+    <!-- Additional Localization Batch 3 -->
+    <string name="friends_count">%d friends</string>
+    <string name="friends_selected_count">%d friends</string>
+    <string name="month_format">%1$s %2$d</string>
+    <string name="done">Done</string>
+    <string name="error_moderation">Moderation error: %s</string>
+    <string name="user_label">User</string>
+    <string name="messages_header">MESSAGES</string>
+    <string name="activity_status">Activity Status</string>
+    <string name="turn_on_activity_status">Turn on activity status</string>
+    <string name="turn_off_activity_status">Turn off activity status</string>
+    <string name="activity_status_on">Activity status is ON</string>
+    <string name="activity_status_off">Activity status is OFF</string>
+    
+    <!-- Month Names -->
+    <string name="month_january">January</string>
+    <string name="month_february">February</string>
+    <string name="month_march">March</string>
+    <string name="month_april">April</string>
+    <string name="month_may">May</string>
+    <string name="month_june">June</string>
+    <string name="month_july">July</string>
+    <string name="month_august">August</string>
+    <string name="month_september">September</string>
+    <string name="month_october">October</string>
+    <string name="month_november">November</string>
+    <string name="month_december">December</string>
+    
+    <!-- Month Names Array -->
+    <string-array name="month_names">
+        <item>@string/month_january</item>
+        <item>@string/month_february</item>
+        <item>@string/month_march</item>
+        <item>@string/month_april</item>
+        <item>@string/month_may</item>
+        <item>@string/month_june</item>
+        <item>@string/month_july</item>
+        <item>@string/month_august</item>
+        <item>@string/month_september</item>
+        <item>@string/month_october</item>
+        <item>@string/month_november</item>
+        <item>@string/month_december</item>
+    </string-array>
 </resources>

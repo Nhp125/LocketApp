@@ -17,7 +17,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Chào mừng đến với Locket"
+        android:text="@string/tutorial_welcome"
         android:textColor="#FFFFFF"
         android:textSize="24sp"
         android:textStyle="bold"
@@ -27,7 +27,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Cách đơn giản nhất để kết nối với bạn thân."
+        android:text="@string/tutorial_subtitle"
         android:textColor="#AAAAAA"
         android:textSize="16sp"
         android:gravity="center"
@@ -36,7 +36,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Bạn đã từng sử dụng Locket chưa?"
+        android:text="@string/tutorial_question"
         android:textColor="#FFFFFF"
         android:textSize="18sp"
         android:layout_marginBottom="24dp" />
@@ -45,7 +45,7 @@
         android:id="@+id/btnFirstTime"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:text="Tôi là người dùng mới"
+        android:text="@string/tutorial_new_user"
         android:backgroundTint="#FFD700"
         android:textColor="#000000"
         android:textStyle="bold"
@@ -55,7 +55,7 @@
         android:id="@+id/btnAlreadyUsed"
         android:layout_width="match_parent"
         android:layout_height="60dp"
-        android:text="Tôi đã có tài khoản"
+        android:text="@string/tutorial_existing_user"
         android:backgroundTint="#333333"
         android:textColor="#FFFFFF"
         android:textStyle="bold" />

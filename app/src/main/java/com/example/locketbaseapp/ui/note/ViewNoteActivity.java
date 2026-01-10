@@ -61,9 +61,9 @@ public class ViewNoteActivity extends AppCompatActivity {
         long hours = minutes / 60;
         long days = hours / 24;
 
-        if (days > 0) return days + " ngày";
-        if (hours > 0) return hours + " giờ";
-        if (minutes > 0) return minutes + " phút";
-        return "Vừa xong";
+        if (days > 0) return getString(R.string.time_days_ago, days);
+        if (hours > 0) return getString(R.string.time_hours_ago, hours);
+        if (minutes > 0) return getString(R.string.time_minutes_ago, minutes);
+        return getString(R.string.time_just_now);
     }
 }

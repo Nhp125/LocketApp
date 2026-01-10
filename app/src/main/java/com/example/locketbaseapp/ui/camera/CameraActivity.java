@@ -604,7 +604,7 @@ public class CameraActivity extends AppCompatActivity {
                     Log.e("LocketContentCheck", "Error checking content: " + e.getMessage());
 
                     runOnUiThread(() -> {
-                        Toast.makeText(this, "Lỗi kiểm duyệt: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, getString(R.string.error_moderation, e.getMessage()), Toast.LENGTH_LONG).show();
                         btnPost.setEnabled(true);
                     });
                 }
@@ -688,7 +688,7 @@ public class CameraActivity extends AppCompatActivity {
                 .addOnSuccessListener(documentSnapshot -> {
                     if (documentSnapshot.exists()) {
                         User user = documentSnapshot.toObject(User.class);
-                        String name = user != null && user.displayName != null ? user.displayName : "Người dùng";
+                        String name = user != null && user.displayName != null ? user.displayName : getString(R.string.user_label);
 
                         new androidx.appcompat.app.AlertDialog.Builder(this)
                                 .setTitle(getString(R.string.connect))
@@ -728,7 +728,7 @@ public class CameraActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     int count = queryDocumentSnapshots.size();
-                    tvCenterLabel.setText(count + " người bạn");
+                    tvCenterLabel.setText(getString(R.string.friends_count, count));
                 });
     }
 
@@ -1104,9 +1104,9 @@ public class CameraActivity extends AppCompatActivity {
                         selectedFriendIds.remove(id);
                     }
                 })
-                .setPositiveButton("Xong", (dialog, which) -> {
+                .setPositiveButton(getString(R.string.done), (dialog, which) -> {
                     if (selectedFriendIds.isEmpty()) btnAudience.setText(getString(R.string.all));
-                    else btnAudience.setText(selectedFriendIds.size() + " bạn bè");
+                    else btnAudience.setText(getString(R.string.friends_selected_count, selectedFriendIds.size()));
                 })
                 .show();
         });

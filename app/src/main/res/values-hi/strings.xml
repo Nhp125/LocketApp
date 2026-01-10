@@ -204,7 +204,6 @@
     <!-- Friend Search -->
     <string name="search_friends_title">Search Friends</string>
     <string name="search_hint_name_email">Search by name or email</string>
-    <string name="btn_search">SEARCH</string>
     <string name="search_results_title">Search Results</string>
     <string name="sent_requests_title">Requests Sent</string>
     <string name="search_bar_hint_home">Find a new friend</string>
@@ -221,7 +220,6 @@
     <!-- AI / Emoji -->
     <string name="ai_analyze_face">Face Analysis</string>
 
-    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
     <string name="error_gemini_json">Gemini JSON Error: %s</string>
     <string name="error_gemini_api">Gemini Error: %s</string>
     <string name="error_gemini_network">Gemini Network Error: %s</string>
@@ -309,4 +307,115 @@
     <string name="tutorial_btn_start">शुरू करें</string>
     <string name="delete_post_confirm_title">पोस्ट हटाएं</string>
     <string name="delete_post_confirm_message">क्या आप वाकई इस पोस्ट को हटाना चाहते हैं?</string>
+
+    <!-- Newly Added for Localization -->
+    <string name="please_enter_all_fields">कृपया सभी फ़ील्ड भरें</string>
+    <string name="user_not_found_relogin">उपयोगकर्ता नहीं मिला, कृपया फिर से लॉगिन करें।</string>
+    <string name="email_changed_success">ईमेल बदलाव सफल!</string>
+    <string name="error_update_database">डेटाबेस त्रुटि: %s</string>
+    <string name="error_change_email">ईमेल बदलने में त्रुटि: %s</string>
+    <string name="wrong_password_or_email">गलत पासवर्ड या ईमेल।</string>
+    <string name="account_not_exist">खाता मौजूद नहीं है।</string>
+    <string name="error_auth_generic">प्रमाणीकरण त्रुटि: %s</string>
+    <string name="changing_style">शैली बदल रहा है...</string>
+    <string name="no_image_to_save">सहेजने के लिए कोई छवि नहीं!</string>
+    <string name="running_test_mode">परीक्षण मोड चल रहा है (नकली डेटा)</string>
+    <string name="no_posts_found">कोई पोस्ट नहीं मिला!</string>
+    <string name="tap_to_change_style">शैली बदलने के लिए छवि पर टैप करें!</string>
+    <string name="error_msg_id_not_found_toast">त्रुटि: संदेश आईडी नहीं मिली</string>
+    <string name="error_recall_message">संदेश वापस लेने में त्रुटि</string>
+    <string name="error_send_report">रिपोर्ट भेजने में त्रुटि</string>
+    <string name="please_login">कृपया लॉगिन करें!</string>
+    <string name="error_load_friends">मित्रों को लोड करने में त्रुटि</string>
+    <string name="settings_saved">सेटिंग्स सहेजी गईं!</string>
+    <string name="please_enter_content">कृपया सामग्री दर्ज करें!</string>
+    <string name="note_shared">नोट साझा किया गया!</string>
+    <string name="deleting_account">खाता हटाया जा रहा है...</string>
+    <string name="btn_ok">ठीक है</string>
+    <string name="uploading_avatar">अवतार अपलोड हो रहा है...</string>
+    <string name="image_saved_to_library">गैलरी में सहेजा गया!</string>
+    <string name="image_saved_to_gallery">गैलरी में सहेजा!</string>
+    <string name="error_save_image">छवि सहेजने में त्रुटि: %s</string>
+    <string name="hint_current_email">वर्तमान ईमेल</string>
+    <string name="hint_new_email">नया ईमेल</string>
+    <string name="rewind_you_captured">आपने कैप्चर किया...</string>
+    <string name="rewind_moments_count">%d पल</string>
+    <string name="rewind_friends_important">मित्र वर्ष का\nएक महत्वपूर्ण हिस्सा थे</string>
+    <string name="rewind_lockets_count">%d Lockets</string>
+    <string name="rewind_top3_friends">शीर्ष 3 सबसे अच्छे दोस्त</string>
+    <string name="rewind_month_1">जनवरी</string>
+    <string name="rewind_month_2">फ़रवरी</string>
+    <string name="rewind_month_3">मार्च</string>
+    <string name="rewind_month_4">अप्रैल</string>
+    <string name="rewind_month_5">मई</string>
+    <string name="rewind_month_6">जून</string>
+    <string name="rewind_month_7">जुलाई</string>
+    <string name="rewind_month_8">अगस्त</string>
+    <string name="rewind_month_9">सितंबर</string>
+    <string name="rewind_month_10">अक्तूबर</string>
+    <string name="rewind_month_11">नवंबर</string>
+    <string name="rewind_month_12">दिसंबर</string>
+    <string name="no_stickers_hint">आपके पास स्टिकर नहीं हैं।\nAI से बनाएं!</string>
+    <string name="error_load_prefix">लोड त्रुटि: %s</string>
+    <string name="create_note">नोट बनाएं</string>
+    <string name="saving_to_cloud">क्लाउड में सहेजा जा रहा है...</string>
+
+    <!-- Batch 2: Additional Strings -->
+    <string name="invalid_qr_code">अमान्य Locket QR कोड</string>
+    <string name="search_hint">नाम या ईमेल से खोजें</string>
+    <string name="btn_search">खोजें</string>
+    <string name="no_activity_yet">अभी तक कोई गतिविधि नहीं</string>
+    <string name="send_message_hint">संदेश भेजें...</string>
+    <string name="reply_hint">जवाब दें...</string>
+    <string name="save_image_btn">छवि सहेजें</string>
+    <string name="tutorial_welcome">Locket में आपका स्वागत है</string>
+    <string name="tutorial_subtitle">करीबी दोस्तों से जुड़ने का सबसे आसान तरीका।</string>
+    <string name="tutorial_question">क्या आपने पहले Locket का उपयोग किया है?</string>
+    <string name="tutorial_new_user">मैं एक नया उपयोगकर्ता हूं</string>
+    <string name="tutorial_existing_user">मेरे पास पहले से खाता है</string>
+    <string name="time_days_ago">%d दिन</string>
+    <string name="time_hours_ago">%d घंटे</string>
+    <string name="time_minutes_ago">%d मिनट</string>
+    <string name="time_just_now">अभी</string>
+    <string name="dialog_title_name">नाम</string>
+    <string name="dialog_title_phone">फ़ोन नंबर</string>
+    <string name="error_json_gemini">Gemini JSON त्रुटि: %s</string>
+    <string name="error_network_gemini">Gemini नेटवर्क त्रुटि: %s</string>
+    <string name="error_face_not_analyzed">चेहरा अभी तक विश्लेषित नहीं!</string>
+    <string name="error_image_download">छवि डाउनलोड नहीं हो सकी: %s</string>
+    <string name="default_language">वियतनामी (डिफ़ॉल्ट)</string>
+    <string name="no_name">कोई नाम नहीं</string>
+    <string name="label_me">आप</string>
+
+    <!-- Batch 3 -->
+    <string name="friends_count">%d मतर</string>
+    <string name="friends_selected_count">%d मित्र</string>
+    <string name="month_format">%1$s %2$d</string>
+    <string name="done">संपन्न</string>
+    <string name="error_moderation">मॉडरेशन त्रुटि: %s</string>
+    <string name="user_label">उपयोगकर्ता</string>
+    <string name="messages_header">संदेश</string>
+    <string name="activity_status">गतवध सथत</string>
+    <string name="turn_on_activity_status">गतवध सथत चल कर</string>
+    <string name="turn_off_activity_status">गतवध सथत बद कर</string>
+    <string name="activity_status_on">गतवध सथत चल</string>
+    <string name="activity_status_off">गतवध सथत बद</string>
+    <string name="month_january">जनवर</string>
+    <string name="month_february">फरवर</string>
+    <string name="month_march">मरच</string>
+    <string name="month_april">अपरल</string>
+    <string name="month_may">मई</string>
+    <string name="month_june">जन</string>
+    <string name="month_july">जुलाई</string>
+    <string name="month_august">अगसत</string>
+    <string name="month_september">सतबर</string>
+    <string name="month_october">अकटबर</string>
+    <string name="month_november">नवबर</string>
+    <string name="month_december">दसबर</string>
+    <string-array name="month_names">
+        <item>@string/month_january</item><item>@string/month_february</item><item>@string/month_march</item>
+        <item>@string/month_april</item><item>@string/month_may</item><item>@string/month_june</item>
+        <item>@string/month_july</item><item>@string/month_august</item><item>@string/month_september</item>
+        <item>@string/month_october</item><item>@string/month_november</item><item>@string/month_december</item>
+    </string-array>
 </resources>

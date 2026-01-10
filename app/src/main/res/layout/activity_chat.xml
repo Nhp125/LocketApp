@@ -117,7 +117,7 @@
             android:layout_weight="1"
             android:layout_marginHorizontal="8dp"
             android:background="@drawable/bg_input_message"
-            android:hint="Gửi tin nhắn..."
+            android:hint="@string/send_message_hint"
             android:textColorHint="#666666"
             android:textColor="#FFFFFF"
             android:padding="12dp"

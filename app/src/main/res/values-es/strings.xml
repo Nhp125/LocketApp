@@ -204,7 +204,6 @@
     <!-- Friend Search -->
     <string name="search_friends_title">Search Friends</string>
     <string name="search_hint_name_email">Search by name or email</string>
-    <string name="btn_search">SEARCH</string>
     <string name="search_results_title">Search Results</string>
     <string name="sent_requests_title">Requests Sent</string>
     <string name="search_bar_hint_home">Find a new friend</string>
@@ -221,7 +220,6 @@
     <!-- AI / Emoji -->
     <string name="ai_analyze_face">Face Analysis</string>
 
-    <string name="error_face_not_analyzed">Face not analyzed yet!</string>
     <string name="error_gemini_json">Gemini JSON Error: %s</string>
     <string name="error_gemini_api">Gemini Error: %s</string>
     <string name="error_gemini_network">Gemini Network Error: %s</string>
@@ -309,4 +307,115 @@
     <string name="tutorial_btn_start">Empezar</string>
     <string name="delete_post_confirm_title">Eliminar publicación</string>
     <string name="delete_post_confirm_message">¿Estás seguro de que quieres eliminar esta publicación?</string>
+
+    <!-- Newly Added for Localization -->
+    <string name="please_enter_all_fields">Por favor complete todos los campos</string>
+    <string name="user_not_found_relogin">Usuario no encontrado, por favor inicie sesión de nuevo.</string>
+    <string name="email_changed_success">¡Email cambiado con éxito!</string>
+    <string name="error_update_database">Error de base de datos: %s</string>
+    <string name="error_change_email">Error al cambiar email: %s</string>
+    <string name="wrong_password_or_email">Contraseña o email incorrectos.</string>
+    <string name="account_not_exist">La cuenta no existe.</string>
+    <string name="error_auth_generic">Error de autenticación: %s</string>
+    <string name="changing_style">Cambiando estilo...</string>
+    <string name="no_image_to_save">¡No hay imagen para guardar!</string>
+    <string name="running_test_mode">Modo de prueba activo (Datos falsos)</string>
+    <string name="no_posts_found">¡No se encontraron publicaciones!</string>
+    <string name="tap_to_change_style">¡Toca la imagen para cambiar el estilo!</string>
+    <string name="error_msg_id_not_found_toast">Error: ID de mensaje no encontrado</string>
+    <string name="error_recall_message">Error al anular mensaje</string>
+    <string name="error_send_report">Error al enviar reporte</string>
+    <string name="please_login">¡Por favor inicie sesión!</string>
+    <string name="error_load_friends">Error al cargar amigos</string>
+    <string name="settings_saved">¡Configuración guardada!</string>
+    <string name="please_enter_content">¡Por favor ingrese contenido!</string>
+    <string name="note_shared">¡Nota compartida!</string>
+    <string name="deleting_account">Eliminando cuenta...</string>
+    <string name="btn_ok">OK</string>
+    <string name="uploading_avatar">Subiendo avatar...</string>
+    <string name="image_saved_to_library">¡Imagen guardada en la galería!</string>
+    <string name="image_saved_to_gallery">¡Guardado en Galería!</string>
+    <string name="error_save_image">Error al guardar imagen: %s</string>
+    <string name="hint_current_email">Email actual</string>
+    <string name="hint_new_email">Nuevo email</string>
+    <string name="rewind_you_captured">Capturaste...</string>
+    <string name="rewind_moments_count">%d Momentos</string>
+    <string name="rewind_friends_important">Los amigos fueron una parte\nimportante del año</string>
+    <string name="rewind_lockets_count">%d Lockets</string>
+    <string name="rewind_top3_friends">Top 3 Mejores Amigos</string>
+    <string name="rewind_month_1">Enero</string>
+    <string name="rewind_month_2">Febrero</string>
+    <string name="rewind_month_3">Marzo</string>
+    <string name="rewind_month_4">Abril</string>
+    <string name="rewind_month_5">Mayo</string>
+    <string name="rewind_month_6">Junio</string>
+    <string name="rewind_month_7">Julio</string>
+    <string name="rewind_month_8">Agosto</string>
+    <string name="rewind_month_9">Septiembre</string>
+    <string name="rewind_month_10">Octubre</string>
+    <string name="rewind_month_11">Noviembre</string>
+    <string name="rewind_month_12">Diciembre</string>
+    <string name="no_stickers_hint">No tienes stickers.\n¡Crea uno con IA!</string>
+    <string name="error_load_prefix">Error de carga: %s</string>
+    <string name="create_note">Crear nota</string>
+    <string name="saving_to_cloud">Guardando en la nube...</string>
+
+    <!-- Batch 2: Additional Strings -->
+    <string name="invalid_qr_code">Código QR de Locket inválido</string>
+    <string name="search_hint">Buscar por nombre o email</string>
+    <string name="btn_search">Buscar</string>
+    <string name="no_activity_yet">Sin actividad aún</string>
+    <string name="send_message_hint">Enviar mensaje...</string>
+    <string name="reply_hint">Responder...</string>
+    <string name="save_image_btn">Guardar imagen</string>
+    <string name="tutorial_welcome">Bienvenido a Locket</string>
+    <string name="tutorial_subtitle">La forma más sencilla de conectar con amigos cercanos.</string>
+    <string name="tutorial_question">¿Has usado Locket antes?</string>
+    <string name="tutorial_new_user">Soy un nuevo usuario</string>
+    <string name="tutorial_existing_user">Ya tengo una cuenta</string>
+    <string name="time_days_ago">%d días</string>
+    <string name="time_hours_ago">%d horas</string>
+    <string name="time_minutes_ago">%d minutos</string>
+    <string name="time_just_now">Justo ahora</string>
+    <string name="dialog_title_name">Nombre</string>
+    <string name="dialog_title_phone">Número de teléfono</string>
+    <string name="error_json_gemini">Error JSON de Gemini: %s</string>
+    <string name="error_network_gemini">Error de red de Gemini: %s</string>
+    <string name="error_face_not_analyzed">¡Rostro no analizado aún!</string>
+    <string name="error_image_download">No se pudo descargar la imagen: %s</string>
+    <string name="default_language">Vietnamita (Predeterminado)</string>
+    <string name="no_name">Sin nombre</string>
+    <string name="label_me">Tú</string>
+
+    <!-- Batch 3 -->
+    <string name="friends_count">%d amigos</string>
+    <string name="friends_selected_count">%d amigos</string>
+    <string name="month_format">%1$s %2$d</string>
+    <string name="done">Listo</string>
+    <string name="error_moderation">Error de moderación: %s</string>
+    <string name="user_label">Usuario</string>
+    <string name="messages_header">MENSAJES</string>
+    <string name="activity_status">Estado de actividad</string>
+    <string name="turn_on_activity_status">Activar estado de actividad</string>
+    <string name="turn_off_activity_status">Desactivar estado de actividad</string>
+    <string name="activity_status_on">Estado de actividad ACTIVADO</string>
+    <string name="activity_status_off">Estado de actividad DESACTIVADO</string>
+    <string name="month_january">Enero</string>
+    <string name="month_february">Febrero</string>
+    <string name="month_march">Marzo</string>
+    <string name="month_april">Abril</string>
+    <string name="month_may">Mayo</string>
+    <string name="month_june">Junio</string>
+    <string name="month_july">Julio</string>
+    <string name="month_august">Agosto</string>
+    <string name="month_september">Septiembre</string>
+    <string name="month_october">Octubre</string>
+    <string name="month_november">Noviembre</string>
+    <string name="month_december">Diciembre</string>
+    <string-array name="month_names">
+        <item>@string/month_january</item><item>@string/month_february</item><item>@string/month_march</item>
+        <item>@string/month_april</item><item>@string/month_may</item><item>@string/month_june</item>
+        <item>@string/month_july</item><item>@string/month_august</item><item>@string/month_september</item>
+        <item>@string/month_october</item><item>@string/month_november</item><item>@string/month_december</item>
+    </string-array>
 </resources>

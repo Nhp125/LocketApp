@@ -163,29 +163,33 @@ public class MainActivity extends AppCompatActivity {
         if (sourceIntent != null && Intent.ACTION_VIEW.equals(sourceIntent.getAction())) {
             android.net.Uri data = sourceIntent.getData();
             if (data != null) {
-                // Existing scheme: locketbase://add_friend?uid=...
-                if ("add_friend".equals(data.getHost())) {
-                    String friendUid = data.getQueryParameter("uid");
-                    if (friendUid != null) {
-                        intent.putExtra("ADD_FRIEND_UID", friendUid);
+                String scheme = data.getScheme();
+                String host = data.getHost();
+                
+                // New HTTPS scheme: https://locketclone-f84b2.web.app/add-friend/{uid}
+                if (("https".equals(scheme) || "http".equals(scheme)) && "locketclone-f84b2.web.app".equals(host)) {
+                    String path = data.getPath();
+                    if (path != null && path.startsWith("/add-friend/")) {
+                        String friendUid = path.replace("/add-friend/", "");
+                        if (!friendUid.isEmpty()) {
+                            intent.putExtra("ADD_FRIEND_UID", friendUid);
+                        }
                     }
                 }
-                // New scheme: https://myapp.com/add-friend/{uid}
-                else if ("myapp.com".equals(data.getHost()) && "/add-friend".equals(data.getPath())) {
-                     // Path is exactly /add-friend, check if there is a next segment or query param?
-                     // Actually pathPrefix was /add-friend.
-                     // Expected format: https://myapp.com/add-friend/USER_UID
-                     java.util.List<String> segments = data.getPathSegments();
-                     if (segments.size() >= 2 && "add-friend".equals(segments.get(0))) {
-                         String friendUid = segments.get(1);
-                         intent.putExtra("ADD_FRIEND_UID", friendUid);
-                     }
+                // Custom scheme: locketbase://add-friend/{uid}
+                else if ("locketbase".equals(scheme) && "add-friend".equals(host)) {
+                    java.util.List<String> segments = data.getPathSegments();
+                    if (segments != null && !segments.isEmpty()) {
+                        String friendUid = segments.get(0);
+                        if (friendUid != null && !friendUid.isEmpty()) {
+                            intent.putExtra("ADD_FRIEND_UID", friendUid);
+                        }
+                    }
                 }
-                // Also handle pathPrefix matching if the path is slightly different, but segments check is robust.
-                else if ("myapp.com".equals(data.getHost()) && data.getPath() != null && data.getPath().startsWith("/add-friend/")) {
-                    String path = data.getPath();
-                    String friendUid = path.substring("/add-friend/".length());
-                    if (!friendUid.isEmpty()) {
+                // Legacy scheme: locketbase://add_friend?uid=...
+                else if ("locketbase".equals(scheme) && "add_friend".equals(host)) {
+                    String friendUid = data.getQueryParameter("uid");
+                    if (friendUid != null) {
                         intent.putExtra("ADD_FRIEND_UID", friendUid);
                     }
                 }

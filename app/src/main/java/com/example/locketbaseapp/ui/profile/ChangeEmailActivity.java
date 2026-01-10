@@ -48,12 +48,12 @@ public class ChangeEmailActivity extends AppCompatActivity {
         String newEmail = edtNewEmail.getText().toString().trim();
 
         if (currentEmail.isEmpty() || password.isEmpty() || newEmail.isEmpty()) {
-            Toast.makeText(this, "Hãy nhập đầy đủ thông tin", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.please_enter_all_fields), Toast.LENGTH_SHORT).show();
             return;
         }
 
         if (user == null) {
-            Toast.makeText(this, "Không tìm thấy người dùng, vui lòng đăng nhập lại.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, getString(R.string.user_not_found_relogin), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -71,27 +71,24 @@ public class ChangeEmailActivity extends AppCompatActivity {
                                         .document(user.getUid())
                                         .update("email", newEmail)
                                         .addOnSuccessListener(aVoid2 -> {
-                                            Toast.makeText(this, "Đổi email thành công!", Toast.LENGTH_SHORT).show();
-                                            finish(); // Quay về màn hình trước đó
+                                            Toast.makeText(this, getString(R.string.email_changed_success), Toast.LENGTH_SHORT).show();
+                                            finish();
                                         })
                                         .addOnFailureListener(e -> {
-                                            // SỬA LỖI: Hiển thị lỗi cụ thể khi cập nhật Firestore
-                                            Toast.makeText(this, "Lỗi cập nhật CSDL: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                                            Toast.makeText(this, getString(R.string.error_update_database, e.getMessage()), Toast.LENGTH_LONG).show();
                                         });
                             })
                             .addOnFailureListener(e -> {
-                                // SỬA LỖI: Hiển thị lỗi cụ thể khi đổi email
-                                Toast.makeText(this, "Lỗi đổi email: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                                Toast.makeText(this, getString(R.string.error_change_email, e.getMessage()), Toast.LENGTH_LONG).show();
                             });
                 })
                 .addOnFailureListener(e -> {
-                    // SỬA LỖI: Cung cấp thông báo lỗi chi tiết hơn
                     if (e instanceof FirebaseAuthInvalidCredentialsException) {
-                        Toast.makeText(this, "Sai mật khẩu hoặc email không đúng.", Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, getString(R.string.wrong_password_or_email), Toast.LENGTH_LONG).show();
                     } else if (e instanceof FirebaseAuthInvalidUserException) {
-                        Toast.makeText(this, "Tài khoản không tồn tại.", Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, getString(R.string.account_not_exist), Toast.LENGTH_LONG).show();
                     } else {
-                        Toast.makeText(this, "Lỗi xác thực: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, getString(R.string.error_auth_generic, e.getMessage()), Toast.LENGTH_LONG).show();
                     }
                 });
     }

@@ -27,6 +27,7 @@ import android.content.SharedPreferences;
 import com.google.firebase.firestore.FieldValue;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
+
 public class ChatListActivity extends AppCompatActivity {
 
     private static final String TAG = "ChatListActivity";
@@ -46,6 +47,7 @@ public class ChatListActivity extends AppCompatActivity {
     private FriendNoteAdapter noteAdapter;
     private List<User> friendNoteList = new ArrayList<>();
     private android.view.GestureDetector gestureDetector;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -69,7 +71,7 @@ public class ChatListActivity extends AppCompatActivity {
             FirebaseUser currentUser = auth.getCurrentUser();
             if (currentUser == null) {
                 Log.e(TAG, "❌ ERROR: User not logged in!");
-                Toast.makeText(this, "Vui lòng đăng nhập!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.please_login), Toast.LENGTH_SHORT).show();
                 finish();
                 return;
             }
@@ -82,7 +84,7 @@ public class ChatListActivity extends AppCompatActivity {
             rvChatList = findViewById(com.example.locketbaseapp.R.id.rvChatList);
 
             rvFriendNotes = findViewById(com.example.locketbaseapp.R.id.rvFriendNotes);
-rvFriendNotes.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+            rvFriendNotes.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
             // Initialize Active Status
             btnMore = findViewById(com.example.locketbaseapp.R.id.btnMore);
             activeStatusPrefs = getSharedPreferences(PREF_ACTIVE_STATUS, MODE_PRIVATE);
@@ -123,7 +125,7 @@ rvFriendNotes.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager
                 startActivity(intent);
             });
             noteAdapter = new FriendNoteAdapter(friendNoteList, this, currentUserId);
-rvFriendNotes.setAdapter(noteAdapter);
+            rvFriendNotes.setAdapter(noteAdapter);
             rvChatList.setLayoutManager(new LinearLayoutManager(this));
             rvChatList.setAdapter(adapter);
 
@@ -135,34 +137,37 @@ rvFriendNotes.setAdapter(noteAdapter);
         } catch (Exception e) {
             Log.e(TAG, "❌ onCreate: Error", e);
             Log.e(TAG, "❌ Error message: " + e.getMessage());
-            Toast.makeText(this, "Lỗi: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.error_prefix, e.getMessage()), Toast.LENGTH_LONG).show();
         }
     }
 
     private void initGestureDetector() {
-        gestureDetector = new android.view.GestureDetector(this, new android.view.GestureDetector.SimpleOnGestureListener() {
-            @Override
-            public boolean onFling(android.view.MotionEvent e1, android.view.MotionEvent e2, float velocityX, float velocityY) {
-                if (e1 == null || e2 == null) return false;
-                float diffX = e2.getX() - e1.getX();
-                float diffY = e2.getY() - e1.getY();
+        gestureDetector = new android.view.GestureDetector(this,
+                new android.view.GestureDetector.SimpleOnGestureListener() {
+                    @Override
+                    public boolean onFling(android.view.MotionEvent e1, android.view.MotionEvent e2, float velocityX,
+                            float velocityY) {
+                        if (e1 == null || e2 == null)
+                            return false;
+                        float diffX = e2.getX() - e1.getX();
+                        float diffY = e2.getY() - e1.getY();
 
-                // Swipe phải -> Quay về Camera
-                if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 100 && Math.abs(velocityX) > 100) {
-                    if (diffX > 0) {
-                        finish();
-                        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+                        // Swipe phải -> Quay về Camera
+                        if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 100 && Math.abs(velocityX) > 100) {
+                            if (diffX > 0) {
+                                finish();
+                                overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+                                return true;
+                            }
+                        }
+                        return false;
+                    }
+
+                    @Override
+                    public boolean onDown(android.view.MotionEvent e) {
                         return true;
                     }
-                }
-                return false;
-            }
-
-            @Override
-            public boolean onDown(android.view.MotionEvent e) {
-                return true;
-            }
-        });
+                });
     }
 
     @Override
@@ -172,6 +177,7 @@ rvFriendNotes.setAdapter(noteAdapter);
         }
         return super.dispatchTouchEvent(event);
     }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -180,48 +186,50 @@ rvFriendNotes.setAdapter(noteAdapter);
             updateLastActive();
         }
     }
-    
-        private void loadFriendsAndChats() {
-        if (currentUserId == null) return;
-        
+
+    private void loadFriendsAndChats() {
+        if (currentUserId == null)
+            return;
+
         Log.d(TAG, "📥 bắt đầu tải danh sách bạn bè...");
 
         // 1. Lấy danh sách ID bạn bè
         db.collection("users").document(currentUserId).collection("friends")
-            .get(Source.SERVER)
-            .addOnSuccessListener(snapshots -> {
-                List<String> friendIds = new ArrayList<>();
-                for (DocumentSnapshot doc : snapshots) {
-                    friendIds.add(doc.getId());
-                }
-
-                if (friendIds.isEmpty()) {
-                    updateFriendListUI(new ArrayList<>()); // Không có bạn bè
-                    return;
-                }
-
-                // 2. Tải chi tiết từng người (để lấy Note mới nhất)
-                List<Task<DocumentSnapshot>> tasks = new ArrayList<>();
-                for (String fid : friendIds) {
-                    // Lấy dữ liệu từ collection 'users' thay vì danh sách tĩnh
-                    tasks.add(db.collection("users").document(fid).get(Source.SERVER));
-                }
-
-                // 3. Khi tải xong hết thì cập nhật giao diện
-                Tasks.whenAllSuccess(tasks).addOnSuccessListener(objects -> {
-                    List<User> realFriends = new ArrayList<>();
-                    for (Object obj : objects) {
-                        DocumentSnapshot doc = (DocumentSnapshot) obj;
-                        User user = doc.toObject(User.class);
-                        if (user != null) {
-                            user.uid = doc.getId();
-                            realFriends.add(user);
-                        }
+                .get(Source.SERVER)
+                .addOnSuccessListener(snapshots -> {
+                    List<String> friendIds = new ArrayList<>();
+                    for (DocumentSnapshot doc : snapshots) {
+                        friendIds.add(doc.getId());
                     }
-                    updateFriendListUI(realFriends);
-                });
-            })
-            .addOnFailureListener(e -> Toast.makeText(this, "Lỗi tải bạn bè", Toast.LENGTH_SHORT).show());
+
+                    if (friendIds.isEmpty()) {
+                        updateFriendListUI(new ArrayList<>()); // Không có bạn bè
+                        return;
+                    }
+
+                    // 2. Tải chi tiết từng người (để lấy Note mới nhất)
+                    List<Task<DocumentSnapshot>> tasks = new ArrayList<>();
+                    for (String fid : friendIds) {
+                        // Lấy dữ liệu từ collection 'users' thay vì danh sách tĩnh
+                        tasks.add(db.collection("users").document(fid).get(Source.SERVER));
+                    }
+
+                    // 3. Khi tải xong hết thì cập nhật giao diện
+                    Tasks.whenAllSuccess(tasks).addOnSuccessListener(objects -> {
+                        List<User> realFriends = new ArrayList<>();
+                        for (Object obj : objects) {
+                            DocumentSnapshot doc = (DocumentSnapshot) obj;
+                            User user = doc.toObject(User.class);
+                            if (user != null) {
+                                user.uid = doc.getId();
+                                realFriends.add(user);
+                            }
+                        }
+                        updateFriendListUI(realFriends);
+                    });
+                })
+                .addOnFailureListener(
+                        e -> Toast.makeText(this, getString(R.string.error_load_friends), Toast.LENGTH_SHORT).show());
     }
 
     private void loadChatsAndMerge(List<User> friends) {
@@ -232,7 +240,7 @@ rvFriendNotes.setAdapter(noteAdapter);
         try {
             db.collection("chats")
                     .whereArrayContains("participants", currentUserId)
-                    .get(Source.SERVER)  // ✅ Force từ server
+                    .get(Source.SERVER) // ✅ Force từ server
                     .addOnSuccessListener(chatsSnapshot -> {
                         Log.d(TAG, "───────────────────────────────────────");
                         Log.d(TAG, "💬 Chats query SUCCESS");
@@ -311,7 +319,7 @@ rvFriendNotes.setAdapter(noteAdapter);
                             runOnUiThread(() -> {
                                 adapter.notifyDataSetChanged();
                                 Log.d(TAG, "✅ Adapter notified - UI updated");
-                                
+
                                 // Query unread messages count for each chat
                                 loadUnreadCounts();
                             });
@@ -362,61 +370,65 @@ rvFriendNotes.setAdapter(noteAdapter);
         Log.d(TAG, "onDestroy() called");
         Log.d(TAG, "═══════════════════════════════════════");
     }
+
     private void showActiveStatusMenu() {
-    PopupMenu popup = new PopupMenu(this, btnMore);
-    popup.getMenuInflater().inflate(com.example.locketbaseapp.R.menu.menu_chatlist, popup.getMenu());
-    
-    // Set checked state
-    MenuItem statusItem = popup.getMenu().findItem(com.example.locketbaseapp.R.id.menu_active_status);
-    statusItem.setChecked(isActiveStatusEnabled);
-    
-    popup.setOnMenuItemClickListener(item -> {
-        if (item.getItemId() == R.id.menu_active_status) {
-            toggleActiveStatus();
-            return true;
-        }
-        return false;
-    });
-    
-    popup.show();
+        PopupMenu popup = new PopupMenu(this, btnMore);
+        popup.getMenuInflater().inflate(com.example.locketbaseapp.R.menu.menu_chatlist, popup.getMenu());
+
+        // Set checked state
+        MenuItem statusItem = popup.getMenu().findItem(com.example.locketbaseapp.R.id.menu_active_status);
+        statusItem.setChecked(isActiveStatusEnabled);
+
+        popup.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.menu_active_status) {
+                toggleActiveStatus();
+                return true;
+            }
+            return false;
+        });
+
+        popup.show();
     }
+
     private void toggleActiveStatus() {
         isActiveStatusEnabled = !isActiveStatusEnabled;
-    
+
         // Save to SharedPreferences
         activeStatusPrefs.edit()
-            .putBoolean(KEY_ACTIVE_STATUS_ENABLED, isActiveStatusEnabled)
-            .apply();
-    
+                .putBoolean(KEY_ACTIVE_STATUS_ENABLED, isActiveStatusEnabled)
+                .apply();
+
         // Update Firestore
         Map<String, Object> updates = new HashMap<>();
         updates.put("isActiveStatusEnabled", isActiveStatusEnabled);
-    
+
         if (isActiveStatusEnabled) {
             updates.put("lastActive", FieldValue.serverTimestamp());
         }
-    
+
         FirebaseFirestore.getInstance()
-            .collection("users")
-            .document(currentUserId)
-            .update(updates)
-            .addOnSuccessListener(aVoid -> {
-                String message = isActiveStatusEnabled 
-                    ? getString(R.string.active_status_enabled)
-                    : getString(R.string.active_status_disabled);
-                Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-            });
-        }
-    
-    private void updateLastActive() {
-        if (!isActiveStatusEnabled) return;
-    
-        FirebaseFirestore.getInstance()
-            .collection("users")
-            .document(currentUserId)
-            .update("lastActive", FieldValue.serverTimestamp());
+                .collection("users")
+                .document(currentUserId)
+                .update(updates)
+                .addOnSuccessListener(aVoid -> {
+                    String message = isActiveStatusEnabled
+                            ? getString(R.string.active_status_enabled)
+                            : getString(R.string.active_status_disabled);
+                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+                });
     }
-        // Hàm mới: Cập nhật danh sách hiển thị Note và Chat
+
+    private void updateLastActive() {
+        if (!isActiveStatusEnabled)
+            return;
+
+        FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(currentUserId)
+                .update("lastActive", FieldValue.serverTimestamp());
+    }
+
+    // Hàm mới: Cập nhật danh sách hiển thị Note và Chat
     private void updateFriendListUI(List<User> friends) {
         friendNoteList.clear();
 
@@ -428,11 +440,13 @@ rvFriendNotes.setAdapter(noteAdapter);
 
         // 2. Sắp xếp: Ai có Note -> Lên đầu
         friends.sort((u1, u2) -> {
-             boolean isNote1 = u1.noteContent != null && !u1.noteContent.isEmpty();
-             boolean isNote2 = u2.noteContent != null && !u2.noteContent.isEmpty();
-             if (isNote1 && !isNote2) return -1;
-             if (!isNote1 && isNote2) return 1;
-             return 0; 
+            boolean isNote1 = u1.noteContent != null && !u1.noteContent.isEmpty();
+            boolean isNote2 = u2.noteContent != null && !u2.noteContent.isEmpty();
+            if (isNote1 && !isNote2)
+                return -1;
+            if (!isNote1 && isNote2)
+                return 1;
+            return 0;
         });
 
         // 3. Thêm danh sách bạn bè
@@ -443,9 +457,9 @@ rvFriendNotes.setAdapter(noteAdapter);
         db.collection("users").document(currentUserId).get().addOnSuccessListener(s -> {
             User me = s.toObject(User.class);
             if (me != null) {
-                 me.uid = currentUserId;
-                 friendNoteList.set(0, me);
-                 noteAdapter.notifyItemChanged(0);
+                me.uid = currentUserId;
+                friendNoteList.set(0, me);
+                noteAdapter.notifyItemChanged(0);
             }
         });
 
@@ -455,46 +469,48 @@ rvFriendNotes.setAdapter(noteAdapter);
 
     /**
      * Load unread message counts for each chat.
-     * Queries messages collection to find messages not sent by current user that are unread.
+     * Queries messages collection to find messages not sent by current user that
+     * are unread.
      */
     private void loadUnreadCounts() {
         for (int i = 0; i < chatList.size(); i++) {
             Chat chat = chatList.get(i);
             final int position = i;
-            
-            if (chat.chatId == null || chat.chatId.isEmpty()) continue;
-            
+
+            if (chat.chatId == null || chat.chatId.isEmpty())
+                continue;
+
             // Get recent messages and filter in code (simpler than composite query)
             db.collection("chats").document(chat.chatId).collection("messages")
-                .orderBy("timestamp", com.google.firebase.firestore.Query.Direction.DESCENDING)
-                .limit(50)  // Check last 50 messages for unread
-                .get()
-                .addOnSuccessListener(snapshot -> {
-                    int unreadCount = 0;
-                    for (DocumentSnapshot doc : snapshot.getDocuments()) {
-                        String senderId = doc.getString("senderId");
-                        Boolean isRead = doc.getBoolean("isRead");
-                        
-                        // Count messages from friend that are unread
-                        if (senderId != null && !senderId.equals(currentUserId)) {
-                            if (isRead == null || !isRead) {
-                                unreadCount++;
+                    .orderBy("timestamp", com.google.firebase.firestore.Query.Direction.DESCENDING)
+                    .limit(50) // Check last 50 messages for unread
+                    .get()
+                    .addOnSuccessListener(snapshot -> {
+                        int unreadCount = 0;
+                        for (DocumentSnapshot doc : snapshot.getDocuments()) {
+                            String senderId = doc.getString("senderId");
+                            Boolean isRead = doc.getBoolean("isRead");
+
+                            // Count messages from friend that are unread
+                            if (senderId != null && !senderId.equals(currentUserId)) {
+                                if (isRead == null || !isRead) {
+                                    unreadCount++;
+                                }
                             }
                         }
-                    }
-                    
-                    chat.unreadCount = unreadCount;
-                    chat.hasUnread = unreadCount > 0;
-                    
-                    Log.d(TAG, "Chat " + chat.chatId + " has " + unreadCount + " unread messages");
-                    
-                    runOnUiThread(() -> {
-                        adapter.notifyItemChanged(position);
+
+                        chat.unreadCount = unreadCount;
+                        chat.hasUnread = unreadCount > 0;
+
+                        Log.d(TAG, "Chat " + chat.chatId + " has " + unreadCount + " unread messages");
+
+                        runOnUiThread(() -> {
+                            adapter.notifyItemChanged(position);
+                        });
+                    })
+                    .addOnFailureListener(e -> {
+                        Log.w(TAG, "Failed to query unread for chat: " + chat.chatId, e);
                     });
-                })
-                .addOnFailureListener(e -> {
-                    Log.w(TAG, "Failed to query unread for chat: " + chat.chatId, e);
-                });
         }
     }
 }
