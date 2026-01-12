@@ -70,7 +70,7 @@
     <dimen name="btn_history_histories_size">60dp</dimen>
     
     <!-- Nút Chụp ảnh - ở dưới giữa màn hình -->
-    <dimen name="btn_history_capture_size">80dp</dimen>
+    <dimen name="btn_history_capture_size">60dp</dimen>
     
     <!-- Nút Gửi reply nhanh -->
     <dimen name="btn_history_send_reply_size">48dp</dimen>

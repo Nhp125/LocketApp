@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="#000000">
 
     <!-- Shared Header - dùng chung cho Camera và History -->
@@ -147,8 +148,8 @@
                         android:layout_marginStart="8dp"
                         android:background="@drawable/camera_preview_bg_rounded"
                         android:padding="10dp"
-                        android:src="@drawable/ic_wizard_wand"
-                        app:tint="#FFFFFF"/> </LinearLayout>
+                        android:src="@drawable/ic_magic_wand"
+                        android:scaleType="centerInside"/> </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -222,18 +223,18 @@
                 android:padding="0dp"
                 android:contentDescription="Capture"
                 android:scaleType="centerInside"
-                android:background="@android:color/black"
-                android:src="@drawable/capture" />
+                android:background="@android:color/transparent"
+                android:src="@drawable/ic_capture_ring" />
             
             <ImageButton
                 android:id="@+id/btnPost"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
-                android:padding="0dp"
+                android:padding="12dp"
                 android:contentDescription="Post"
                 android:scaleType="centerInside"
-                android:background="@android:color/black"
+                android:background="@android:color/transparent"
                 android:src="@drawable/post"
                 android:visibility="gone" />
         </FrameLayout>

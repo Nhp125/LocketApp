@@ -5,13 +5,18 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Matrix;
+import android.graphics.Rect;
 import android.location.Location;
 import android.location.LocationManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -33,6 +38,9 @@ import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.camera.view.PreviewView;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.bumptech.glide.Glide;
 import com.example.locketbaseapp.ui.feed.chat.ChatListActivity;
@@ -91,8 +99,11 @@ public class CameraActivity extends AppCompatActivity {
     private ImageButton btnCapture, btnPost, btnSwitchCamera, btnFlash, btnSetting;
     private LinearLayout btnCenterLayout, captionContainer;
     private FrameLayout cameraContainer;
+    private FrameLayout cameraFrameBorder;
+    private View topButtonGroup;
     private PreviewView previewView;
     private ImageView photoPreview;
+    private boolean isKeyboardVisible = false;
     private TextView tvCenterLabel;
     private Button btnHistory;
 
@@ -147,6 +158,7 @@ public class CameraActivity extends AppCompatActivity {
         initViews();
         safeChecker = new SafeContentChecker(this);
         setupListeners();
+        setupKeyboardListener();
 
         SUPABASE_URL = getString(R.string.SUPABASE_URL);
         SUPABASE_KEY = getString(R.string.SUPABASE_KEY);
@@ -413,10 +425,18 @@ public class CameraActivity extends AppCompatActivity {
         ImageCapture.OutputFileOptions outputOptions = new ImageCapture.OutputFileOptions.Builder(photoFile).build();
 
         if (flashEnabled && camera != null) camera.getCameraControl().enableTorch(true);
+        
+        // Kiểm tra xem có đang dùng camera trước không
+        boolean isFrontCamera = (cameraSelector == CameraSelector.DEFAULT_FRONT_CAMERA);
 
         imageCapture.takePicture(outputOptions, cameraExecutor, new ImageCapture.OnImageSavedCallback() {
             @Override
             public void onImageSaved(@NonNull ImageCapture.OutputFileResults outputFileResults) {
+                // Nếu là camera trước, mirror ảnh
+                if (isFrontCamera) {
+                    mirrorImage(photoFile);
+                }
+                
                 runOnUiThread(() -> {
                     if (camera != null) camera.getCameraControl().enableTorch(false);
                     flashEnabled = false;
@@ -434,6 +454,33 @@ public class CameraActivity extends AppCompatActivity {
                 });
             }
         });
+    }
+    
+    private void mirrorImage(File imageFile) {
+        try {
+            // Đọc ảnh gốc
+            Bitmap original = BitmapFactory.decodeFile(imageFile.getAbsolutePath());
+            if (original == null) return;
+            
+            // Tạo matrix để lật ngang (mirror)
+            Matrix matrix = new Matrix();
+            matrix.preScale(-1.0f, 1.0f); // Lật theo chiều ngang
+            
+            // Tạo bitmap mới đã mirror
+            Bitmap mirrored = Bitmap.createBitmap(original, 0, 0, original.getWidth(), original.getHeight(), matrix, true);
+            
+            // Lưu lại file
+            java.io.FileOutputStream out = new java.io.FileOutputStream(imageFile);
+            mirrored.compress(Bitmap.CompressFormat.JPEG, 95, out);
+            out.flush();
+            out.close();
+            
+            // Giải phóng bộ nhớ
+            original.recycle();
+            mirrored.recycle();
+        } catch (Exception e) {
+            Log.e("CameraActivity", "Lỗi mirror ảnh: " + e.getMessage());
+        }
     }
 
     private void startCamera() {
@@ -505,6 +552,8 @@ public class CameraActivity extends AppCompatActivity {
         btnCenterLayout = findViewById(R.id.btnCenterLayout);
         tvCenterLabel = findViewById(R.id.tvCenterLabel);
         cameraContainer = findViewById(R.id.cameraFrameContainer);
+        cameraFrameBorder = findViewById(R.id.cameraFrameBorder);
+        topButtonGroup = findViewById(R.id.topButtonGroup);
         previewView = findViewById(R.id.previewView);
         photoPreview = findViewById(R.id.photoPreview);
         btnCapture = findViewById(R.id.btnCapture);
@@ -529,6 +578,61 @@ public class CameraActivity extends AppCompatActivity {
         ivSecurityIcon = findViewById(R.id.ivSecurityIcon);
         tvSecurityLabel = findViewById(R.id.tvSecurityLabel);
         tvChatBadge = findViewById(R.id.tvChatBadge);
+    }
+
+    private void setupKeyboardListener() {
+        View rootView = findViewById(android.R.id.content);
+        
+        ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, insets) -> {
+            Insets imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime());
+            int keyboardHeight = imeInsets.bottom;
+            
+            if (keyboardHeight > 0) {
+                // Keyboard đang hiện
+                if (!isKeyboardVisible) {
+                    isKeyboardVisible = true;
+                    
+                    // Tính toán: lấy vị trí bottom của khung ảnh
+                    int[] location = new int[2];
+                    cameraFrameBorder.getLocationOnScreen(location);
+                    int frameBottom = location[1] + cameraFrameBorder.getHeight();
+                    
+                    // Lấy chiều cao màn hình
+                    int screenHeight = getResources().getDisplayMetrics().heightPixels;
+                    int keyboardTop = screenHeight - keyboardHeight;
+                    
+                    // Tính overlap (phần keyboard che khung)
+                    float overlap = frameBottom - keyboardTop;
+                    if (overlap > 0) {
+                        float translateY = -(overlap + 40); // +40dp buffer
+                        // Animate cả khung ảnh và header lên cùng lúc
+                        cameraFrameBorder.animate()
+                                .translationY(translateY)
+                                .setDuration(250)
+                                .start();
+                        topButtonGroup.animate()
+                                .translationY(translateY)
+                                .setDuration(250)
+                                .start();
+                    }
+                }
+            } else {
+                // Keyboard ẩn
+                if (isKeyboardVisible) {
+                    isKeyboardVisible = false;
+                    cameraFrameBorder.animate()
+                            .translationY(0)
+                            .setDuration(250)
+                            .start();
+                    topButtonGroup.animate()
+                            .translationY(0)
+                            .setDuration(250)
+                            .start();
+                }
+            }
+            
+            return insets;
+        });
     }
 
     private void setupListeners() {
