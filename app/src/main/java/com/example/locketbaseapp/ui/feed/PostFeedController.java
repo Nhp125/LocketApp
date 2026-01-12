@@ -9,11 +9,14 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.view.View;
-import android.view.WindowManager; // Import WindowManager
+import android.view.WindowManager;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager2.widget.ViewPager2;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -50,6 +53,7 @@ public class PostFeedController extends AppCompatActivity {
     private View quickReplyDimBg;
     private EditText etQuickReplyInput;
     private ImageButton btnSendQuickReply;
+    private View quickReplyInputContainer;
 
     private TextView tvEmptyStatus, btnReaction1, btnReaction2, btnReaction3;
     private ImageView btnMoreReactions;
@@ -70,6 +74,9 @@ public class PostFeedController extends AppCompatActivity {
 
     private ListenerRegistration reactionListener;
     private String currentUserAvatarUrl;
+    
+    // Keyboard handling
+    private boolean isKeyboardVisible = false;
 
     private FirebaseFirestore db;
     private String currentUserId;
@@ -96,6 +103,9 @@ public class PostFeedController extends AppCompatActivity {
         btnReaction3 = findViewById(R.id.btnReaction3);
         btnMoreReactions = findViewById(R.id.btnMoreReactions);
         btnHistories = findViewById(R.id.btnHistories);
+
+        // Setup keyboard listener for quick reply overlay
+        setupKeyboardListener();
 
         tvCenterLabel = findViewById(R.id.tvCenterLabel);
         btnCenterLayout = findViewById(R.id.btnCenterLayout);
@@ -126,6 +136,7 @@ public class PostFeedController extends AppCompatActivity {
         quickReplyDimBg = findViewById(R.id.quickReplyDimBg);
         etQuickReplyInput = findViewById(R.id.etQuickReplyInput);
         btnSendQuickReply = findViewById(R.id.btnSendQuickReply);
+        quickReplyInputContainer = findViewById(R.id.quickReplyInputContainer);
 
         View btnChat = findViewById(R.id.btnChat);
         View btnSettings = findViewById(R.id.btnSettings);
@@ -772,5 +783,36 @@ public class PostFeedController extends AppCompatActivity {
         Intent intent = new Intent(this, CalendarActivity.class);
         startActivity(intent);
         overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right);
+    }
+
+    private void setupKeyboardListener() {
+        View rootView = findViewById(android.R.id.content);
+        
+        ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, insets) -> {
+            Insets imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime());
+            int keyboardHeight = imeInsets.bottom;
+            
+            if (keyboardHeight > 0) {
+                // Keyboard đang hiện - set margin bottom cho input container
+                if (!isKeyboardVisible) {
+                    isKeyboardVisible = true;
+                    android.widget.FrameLayout.LayoutParams params = 
+                            (android.widget.FrameLayout.LayoutParams) quickReplyInputContainer.getLayoutParams();
+                    params.bottomMargin = keyboardHeight;
+                    quickReplyInputContainer.setLayoutParams(params);
+                }
+            } else {
+                // Keyboard ẩn
+                if (isKeyboardVisible) {
+                    isKeyboardVisible = false;
+                    android.widget.FrameLayout.LayoutParams params = 
+                            (android.widget.FrameLayout.LayoutParams) quickReplyInputContainer.getLayoutParams();
+                    params.bottomMargin = 0;
+                    quickReplyInputContainer.setLayoutParams(params);
+                }
+            }
+            
+            return insets;
+        });
     }
 }

@@ -126,7 +126,9 @@
 
         <!-- Posted images -->
         <activity android:name=".ui.feed.PostGridActivity" />
-        <activity android:name=".ui.feed.PostFeedController" />
+        <activity 
+            android:name=".ui.feed.PostFeedController"
+            android:windowSoftInputMode="adjustNothing" />
         <activity android:name=".ui.calendar.CalendarActivity" />
 
         <!-- Authorization -->
@@ -152,7 +154,7 @@
         <!-- Camera -->
         <activity
             android:name=".ui.camera.CameraActivity"
-            android:windowSoftInputMode="adjustResize"
+            android:windowSoftInputMode="adjustNothing"
             android:exported="true" >
         </activity>
 
