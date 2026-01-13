@@ -25,3 +25,9 @@
 | 0.11.2  | 26-12-2025 | Nguyễn Minh Tú    | Widget                                                             | Project Team (Peer Review) |
 | 0.11.3  | 26-12-2025 | Nguyễn Minh Tú    | Tùy chọn bảo vệ ảnh (No Screenshot)                                 | Project Team (Peer Review) |
 | 1.0.0   | 29-12-2025 | Nguyễn Hữu Phúc   | Thông báo (Push Notifications)                                     | Project Team (Peer Review) |
+| 1.0.1   | 03-01-2026 | Dương Trọng Hòa  | Language                                                           | Project Team (Peer Review) |
+| 1.0.2   | 06-01-2026 | Nguyễn Hữu Phúc  | Chuẩn hóa UI (cải thiện UI)                                         | Project Team (Peer Review) |
+| 1.1.0   | 07-01-2026 | Dương Trọng Hòa  | Friend linking and QR code                                          | Project Team (Peer Review) |
+| 1.1.1   | 07-01-2026 | Nguyễn Minh Tú   | Bổ sung Điều khoản dịch vụ và Chính sách về quyền Riêng tư cho người dùng | Project Team (Peer Review) |
+| 1.2.0   | 08-01-2026 | Nguyễn Minh Tú   | Kiểm duyệt hình ảnh và caption trước khi đăng bài                   | Project Team (Peer Review) |
+| 1.2.1   | 12-01-2026 | Nguyễn Đăng Khoa | Xóa ảnh, lưu ảnh, hướng dẫn người mới                               | Project Team (Peer Review) |
